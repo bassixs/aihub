@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Канва — CaretNeuro</title>
+  <meta name="description" content="CaretNeuro Канва: ваши визуальные холсты. Соединяйте промты, модели и результаты в один пайплайн на бесконечной доске.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=22">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="appbar" data-header>
+    <div class="appbar-inner">
+      <a href="index.html" class="logo" aria-label="CaretNeuro, на главную">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M15 15l11 9-11 9" fill="none" stroke="#1A0E0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="33.5" r="3.6" fill="#1A0E0C"/></svg>
+        <span class="logo-word">caret<span class="n">neuro</span></span>
+      </a>
+      <nav class="appnav" aria-label="Основная навигация">
+        <a class="appnav-link" href="index.html">Explore</a>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="image-studio.html">Image <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"><p class="drop-head">Модели изображений</p>
+            <a class="drop-item" href="image-studio.html"><span class="drop-ic">◆</span><span><b>FLUX.1</b><small>Фотореализм</small></span></a>
+            <a class="drop-item" href="image-studio.html"><span class="drop-ic">🍌</span><span><b>Nano Banana Pro</b><small>Правки по тексту</small></span></a>
+            <a class="drop-item" href="image-studio.html"><span class="drop-ic">G</span><span><b>GPT Image 2</b><small>Генерация и правки</small></span></a>
+          </div>
+        </div>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="video-studio.html">Video <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"><p class="drop-head">Модели видео</p>
+            <a class="drop-item" href="video-studio.html"><span class="drop-ic">⚡</span><span><b>Seedance 2.0</b><small>Видео за секунды</small></span></a>
+            <a class="drop-item" href="video-studio.html"><span class="drop-ic">▷</span><span><b>Kling 2.5</b><small>Кинематографичное видео</small></span></a>
+            <a class="drop-item" href="cinema-studio.html"><span class="drop-ic">🎬</span><span><b>Cinema Studio 3.5</b><small>Кино-сцены</small></span></a>
+          </div>
+        </div>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="audio-studio.html">Audio <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"><p class="drop-head">Голос и звук</p>
+            <a class="drop-item" href="audio-studio.html"><span class="drop-ic">♪</span><span><b>ElevenLabs</b><small>Озвучка (TTS)</small></span></a>
+            <a class="drop-item" href="audio-studio.html"><span class="drop-ic">Я</span><span><b>Yandex SpeechKit</b><small>Русский голос</small></span></a>
+          </div>
+        </div>
+        <a class="appnav-link" href="marketing-studio.html">Marketing Studio</a>
+        <a class="appnav-link" href="cinema-studio.html">Cinema Studio</a>
+        <a class="appnav-link" href="ai-influencer.html">AI Influencer</a>
+        <a class="appnav-link active" href="canvas.html">Канва</a>
+      </nav>
+      <div class="appbar-right">
+        <button class="search-pill" aria-label="Поиск"><span class="ico-search" aria-hidden="true"></span><span class="sp-t">Поиск</span></button>
+        <a class="btn-upgrade" href="pricing.html">Улучшить<span class="off-badge">30% OFF</span></a>
+        <a class="assets-btn" href="dashboard.html"><span class="ico-folder" aria-hidden="true"></span><span class="ab-t">Библиотека</span></a>
+        <a class="avatar" href="dashboard.html">Ф</a>
+        <button class="burger" data-burger aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" data-menu aria-label="Мобильное меню">
+    <div class="menu-links">
+      <a class="menu-link" href="index.html"><span class="ml-num">01</span>Explore</a>
+      <a class="menu-link" href="image-studio.html"><span class="ml-num">02</span>Студия Image</a>
+      <a class="menu-link" href="video-studio.html"><span class="ml-num">03</span>Студия Video</a>
+      <a class="menu-link" href="audio-studio.html"><span class="ml-num">04</span>Студия Audio</a>
+      <a class="menu-link" href="canvas.html"><span class="ml-num">05</span>Канва</a>
+      <a class="menu-link" href="pricing.html"><span class="ml-num">06</span>Тарифы</a>
+    </div>
+    <div class="menu-foot"><a href="login.html">Войти</a></div>
+  </nav>
+
+  <main class="cv-gallery">
+    <div class="cv-head">
+      <div>
+        <p class="kicker">Канва</p>
+        <h1>Ваши холсты</h1>
+        <p>Бесконечная доска, где промты, модели и результаты соединяются в один пайплайн. Откройте проект или начните новый.</p>
+      </div>
+      <div class="cv-search"><span class="ico-search" aria-hidden="true"></span>Поиск по холстам</div>
+    </div>
+
+    <div class="cv-grid" data-cv-grid>
+      <!-- создать новый -->
+      <a class="cv-new" href="canvas-board.html" data-cv-new>
+        <span class="plus">+</span>
+        <b>Новый холст</b>
+        <small>Пустая доска — стройте пайплайн с нуля</small>
+      </a>
+
+      <!-- карточки сохранённых холстов подставляются из localStorage (js/main.js) -->
+    </div>
+  </main>
+
+  <script src="js/canvas-store.js?v=1" defer></script>
+  <script src="js/main.js?v=13" defer></script>
+</body>
+</html>

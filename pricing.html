@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарифы — CaretNeuro</title>
+  <meta name="description" content="Тарифы CaretNeuro в рублях. Бесплатный старт, подписки от 990 ₽ в месяц. Безлимитный доступ к нейросетям, Marketing Studio, Cinema Studio и AI Influencer.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=22">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress" data-progress aria-hidden="true"></div>
+
+  <header class="site-head scrolled" data-header>
+    <div class="head-inner">
+      <a href="index.html" class="logo" aria-label="CaretNeuro, на главную">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M15 15l11 9-11 9" fill="none" stroke="#1A0E0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="33.5" r="3.6" fill="#1A0E0C"/></svg>
+        <span class="logo-word">caret<span class="n">neuro</span></span>
+      </a>
+      <div class="head-right">
+        <nav class="nav" aria-label="Основная навигация">
+          <a class="nav-link" href="index.html">Explore</a>
+          <a class="nav-link" href="marketing-studio.html">Marketing Studio</a>
+          <a class="nav-link" href="cinema-studio.html">Cinema Studio</a>
+          <a class="nav-link" href="ai-influencer.html">AI Influencer</a>
+          <a class="nav-link is-active" href="pricing.html">Тарифы</a>
+        </nav>
+        <a href="login.html" class="btn btn-ghost btn-sm">Войти</a>
+        <a href="register.html" class="btn btn-grad btn-sm">Начать бесплатно</a>
+        <button class="burger" data-burger aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" data-menu aria-label="Мобильное меню">
+    <div class="menu-links">
+      <a class="menu-link" href="index.html"><span class="ml-num">01</span>Explore</a>
+      <a class="menu-link" href="marketing-studio.html"><span class="ml-num">02</span>Marketing Studio</a>
+      <a class="menu-link" href="cinema-studio.html"><span class="ml-num">03</span>Cinema Studio</a>
+      <a class="menu-link" href="ai-influencer.html"><span class="ml-num">04</span>AI Influencer</a>
+      <a class="menu-link is-active" href="pricing.html"><span class="ml-num">05</span>Тарифы</a>
+      <a class="menu-link" href="login.html"><span class="ml-num">05</span>Войти</a>
+    </div>
+    <div class="menu-foot"><a href="register.html">Начать бесплатно</a><a href="mailto:hello@caretneuro.ru">hello@caretneuro.ru</a></div>
+  </nav>
+
+  <main>
+    <section class="section" style="padding-top:clamp(130px,16vw,200px)">
+      <div class="container container--wide">
+        <div class="center">
+          <p class="label" data-reveal style="justify-content:center; display:flex">тарифы — в рублях</p>
+          <h1 class="h1" data-reveal style="font-size:clamp(38px,6vw,80px)">Платите за результат</h1>
+          <p class="hero-sub" data-reveal data-delay="0.1" style="margin:18px auto 0">Прозрачные подписки без скрытых платежей. Старт бесплатный, отмена в любой момент.</p>
+        </div>
+
+        <div class="center mt-l">
+          <div class="bill-toggle" data-bill role="tablist" aria-label="Период оплаты">
+            <button class="active" data-period="month">Помесячно</button>
+            <button data-period="year">На год<span class="save">−20%</span></button>
+          </div>
+        </div>
+
+        <div class="plans">
+          <!-- FREE -->
+          <div class="plan" data-reveal>
+            <div><div class="plan-name">Старт</div><p class="plan-desc">Попробовать без вложений</p></div>
+            <div class="plan-price"><b>0&nbsp;₽</b><span>навсегда</span></div>
+            <ul>
+              <li>50 кредитов в месяц</li>
+              <li>Базовые модели изображений</li>
+              <li>Видео до 5 секунд</li>
+              <li class="off">Авто-сборка промтом</li>
+              <li class="off">Marketing Studio</li>
+              <li class="off">Без водяного знака</li>
+            </ul>
+            <a href="register.html" class="btn btn-dark btn-block">Начать бесплатно</a>
+          </div>
+
+          <!-- СТАРТ -->
+          <div class="plan" data-reveal data-delay="0.06">
+            <div><div class="plan-name">Базовый</div><p class="plan-desc">Для блогеров и фрилансеров</p></div>
+            <div class="plan-price">
+              <b data-month>990&nbsp;₽</b>
+              <b data-year style="display:none">790&nbsp;₽</b>
+              <span>/мес</span>
+            </div>
+            <ul>
+              <li>1 000 кредитов в месяц</li>
+              <li>Все модели изображений</li>
+              <li>Видео до 10 секунд</li>
+              <li>Авто-сборка промтом — базово</li>
+              <li class="off">Marketing Studio</li>
+              <li>Без водяного знака</li>
+            </ul>
+            <a href="register.html" class="btn btn-ghost btn-block">Оформить</a>
+          </div>
+
+          <!-- PRO -->
+          <div class="plan plan--pop" data-reveal data-delay="0.12">
+            <div><div class="plan-name">Pro</div><p class="plan-desc">Для авторов и студий</p></div>
+            <div class="plan-price">
+              <b data-month>2 490&nbsp;₽</b>
+              <b data-year style="display:none">1 990&nbsp;₽</b>
+              <span>/мес</span>
+            </div>
+            <ul>
+              <li>5 000 кредитов в месяц</li>
+              <li>Все модели видео и изображений</li>
+              <li>Видео до 30 секунд, 1080p</li>
+              <li>Авто-сборка промтом — полностью</li>
+              <li>Marketing Studio</li>
+              <li>Приоритетная очередь</li>
+            </ul>
+            <a href="register.html" class="btn btn-grad btn-block">Выбрать Pro</a>
+          </div>
+
+          <!-- БИЗНЕС -->
+          <div class="plan" data-reveal data-delay="0.18">
+            <div><div class="plan-name">Бизнес</div><p class="plan-desc">Команды и агентства</p></div>
+            <div class="plan-price">
+              <b data-month>7 900&nbsp;₽</b>
+              <b data-year style="display:none">6 320&nbsp;₽</b>
+              <span>/мес</span>
+            </div>
+            <ul>
+              <li>20 000 кредитов в месяц</li>
+              <li>Всё из Pro</li>
+              <li>Видео 4K, до 60 секунд</li>
+              <li>Командный доступ (5 мест)</li>
+              <li>API и интеграции</li>
+              <li>Персональный менеджер</li>
+            </ul>
+            <a href="register.html" class="btn btn-dark btn-block">Связаться</a>
+          </div>
+        </div>
+
+        <div class="promo-strip mt-l" data-reveal>
+          <span class="ic">★</span>
+          <p><b>Кредиты не сгорают слишком быстро:</b> неизрасходованные за месяц переносятся на следующий в рамках активной подписки. Нужно больше — докупайте пакеты кредитов отдельно.</p>
+          <a href="register.html" class="btn btn-grad btn-sm">Купить кредиты</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- сравнение / промо -->
+    <section class="section" style="padding-top:0">
+      <div class="container container--wide">
+        <div class="promo" data-reveal>
+          <div class="promo-body">
+            <p class="promo-kicker">Гарантия возврата 7 дней</p>
+            <h2 class="h2">Не подошло — вернём деньги</h2>
+            <p>Оформите любой платный тариф и попробуйте всё в деле. Если не понравится в первые 7 дней — вернём оплату без вопросов.</p>
+          </div>
+          <div class="promo-actions"><a href="register.html" class="btn btn-solid btn-lg">Попробовать Pro</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head"><div><p class="label" data-reveal>вопросы по оплате</p><h2 class="h2" data-split-words>Об оплате и кредитах</h2></div></div>
+        <div class="acc">
+          <div class="acc-item"><button class="acc-btn"><span class="acc-title">Что такое кредиты?</span><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-inner"><p>Кредиты — внутренняя валюта генераций. Картинка стоит дешевле, длинное видео в 4K — дороже. Точную стоимость каждой операции видно перед запуском.</p></div></div></div>
+          <div class="acc-item"><button class="acc-btn"><span class="acc-title">Какими картами можно оплатить?</span><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-inner"><p>Российскими картами Visa, Mastercard и МИР через защищённый эквайринг. Оплата проходит на стороне банка — данные карты мы не храним.</p></div></div></div>
+          <div class="acc-item"><button class="acc-btn"><span class="acc-title">Можно ли отменить подписку?</span><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-inner"><p>Да, в любой момент в личном кабинете. Доступ сохранится до конца оплаченного периода.</p></div></div></div>
+          <div class="acc-item"><button class="acc-btn"><span class="acc-title">Есть ли тариф для бизнеса и API?</span><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-inner"><p>Да, тариф «Бизнес» включает командные места, API и интеграции. Для крупных объёмов — индивидуальные условия, напишите нам.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container container--wide">
+      <div class="footer-grid" style="border-top:0; padding-top:0">
+        <div class="footer-about">
+          <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M15 15l11 9-11 9" fill="none" stroke="#1A0E0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="33.5" r="3.6" fill="#1A0E0C"/></svg><span class="logo-word">caret<span class="n">neuro</span></span></a>
+          <p>AI-студия генерации медиа. Сделано в России. Часть экосистемы CaretLab.</p>
+        </div>
+        <div class="f-col"><p class="f-cap">Студии</p><a href="marketing-studio.html">Marketing Studio</a><a href="cinema-studio.html">Cinema Studio</a><a href="ai-influencer.html">AI Influencer</a><a href="pricing.html">Тарифы</a></div>
+        <div class="f-col"><p class="f-cap">Аккаунт</p><a href="register.html">Регистрация</a><a href="login.html">Вход</a><a href="dashboard.html">Кабинет</a><a href="create.html">Студия</a></div>
+        <div class="f-col"><p class="f-cap">Правовое</p><a href="privacy.html">Конфиденциальность</a><a href="privacy.html#consent">Согласие на обработку ПДн</a><a href="https://pd.rkn.gov.ru/" target="_blank" rel="noopener">Роскомнадзор</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year-now>2026</span> CaretNeuro — все права защищены</span>
+        <span>ИНН 0000000000 · <a href="mailto:hello@caretneuro.ru">hello@caretneuro.ru</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="js/main.js?v=13" defer></script>
+</body>
+</html>

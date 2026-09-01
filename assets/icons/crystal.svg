@@ -1,0 +1,21 @@
+<svg width="512" height="512" viewBox="76 106 360 352" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M164 144
+           C177 131 188 124 208 124
+           H304
+           C324 124 335 131 348 144
+           L404 200
+           C421 217 423 244 408 263
+           L284 421
+           C270 439 242 439 228 421
+           L104 263
+           C89 244 91 217 108 200
+           L164 144Z"
+        stroke="black"
+        stroke-width="26"
+        stroke-linejoin="round"
+        stroke-linecap="round"/>
+  <path d="M212 226 L246 192"
+        stroke="black"
+        stroke-width="24"
+        stroke-linecap="round"/>
+</svg>

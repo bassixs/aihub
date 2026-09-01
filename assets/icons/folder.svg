@@ -1,0 +1,24 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M86 158
+           C86 140 100 126 118 126
+           H205
+           C216 126 226 131 233 140
+           L257 171
+           C264 180 274 185 286 185
+           H394
+           C412 185 426 199 426 217
+           V354
+           C426 376 408 394 386 394
+           H126
+           C104 394 86 376 86 354
+           V158Z"
+        stroke="black"
+        stroke-width="24"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <path d="M86 208H426"
+        stroke="black"
+        stroke-width="24"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>

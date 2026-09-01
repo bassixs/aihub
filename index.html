@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaretNeuro — Explore. AI-студия: видео, изображения и голос</title>
+  <meta name="description" content="CaretNeuro — российская AI-студия генерации медиа. Видео, изображения, озвучка и рекламные кампании по одному промту. Десятки нейросетей в одном окне. Цены в рублях.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=22">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ===== APP TOP BAR ===== -->
+  <header class="appbar" data-header>
+    <div class="appbar-inner">
+      <a href="index.html" class="logo" aria-label="CaretNeuro, на главную">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M15 15l11 9-11 9" fill="none" stroke="#1A0E0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="33.5" r="3.6" fill="#1A0E0C"/></svg>
+        <span class="logo-word">caret<span class="n">neuro</span></span>
+      </a>
+
+      <nav class="appnav" aria-label="Основная навигация">
+        <a class="appnav-link active" href="index.html">Explore</a>
+
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" aria-haspopup="true" href="image-studio.html">Image <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop" role="menu">
+            <p class="drop-head">Модели изображений</p>
+            <a class="drop-item" href="image-studio.html" role="menuitem"><span class="drop-ic">◆</span><span><b>FLUX.1</b><small>Фотореализм и детализация</small></span></a>
+            <a class="drop-item" href="image-studio.html" role="menuitem"><span class="drop-ic">🍌</span><span><b>Nano Banana Pro</b><small>Правки изображений по тексту</small></span></a>
+            <a class="drop-item" href="image-studio.html" role="menuitem"><span class="drop-ic">◈</span><span><b>Seedream 4.0</b><small>Консистентные персонажи</small></span></a>
+            <a class="drop-item" href="image-studio.html" role="menuitem"><span class="drop-ic">G</span><span><b>GPT Image 2</b><small>Генерация и точные правки</small></span></a>
+            <a class="drop-item" href="image-studio.html" role="menuitem"><span class="drop-ic">▦</span><span><b>Stable Diffusion XL</b><small>База и тонкая настройка</small></span></a>
+          </div>
+        </div>
+
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" aria-haspopup="true" href="video-studio.html">Video <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop" role="menu">
+            <p class="drop-head">Модели видео</p>
+            <a class="drop-item" href="video-studio.html" role="menuitem"><span class="drop-ic">⚡</span><span><b>Seedance 2.0</b><small>Видео за секунды</small></span></a>
+            <a class="drop-item" href="video-studio.html" role="menuitem"><span class="drop-ic">▷</span><span><b>Kling 2.5</b><small>Кинематографичное видео</small></span></a>
+            <a class="drop-item" href="video-studio.html" role="menuitem"><span class="drop-ic">◎</span><span><b>Google Veo 3</b><small>Видео со звуком</small></span></a>
+            <a class="drop-item" href="video-studio.html" role="menuitem"><span class="drop-ic">✦</span><span><b>Sora 2</b><small>Сложные сцены</small></span></a>
+            <a class="drop-item" href="cinema-studio.html" role="menuitem"><span class="drop-ic">🎬</span><span><b>Cinema Studio 3.5</b><small>Кинематографичные сцены</small></span></a>
+          </div>
+        </div>
+
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" aria-haspopup="true" href="audio-studio.html">Audio <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop" role="menu">
+            <p class="drop-head">Голос и звук</p>
+            <a class="drop-item" href="audio-studio.html" role="menuitem"><span class="drop-ic">♪</span><span><b>ElevenLabs</b><small>Озвучка текста (TTS)</small></span></a>
+            <a class="drop-item" href="audio-studio.html" role="menuitem"><span class="drop-ic">◐</span><span><b>Клонирование голоса</b><small>Ваш голос в нейросети</small></span></a>
+            <a class="drop-item" href="audio-studio.html" role="menuitem"><span class="drop-ic">⇄</span><span><b>Дубляж</b><small>Перевод с сохранением голоса</small></span></a>
+            <a class="drop-item" href="audio-studio.html" role="menuitem"><span class="drop-ic">Я</span><span><b>Yandex SpeechKit</b><small>Естественный русский голос</small></span></a>
+          </div>
+        </div>
+
+        <a class="appnav-link" href="marketing-studio.html">Marketing Studio</a>
+        <a class="appnav-link" href="cinema-studio.html">Cinema Studio</a>
+        <a class="appnav-link" href="ai-influencer.html">AI Influencer</a>
+        <a class="appnav-link" href="canvas.html">Канва</a>
+      </nav>
+
+      <div class="appbar-right">
+        <button class="search-pill" aria-label="Поиск"><span class="ico-search" aria-hidden="true"></span><span class="sp-t">Поиск</span></button>
+        <a class="btn-upgrade" href="pricing.html">Улучшить<span class="off-badge">30% OFF</span></a>
+        <a class="assets-btn" href="dashboard.html"><span class="ico-folder" aria-hidden="true"></span><span class="ab-t">Библиотека</span></a>
+        <a class="avatar" href="dashboard.html" title="Профиль">Ф</a>
+        <button class="burger" data-burger aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" data-menu aria-label="Мобильное меню">
+    <div class="menu-links">
+      <a class="menu-link" href="index.html"><span class="ml-num">01</span>Explore</a>
+      <a class="menu-link" href="create.html"><span class="ml-num">02</span>Image / Video / Audio</a>
+      <a class="menu-link" href="marketing-studio.html"><span class="ml-num">03</span>Marketing Studio</a>
+      <a class="menu-link" href="cinema-studio.html"><span class="ml-num">04</span>Cinema Studio</a>
+      <a class="menu-link" href="ai-influencer.html"><span class="ml-num">05</span>AI Influencer</a>
+      <a class="menu-link" href="pricing.html"><span class="ml-num">06</span>Тарифы</a>
+    </div>
+    <div class="menu-foot"><a href="login.html">Войти</a><a href="register.html">Регистрация</a></div>
+  </nav>
+
+  <!-- ===== EXPLORE ===== -->
+  <main class="explore">
+    <div class="exp-head">
+      <div>
+        <h1>Создавайте всё. <span class="grad-text">Одним промтом.</span></h1>
+        <p class="sub">Лучшие нейросети мира для видео, изображений и голоса — в одном окне. Оплата в рублях.</p>
+      </div>
+      <a href="register.html" class="btn btn-grad">Начать бесплатно</a>
+    </div>
+
+    <!-- ВИТРИНА (пустые слоты под видео/фото) -->
+    <div class="exp-sec-head"><h2>Витрина</h2><a href="register.html">Открыть всё →</a></div>
+    <div class="featured">
+      <!-- ВСТАВЬТЕ ВИДЕО -->
+      <article class="feat-card">
+        <span class="feat-badge badge badge--new">★ Hit</span>
+        <div class="media-ph ar-169"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Видео 16:9 — место для ролика Seedance 2.0</span></div>
+        <div class="feat-meta"><h3>Seedance 2.0</h3><p>Создавайте видео за секунды</p></div>
+      </article>
+      <article class="feat-card">
+        <span class="feat-badge badge badge--grad">Кино</span>
+        <div class="media-ph ar-169"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Видео 16:9 — место для ролика Cinema Studio</span></div>
+        <div class="feat-meta"><h3>Cinema Studio</h3><p>Кинематографичные сцены без усилий</p></div>
+      </article>
+      <article class="feat-card">
+        <span class="feat-badge badge badge--new">Image</span>
+        <div class="media-ph ar-169"><span class="add">+</span><span class="ic">▢</span><span class="lbl">Изображение — место для примера GPT Image 2</span></div>
+        <div class="feat-meta"><h3>GPT Image 2</h3><p>Генерация и точные правки</p></div>
+      </article>
+      <article class="feat-card">
+        <span class="feat-badge badge badge--pro">40+ эффектов</span>
+        <div class="media-ph ar-169"><span class="add">+</span><span class="ic">🪄</span><span class="lbl">Видео/Фото — место для примеров пресетов</span></div>
+        <div class="feat-meta"><h3>Пресеты</h3><p>Виральные эффекты в один клик</p></div>
+      </article>
+    </div>
+
+    <!-- АКЦИЯ 30% OFF с таймером -->
+    <div class="promo-deal" data-countdown="7935">
+      <div class="deal-body">
+        <p class="deal-kicker">Персональная скидка активирована</p>
+        <h2>−30% на 2 часа</h2>
+        <ul class="deal-perks">
+          <li>Безлимит Nano Banana Pro и Seedance 2.0</li>
+          <li>До 9 000 кредитов в месяц</li>
+          <li>Marketing Studio, Cinema Studio и AI Influencer</li>
+        </ul>
+      </div>
+      <div class="deal-side">
+        <div class="countdown" aria-label="До конца акции">
+          <div class="cd-unit"><b data-cd="h">02</b><span>часов</span></div>
+          <div class="cd-unit"><b data-cd="m">12</b><span>минут</span></div>
+          <div class="cd-unit"><b data-cd="s">27</b><span>секунд</span></div>
+        </div>
+        <a href="pricing.html" class="btn btn-solid btn-lg btn-block">Забрать −30%</a>
+      </div>
+    </div>
+
+    <!-- ИНСТРУМЕНТЫ -->
+    <div class="exp-sec-head"><h2>Инструменты</h2><a href="register.html">Все →</a></div>
+    <div class="exp-grid">
+      <a class="exp-tool" href="create.html">
+        <div class="media-ph ar-1610"><span class="add">+</span><span class="ic">🍌</span><span class="lbl">Пример — изображение</span></div>
+        <div class="exp-tool-row"><span class="ic">◆</span><div><h4>Nano Banana Pro</h4><p>Генерация изображений</p></div><span class="badge">Image</span></div>
+      </a>
+      <a class="exp-tool" href="cinema-studio.html">
+        <div class="media-ph ar-1610"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Пример — видео</span></div>
+        <div class="exp-tool-row"><span class="ic">⚡</span><div><h4>Seedance 2.0</h4><p>Видео за секунды</p></div><span class="badge">Video</span></div>
+      </a>
+      <a class="exp-tool" href="marketing-studio.html">
+        <div class="media-ph ar-1610"><span class="add">+</span><span class="ic">◈</span><span class="lbl">Пример — кампания</span></div>
+        <div class="exp-tool-row"><span class="ic">◈</span><div><h4>Marketing Studio</h4><p>Кампания из промта</p></div><span class="badge badge--new">Тренд</span></div>
+      </a>
+      <a class="exp-tool" href="cinema-studio.html">
+        <div class="media-ph ar-1610"><span class="add">+</span><span class="ic">🎬</span><span class="lbl">Пример — сцена</span></div>
+        <div class="exp-tool-row"><span class="ic">🎬</span><div><h4>Cinema Studio</h4><p>Кинематографичные сцены</p></div><span class="badge">Video</span></div>
+      </a>
+      <a class="exp-tool" href="ai-influencer.html">
+        <div class="media-ph ar-1610"><span class="add">+</span><span class="ic">☺</span><span class="lbl">Пример — персонаж</span></div>
+        <div class="exp-tool-row"><span class="ic">☺</span><div><h4>AI Influencer</h4><p>Свой ИИ-персонаж</p></div><span class="badge badge--new">New</span></div>
+      </a>
+      <a class="exp-tool" href="create.html">
+        <div class="media-ph ar-1610"><span class="add">+</span><span class="ic">G</span><span class="lbl">Пример — изображение</span></div>
+        <div class="exp-tool-row"><span class="ic">G</span><div><h4>GPT Image 2</h4><p>Генерация и правки</p></div><span class="badge">Image</span></div>
+      </a>
+      <a class="exp-tool" href="create.html">
+        <div class="media-ph ar-1610"><span class="add">+</span><span class="ic">🪄</span><span class="lbl">Пример — эффект</span></div>
+        <div class="exp-tool-row"><span class="ic">🪄</span><div><h4>Пресеты</h4><p>40+ виральных эффектов</p></div><span class="badge badge--new">New</span></div>
+      </a>
+      <a class="exp-tool" href="create.html">
+        <div class="media-ph ar-1610"><span class="add">+</span><span class="ic">▦</span><span class="lbl">Пример — холст</span></div>
+        <div class="exp-tool-row"><span class="ic">▦</span><div><h4>CaretNeuro Canvas</h4><p>Медиа на ИИ-холсте</p></div><span class="badge">Beta</span></div>
+      </a>
+    </div>
+
+    <!-- ТРЕНДЫ СООБЩЕСТВА (пустые слоты) -->
+    <div class="exp-sec-head"><h2>Тренды сообщества</h2><a href="register.html">Смотреть ленту →</a></div>
+    <div class="comm-grid">
+      <div class="media-ph ar-916"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Слот</span></div>
+      <div class="media-ph ar-916"><span class="add">+</span><span class="ic">▢</span><span class="lbl">Слот</span></div>
+      <div class="media-ph ar-916"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Слот</span></div>
+      <div class="media-ph ar-916"><span class="add">+</span><span class="ic">▢</span><span class="lbl">Слот</span></div>
+      <div class="media-ph ar-916"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Слот</span></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container container--wide">
+      <div class="footer-grid" style="border-top:0; padding-top:0">
+        <div class="footer-about">
+          <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M15 15l11 9-11 9" fill="none" stroke="#1A0E0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="33.5" r="3.6" fill="#1A0E0C"/></svg><span class="logo-word">caret<span class="n">neuro</span></span></a>
+          <p>AI-студия генерации медиа. Сделано в России. Часть экосистемы CaretLab.</p>
+        </div>
+        <div class="f-col"><p class="f-cap">Студии</p><a href="marketing-studio.html">Marketing Studio</a><a href="cinema-studio.html">Cinema Studio</a><a href="ai-influencer.html">AI Influencer</a><a href="create.html">Студия</a></div>
+        <div class="f-col"><p class="f-cap">Аккаунт</p><a href="register.html">Регистрация</a><a href="login.html">Вход</a><a href="dashboard.html">Кабинет</a><a href="pricing.html">Тарифы</a></div>
+        <div class="f-col"><p class="f-cap">Правовое</p><a href="privacy.html">Конфиденциальность</a><a href="privacy.html#consent">Согласие на обработку ПДн</a><a href="https://pd.rkn.gov.ru/" target="_blank" rel="noopener">Роскомнадзор</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year-now>2026</span> CaretNeuro — все права защищены</span>
+        <span>ИНН 0000000000 · <a href="mailto:hello@caretneuro.ru">hello@caretneuro.ru</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=13" defer></script>
+</body>
+</html>

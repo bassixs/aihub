@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinema Studio — CaretNeuro</title>
+  <meta name="description" content="Cinema Studio CaretNeuro: кинематографичная генерация видео. Движение камеры, киношные пресеты, старт-кадр.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=22">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="appbar" data-header>
+    <div class="appbar-inner">
+      <a href="index.html" class="logo" aria-label="CaretNeuro, на главную">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M15 15l11 9-11 9" fill="none" stroke="#1A0E0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="33.5" r="3.6" fill="#1A0E0C"/></svg>
+        <span class="logo-word">caret<span class="n">neuro</span></span>
+      </a>
+      <nav class="appnav" aria-label="Основная навигация">
+        <a class="appnav-link" href="index.html">Explore</a>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="image-studio.html">Image <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"><p class="drop-head">Модели изображений</p>
+            <a class="drop-item" href="create.html"><span class="drop-ic">◆</span><span><b>FLUX.1</b><small>Фотореализм</small></span></a>
+            <a class="drop-item" href="create.html"><span class="drop-ic">🍌</span><span><b>Nano Banana Pro</b><small>Правки по тексту</small></span></a>
+            <a class="drop-item" href="create.html"><span class="drop-ic">G</span><span><b>GPT Image 2</b><small>Генерация и правки</small></span></a>
+          </div>
+        </div>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="video-studio.html">Video <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"><p class="drop-head">Модели видео</p>
+            <a class="drop-item" href="cinema-studio.html"><span class="drop-ic">▷</span><span><b>Kling 2.5</b><small>Кинематографичное видео</small></span></a>
+            <a class="drop-item" href="cinema-studio.html"><span class="drop-ic">⚡</span><span><b>Seedance 2.0</b><small>Видео за секунды</small></span></a>
+            <a class="drop-item" href="cinema-studio.html"><span class="drop-ic">◎</span><span><b>Google Veo 3</b><small>Видео со звуком</small></span></a>
+          </div>
+        </div>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="audio-studio.html">Audio <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"><p class="drop-head">Голос и звук</p>
+            <a class="drop-item" href="create.html"><span class="drop-ic">♪</span><span><b>ElevenLabs</b><small>Озвучка (TTS)</small></span></a>
+            <a class="drop-item" href="create.html"><span class="drop-ic">Я</span><span><b>Yandex SpeechKit</b><small>Русский голос</small></span></a>
+          </div>
+        </div>
+        <a class="appnav-link" href="marketing-studio.html">Marketing Studio</a>
+        <a class="appnav-link active" href="cinema-studio.html">Cinema Studio</a>
+        <a class="appnav-link" href="ai-influencer.html">AI Influencer</a>
+        <a class="appnav-link" href="canvas.html">Канва</a>
+      </nav>
+      <div class="appbar-right">
+        <button class="search-pill" aria-label="Поиск"><span class="ico-search" aria-hidden="true"></span><span class="sp-t">Поиск</span></button>
+        <a class="btn-upgrade" href="pricing.html">Улучшить<span class="off-badge">30% OFF</span></a>
+        <a class="assets-btn" href="dashboard.html"><span class="ico-folder" aria-hidden="true"></span><span class="ab-t">Библиотека</span></a>
+        <a class="avatar" href="dashboard.html">Ф</a>
+        <button class="burger" data-burger aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" data-menu aria-label="Мобильное меню">
+    <div class="menu-links">
+      <a class="menu-link" href="index.html"><span class="ml-num">01</span>Explore</a>
+      <a class="menu-link" href="marketing-studio.html"><span class="ml-num">02</span>Marketing Studio</a>
+      <a class="menu-link" href="cinema-studio.html"><span class="ml-num">03</span>Cinema Studio</a>
+      <a class="menu-link" href="ai-influencer.html"><span class="ml-num">04</span>AI Influencer</a>
+      <a class="menu-link" href="pricing.html"><span class="ml-num">05</span>Тарифы</a>
+    </div>
+    <div class="menu-foot"><a href="login.html">Войти</a></div>
+  </nav>
+
+  <section class="studio-hero">
+    <div class="hero-blob" aria-hidden="true"></div>
+    <h1>Кинематографичные сцены<br><span class="grad-text">без усилий</span></h1>
+    <p class="lead">Опишите кадр, задайте движение камеры и киношный стиль — получите видео уровня продакшена. Старт-кадр, пресеты и контроль динамики в одном окне.</p>
+  </section>
+
+  <div class="ws">
+    <aside class="ws-panel">
+      <div class="seg" data-seg><button class="active">Текст → Видео</button><button>Кадр → Видео</button></div>
+
+      <div class="ctrl-row"><span class="lbl">Опишите сцену</span>
+        <div class="prompt-box"><textarea data-prompt placeholder="Например: одинокий байкер мчит по ночному городу под дождём, отражения неона, медленный облёт камеры, кинематографично…"></textarea></div>
+      </div>
+
+      <div class="step-row"><span class="step-n">＋</span><div><div class="st-b">Старт-кадр (необязательно)</div><div class="st-h">Оживите своё изображение</div></div></div>
+      <!-- ВСТАВЬТЕ СТАРТ-КАДР -->
+      <label class="upload-zone"><span class="ic">⤒</span><span class="u-t">Загрузите изображение</span><span class="u-h">PNG, JPG — место для вашего кадра</span></label>
+
+      <div class="ctrl-row"><span class="lbl">Модель</span>
+        <select class="select" data-models="video"></select>
+      </div>
+
+      <div class="ctrl-row"><span class="lbl">Движение камеры</span>
+        <div class="chips"><span class="chip" data-chip>Долли</span><span class="chip active" data-chip>Облёт</span><span class="chip" data-chip>Кран</span><span class="chip" data-chip>Зум</span><span class="chip" data-chip>Панорама</span><span class="chip" data-chip>Тревеллинг</span></div>
+      </div>
+
+      <div class="ctrl-row"><span class="lbl">Кино-пресеты</span>
+        <div class="chips"><span class="chip" data-chip>Нуар</span><span class="chip active" data-chip>Золотой час</span><span class="chip" data-chip>Киберпанк</span><span class="chip" data-chip>Драма</span><span class="chip" data-chip>Винтаж 35мм</span></div>
+      </div>
+
+      <div class="ctrl-row"><span class="lbl">Соотношение</span>
+        <div class="seg" data-seg><button class="active">16:9</button><button>9:16</button><button>2.39:1</button></div>
+      </div>
+
+      <div class="ctrl-row"><span class="lbl">Длительность</span>
+        <select class="select"><option>5 секунд — 80 кр.</option><option>10 секунд — 160 кр.</option><option>30 секунд — 480 кр.</option></select>
+      </div>
+
+      <div class="genwin-bar" data-genbar><i style="width:0"></i></div>
+      <button class="btn btn-grad btn-block btn-lg" data-generate>Снять сцену · 160 кр.</button>
+      <p class="muted" style="font:500 12px/1.5 var(--ff-m); text-align:center">⚡ Демо-интерфейс. Подключение моделей — на финальном этапе.</p>
+    </aside>
+
+    <section class="ws-stage">
+      <div class="panel-head"><h2>Кадр</h2><span class="badge badge--grad">★ превью 16:9</span></div>
+      <!-- ВСТАВЬТЕ ГЛАВНОЕ ВИДЕО -->
+      <div class="media-ph ar-169" style="min-height:300px"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Видео 16:9 — главный результат генерации</span></div>
+      <div>
+        <p class="lbl" style="font:500 12px/1 var(--ff-m); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:10px">Варианты</p>
+        <div class="out-grid cols-4">
+          <div class="media-ph ar-169"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Вариант 1</span></div>
+          <div class="media-ph ar-169"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Вариант 2</span></div>
+          <div class="media-ph ar-169"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Вариант 3</span></div>
+          <div class="media-ph ar-169"><span class="add">+</span><span class="ic">▶</span><span class="lbl">Вариант 4</span></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:6px">
+        <button class="btn btn-dark btn-sm">↻ Вариации</button>
+        <button class="btn btn-dark btn-sm">⤢ Апскейл 4K</button>
+        <button class="btn btn-dark btn-sm">♪ Добавить звук</button>
+        <button class="btn btn-grad btn-sm" style="margin-left:auto">↓ Скачать</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/main.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Студия — CaretNeuro</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=22">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="app">
+    <aside class="side">
+      <a href="index.html" class="logo">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M15 15l11 9-11 9" fill="none" stroke="#1A0E0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="33.5" r="3.6" fill="#1A0E0C"/></svg>
+        <span class="logo-word">caret<span class="n">neuro</span></span>
+      </a>
+      <a class="side-link" href="dashboard.html"><span class="ic">▦</span>Обзор</a>
+      <a class="side-link active" href="create.html"><span class="ic">✦</span>Студия<span class="tag">NEW</span></a>
+      <a class="side-link" href="video-studio.html"><span class="ic">▷</span>Видео</a>
+      <a class="side-link" href="image-studio.html"><span class="ic">▢</span>Изображения</a>
+      <a class="side-link" href="audio-studio.html"><span class="ic">♪</span>Озвучка</a>
+      <p class="side-cap">Студии</p>
+      <a class="side-link" href="marketing-studio.html"><span class="ic">◈</span>Marketing Studio</a>
+      <a class="side-link" href="cinema-studio.html"><span class="ic">🎬</span>Cinema Studio</a>
+      <a class="side-link" href="ai-influencer.html"><span class="ic">☺</span>AI Influencer</a>
+      <a class="side-link" href="canvas.html"><span class="ic">▦</span>Канва</a>
+      <p class="side-cap">Аккаунт</p>
+      <a class="side-link" href="pricing.html"><span class="ic">◆</span>Тарифы</a>
+      <div class="side-foot">
+        <div class="side-credits">
+          <span class="lbl">Кредиты</span>
+          <div class="val">340 <span style="font:500 13px/1 var(--ff-m); color:var(--muted)">/ 1000</span></div>
+          <div class="bar"><i></i></div>
+          <a href="pricing.html" class="btn btn-grad btn-sm btn-block">Пополнить</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <button class="burger" data-burger aria-label="Меню" style="display:flex"><span></span><span></span></button>
+        <h1>Студия</h1>
+        <div class="topbar-right">
+          <button class="icon-btn" aria-label="История">⏱</button>
+          <div class="avatar">Ф</div>
+        </div>
+      </div>
+
+      <div class="app-body">
+        <div class="studio">
+          <!-- управление -->
+          <div class="studio-controls" data-reveal>
+            <div class="seg" data-seg>
+              <button class="active">Видео</button>
+              <button>Фото</button>
+              <button>Голос</button>
+            </div>
+
+            <div class="ctrl-row">
+              <span class="lbl">Промт</span>
+              <div class="prompt-box">
+                <textarea data-prompt placeholder="Опишите, что создать. Например: динамичный ролик про запуск кофейни, тёплый свет, кинематографичный стиль, 10 секунд…"></textarea>
+              </div>
+            </div>
+
+            <div class="ctrl-row">
+              <span class="lbl">Стиль (быстрые подсказки)</span>
+              <div class="chips">
+                <span class="chip" data-chip>кинематографично</span>
+                <span class="chip" data-chip>неон</span>
+                <span class="chip" data-chip>3D-рендер</span>
+                <span class="chip" data-chip>аниме</span>
+                <span class="chip" data-chip>гиперреализм</span>
+              </div>
+            </div>
+
+            <div class="ctrl-row">
+              <span class="lbl">Модель</span>
+              <select class="select" data-models data-auto="1"></select>
+            </div>
+
+            <div class="ctrl-row">
+              <span class="lbl">Соотношение сторон</span>
+              <div class="seg" data-seg>
+                <button class="active">16:9</button>
+                <button>9:16</button>
+                <button>1:1</button>
+              </div>
+            </div>
+
+            <div class="ctrl-row">
+              <span class="lbl">Длительность</span>
+              <select class="select">
+                <option>5 секунд — 40 кредитов</option>
+                <option>10 секунд — 80 кредитов</option>
+                <option>30 секунд — 240 кредитов</option>
+              </select>
+            </div>
+
+            <div class="genwin-bar" data-genbar><i style="width:0"></i></div>
+            <button class="btn btn-grad btn-block btn-lg" data-generate>Сгенерировать · 80 кр.</button>
+            <p class="muted" style="font:500 12px/1.5 var(--ff-m); text-align:center">⚡ Это демо-интерфейс. Подключение моделей — на финальном этапе.</p>
+          </div>
+
+          <!-- холст -->
+          <div class="studio-canvas" data-reveal data-delay="0.08">
+            <div class="panel-head"><h2>Результаты</h2><span class="badge badge--grad">★ превью</span></div>
+            <div class="canvas-grid">
+              <div class="canvas-tile"><span class="play">▶</span></div>
+              <div class="canvas-tile"><span class="play">▶</span></div>
+              <div class="canvas-tile"><span class="play">▶</span></div>
+              <div class="canvas-tile"><span class="play">▶</span></div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap">
+              <button class="btn btn-dark btn-sm">↻ Вариации</button>
+              <button class="btn btn-dark btn-sm">⤢ Апскейл 4K</button>
+              <button class="btn btn-dark btn-sm">♪ Добавить звук</button>
+              <button class="btn btn-grad btn-sm" style="margin-left:auto">↓ Скачать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="menu" data-menu aria-label="Мобильное меню">
+    <div class="menu-links">
+      <a class="menu-link" href="dashboard.html"><span class="ml-num">01</span>Обзор</a>
+      <a class="menu-link" href="create.html"><span class="ml-num">02</span>Студия</a>
+      <a class="menu-link" href="pricing.html"><span class="ml-num">03</span>Тарифы</a>
+      <a class="menu-link" href="index.html"><span class="ml-num">04</span>На сайт</a>
+    </div>
+    <div class="menu-foot"><a href="login.html">Выйти</a></div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js?v=13" defer></script>
+</body>
+</html>

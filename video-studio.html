@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Студия видео — CaretNeuro</title>
+  <meta name="description" content="Студия видео CaretNeuro: создавайте ролики в один клик. 250+ пресетов камеры и VFX.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=22">
+</head>
+<body>
+  <div class="video-bg" aria-hidden="true">
+    <span class="vbeam vbeam1"></span>
+    <span class="vbeam vbeam2"></span>
+  </div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="appbar" data-header>
+    <div class="appbar-inner">
+      <a href="index.html" class="logo" aria-label="CaretNeuro, на главную">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M15 15l11 9-11 9" fill="none" stroke="#1A0E0C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.5" cy="33.5" r="3.6" fill="#1A0E0C"/></svg>
+        <span class="logo-word">caret<span class="n">neuro</span></span>
+      </a>
+      <nav class="appnav" aria-label="Основная навигация">
+        <a class="appnav-link" href="index.html">Explore</a>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="image-studio.html">Image <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"><p class="drop-head">Модели изображений</p>
+            <a class="drop-item" href="image-studio.html"><span class="drop-ic">◆</span><span><b>FLUX.1</b><small>Фотореализм</small></span></a>
+            <a class="drop-item" href="image-studio.html"><span class="drop-ic">🍌</span><span><b>Nano Banana Pro</b><small>Правки по тексту</small></span></a>
+            <a class="drop-item" href="image-studio.html"><span class="drop-ic">G</span><span><b>GPT Image 2</b><small>Генерация и правки</small></span></a>
+          </div>
+        </div>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="video-studio.html">Video <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"></div>
+        </div>
+        <div class="appnav-item has-drop" data-drop>
+          <a class="appnav-link" href="audio-studio.html">Audio <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="drop"><p class="drop-head">Голос и звук</p>
+            <a class="drop-item" href="audio-studio.html"><span class="drop-ic">♪</span><span><b>ElevenLabs</b><small>Озвучка (TTS)</small></span></a>
+            <a class="drop-item" href="audio-studio.html"><span class="drop-ic">Я</span><span><b>Yandex SpeechKit</b><small>Русский голос</small></span></a>
+          </div>
+        </div>
+        <a class="appnav-link" href="marketing-studio.html">Marketing Studio</a>
+        <a class="appnav-link" href="cinema-studio.html">Cinema Studio</a>
+        <a class="appnav-link" href="ai-influencer.html">AI Influencer</a>
+        <a class="appnav-link" href="canvas.html">Канва</a>
+      </nav>
+      <div class="appbar-right">
+        <button class="search-pill" aria-label="Поиск"><span class="ico-search" aria-hidden="true"></span><span class="sp-t">Поиск</span></button>
+        <a class="btn-upgrade" href="pricing.html">Улучшить<span class="off-badge">30% OFF</span></a>
+        <a class="assets-btn" href="dashboard.html"><span class="ico-folder" aria-hidden="true"></span><span class="ab-t">Библиотека</span></a>
+        <a class="avatar" href="dashboard.html">Ф</a>
+        <button class="burger" data-burger aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu" data-menu aria-label="Мобильное меню">
+    <div class="menu-links">
+      <a class="menu-link" href="index.html"><span class="ml-num">01</span>Explore</a>
+      <a class="menu-link" href="image-studio.html"><span class="ml-num">02</span>Студия Image</a>
+      <a class="menu-link" href="video-studio.html"><span class="ml-num">03</span>Студия Video</a>
+      <a class="menu-link" href="audio-studio.html"><span class="ml-num">04</span>Студия Audio</a>
+      <a class="menu-link" href="canvas.html"><span class="ml-num">05</span>Канва</a>
+      <a class="menu-link" href="pricing.html"><span class="ml-num">06</span>Тарифы</a>
+    </div>
+    <div class="menu-foot"><a href="login.html">Войти</a></div>
+  </nav>
+
+  <div class="ws ws-left">
+    <!-- сцена -->
+    <section class="vs-stage">
+      <div class="stage-toggle">
+        <div class="seg-toggle" data-seg-toggle role="tablist" aria-label="Режим студии">
+          <button class="seg-opt active" role="tab" aria-selected="true" data-seg-val="history">
+            <span class="seg-ic"><i style="-webkit-mask-image:url(assets/icons/folder.svg);mask-image:url(assets/icons/folder.svg)"></i></span>История
+          </button>
+          <button class="seg-opt" role="tab" aria-selected="false" data-seg-val="howto">
+            <span class="seg-ic"><i style="-webkit-mask-image:url(assets/icons/info.svg);mask-image:url(assets/icons/info.svg)"></i></span>Как это работает
+          </button>
+        </div>
+      </div>
+      <div class="vs-head">
+        <h1>Создавайте видео <span class="grad-text">в один клик</span></h1>
+        <p>250+ пресетов для управления камерой, кадрированием и VFX высокого качества — или общий пресет для ручного контроля.</p>
+      </div>
+      <div class="howto">
+        <!-- ВСТАВЬТЕ ПРИМЕРЫ -->
+        <article class="howto-card">
+          <div class="media-ph"><span class="ic">⤒</span><span class="lbl">Кадр для старта</span></div>
+          <span class="howto-step">● Шаг 1</span>
+          <h3>Добавь изображение</h3>
+          <p>Загрузите или сгенерируйте кадр, чтобы начать анимацию.</p>
+        </article>
+        <article class="howto-card">
+          <div class="media-ph"><span class="ic">🪄</span><span class="lbl">Пресет движения</span></div>
+          <span class="howto-step">● Шаг 2</span>
+          <h3>Выбери пресет</h3>
+          <p>Выберите пресет, чтобы задать движение и стиль кадра.</p>
+        </article>
+        <article class="howto-card">
+          <div class="media-ph"><span class="ic">▶</span><span class="lbl">Финальное видео</span></div>
+          <span class="howto-step">● Шаг 3</span>
+          <h3>Получи видео</h3>
+          <p>Нажмите «Сгенерировать» — и получите готовый ролик!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- управление -->
+    <aside class="ws-panel">
+      <!-- переключатель режимов -->
+      <div class="panel-tabs" data-modes>
+        <button class="ptab active" data-mode="create">Видео</button>
+        <button class="ptab" data-mode="edit">Редактировать</button>
+        <button class="ptab" data-mode="motion">Motion</button>
+      </div>
+
+      <div class="preset-card">
+        <!-- ВСТАВЬТЕ ПРЕВЬЮ ПРЕСЕТА -->
+        <div class="media-ph"><span class="ic">▶</span><span class="lbl">Превью пресета</span></div>
+        <span class="pc-change">✎ Сменить</span>
+        <div class="pc-meta"><b class="grad-text">GENERAL</b><small>Seedance 2.0 Fast</small></div>
+      </div>
+
+      <!-- окно загрузки медиа -->
+      <div class="up-media" data-upload>
+        <div class="um-default">
+          <div class="um-icons">
+            <button class="um-circle" type="button" aria-label="Загрузить изображение" data-up="image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m4 16 4.5-4 5 4.5L17 13l3 3"/></svg>
+            </button>
+            <button class="um-circle" type="button" aria-label="Загрузить видео" data-up="video">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M8 5v14"/><path d="m13 9 4 3-4 3z" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button class="um-circle" type="button" aria-label="Загрузить аудио" data-up="audio">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+            </button>
+          </div>
+          <div class="um-title">Загрузить медиа</div>
+          <div class="um-sub">Изображение, видео или аудио</div>
+        </div>
+        <div class="um-preview" data-umpreview hidden>
+          <div class="um-thumb" data-umthumb></div>
+          <div class="um-info"><span class="um-name" data-umname></span><span class="um-kind" data-umkind></span></div>
+          <button class="um-remove" type="button" data-umremove aria-label="Убрать медиа">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- промт -->
+      <div class="prompt-panel">
+        <span class="pp-title">Промт</span>
+        <textarea data-prompt placeholder="Опишите сцену детально. Используйте @ для ссылки на ассеты…"></textarea>
+        <div class="chips">
+          <span class="chip" data-chip>@ Elements</span>
+          <span class="chip" data-chip><svg class="chip-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>Звук Off</span>
+        </div>
+      </div>
+
+      <!-- модель -->
+      <a class="model-row" href="#" data-modeltrigger>
+        <span class="mr-l">
+          <small>Модель</small>
+          <b><span data-modelname>Seedance 2.0 Fast</span> <i class="bars" aria-hidden="true"><span></span><span></span><span></span></i></b>
+        </span>
+        <span class="mr-chev">›</span>
+      </a>
+
+      <div class="pill-row">
+        <button type="button" class="pill-stat" data-durpill aria-haspopup="dialog">⏱ <span data-durval>5</span>с</button>
+        <button type="button" class="pill-stat" data-arpill aria-haspopup="menu">▭ <span data-arval>16:9</span></button>
+        <span class="pill-stat">◷ 720p</span>
+      </div>
+
+      <button class="btn btn-grad btn-block" data-generate>Сгенерировать <span class="gen-spark">✦</span> 18</button>
+    </aside>
+  </div>
+
+  <!-- панель добавления медиа -->
+  <div class="ml-overlay" data-mloverlay hidden>
+    <div class="ml-backdrop" data-mlclose></div>
+    <aside class="ml-drawer" role="dialog" aria-modal="true" aria-label="Добавить медиа">
+      <div class="ml-head">
+        <div class="seg-toggle ml-tabs" data-mltabs role="tablist">
+          <button class="seg-opt active" role="tab" aria-selected="true" data-mltab="upload">
+            <span class="seg-ic"><i style="-webkit-mask-image:url(assets/icons/upload-device.svg);mask-image:url(assets/icons/upload-device.svg)"></i></span>Загрузить
+          </button>
+          <button class="seg-opt" role="tab" aria-selected="false" data-mltab="library">
+            <span class="seg-ic"><i style="-webkit-mask-image:url(assets/icons/folder.svg);mask-image:url(assets/icons/folder.svg)"></i></span>Библиотека
+          </button>
+        </div>
+        <button class="ml-close" data-mlclose aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="ml-body">
+        <div class="ml-pane" data-mlpane="upload">
+          <label class="ml-dropzone">
+            <input type="file" accept="image/*,video/*,audio/*" hidden>
+            <span class="dz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg></span>
+            <span class="dz-t">Загрузить с устройства</span>
+            <span class="dz-h">Перетащите файл сюда или нажмите, чтобы выбрать</span>
+            <span class="dz-formats">PNG · JPG · MP4 · MOV · MP3 · WAV</span>
+          </label>
+        </div>
+        <div class="ml-pane" data-mlpane="library" hidden>
+          <p class="ml-lib-title">Ваши генерации</p>
+          <div class="ml-lib-grid">
+            <button class="ml-tile" type="button" data-libtile data-kind="image" data-name="Закат над городом" style="background:radial-gradient(120% 120% at 30% 20%, #FF8A3D, #2a1610 70%)"><span class="ml-tile-k">IMG</span></button>
+            <button class="ml-tile" type="button" data-libtile data-kind="video" data-name="Полёт над морем" style="background:radial-gradient(120% 120% at 70% 30%, #FF4D6D, #2a1014 70%)"><span class="ml-tile-k">VIDEO</span></button>
+            <button class="ml-tile" type="button" data-libtile data-kind="audio" data-name="Эмбиент-трек" style="background:conic-gradient(from 120deg at 50% 50%, #FF4D6D, #FF8A3D, #FF4D6D)"><span class="ml-tile-k">AUDIO</span></button>
+            <button class="ml-tile" type="button" data-libtile data-kind="image" data-name="Портрет в неоне" style="background:radial-gradient(120% 120% at 50% 80%, #FF4D6D, #1c0d10 72%)"><span class="ml-tile-k">IMG</span></button>
+            <button class="ml-tile" type="button" data-libtile data-kind="video" data-name="Танец в студии" style="background:radial-gradient(120% 120% at 20% 60%, #FFA452, #2a1610 70%)"><span class="ml-tile-k">VIDEO</span></button>
+            <button class="ml-tile" type="button" data-libtile data-kind="image" data-name="Абстракция" style="background:linear-gradient(135deg, #6e2030, #FF4D6D 60%, #FF8A3D)"><span class="ml-tile-k">IMG</span></button>
+          </div>
+          <p class="ml-lib-note">Здесь появятся ваши сохранённые генерации.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- выбор модели -->
+  <div class="model-pop-overlay" data-modelpop hidden>
+    <div class="model-pop-backdrop" data-modelclose></div>
+    <div class="model-pop" role="dialog" aria-label="Выбор модели">
+      <div class="mp-col mp-list">
+        <p class="mp-h">Топ модели</p>
+        <div data-mptop></div>
+        <p class="mp-h">Все модели</p>
+        <div data-mpfams></div>
+      </div>
+      <div class="mp-col mp-versions" data-mpversions></div>
+    </div>
+  </div>
+
+  <!-- выбор длительности -->
+  <div class="dur-pop-overlay" data-durpop hidden>
+    <div class="dur-pop-backdrop" data-durclose></div>
+    <div class="dur-pop" role="dialog" aria-label="Длительность">
+      <p class="dur-pop-h">Длительность</p>
+      <div class="dur-slider">
+        <div class="dur-track"><div class="dur-fill" data-durfill><span class="dur-bubble" data-durbubble>5с</span></div></div>
+        <input type="range" min="3" max="15" step="1" value="5" data-durrange aria-label="Длительность в секундах">
+      </div>
+    </div>
+  </div>
+
+  <!-- выбор формата (соотношение сторон) -->
+  <div class="ar-pop-overlay" data-arpop hidden>
+    <div class="ar-pop-backdrop" data-arclose></div>
+    <div class="ar-pop" role="menu" aria-label="Формат" data-aroptions></div>
+  </div>
+
+  <script src="js/main.js?v=13" defer></script>
+  <script>
+  (function(){
+    var overlay = document.querySelector('[data-mloverlay]');
+    var trigger = document.querySelector('[data-upload]');
+    if(!overlay || !trigger) return;
+    function open(){ overlay.hidden = false; void overlay.offsetWidth; overlay.classList.add('open'); }
+    function close(){ overlay.classList.remove('open'); setTimeout(function(){ overlay.hidden = true; }, 320); }
+    trigger.addEventListener('click', open);
+    overlay.querySelectorAll('[data-mlclose]').forEach(function(b){ b.addEventListener('click', close); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !overlay.hidden) close(); });
+    var tabs = overlay.querySelectorAll('[data-mltab]');
+    var panes = overlay.querySelectorAll('[data-mlpane]');
+    tabs.forEach(function(t){ t.addEventListener('click', function(){
+      tabs.forEach(function(x){ var on = x === t; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); });
+      panes.forEach(function(p){ p.hidden = p.getAttribute('data-mlpane') !== t.getAttribute('data-mltab'); });
+    }); });
+
+    var KIND = { image: 'Изображение', video: 'Видео', audio: 'Аудио' };
+    var thumb = trigger.querySelector('[data-umthumb]');
+    var preview = trigger.querySelector('[data-umpreview]');
+    var nameEl = trigger.querySelector('[data-umname]');
+    var kindEl = trigger.querySelector('[data-umkind]');
+    var currentUrl = null;
+    var audioSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>';
+
+    function clearUrl(){ if(currentUrl){ URL.revokeObjectURL(currentUrl); currentUrl = null; } }
+
+    function setMedia(opts){
+      clearUrl();
+      thumb.innerHTML = '';
+      thumb.removeAttribute('style');
+      if(opts.url){ currentUrl = opts.url; }
+      if(opts.kind === 'image' && opts.url){
+        var img = document.createElement('img'); img.src = opts.url; img.alt = ''; thumb.appendChild(img);
+      } else if(opts.kind === 'video' && opts.url){
+        var v = document.createElement('video'); v.src = opts.url; v.muted = true; v.playsInline = true; v.preload = 'metadata'; thumb.appendChild(v);
+      } else if(opts.bg){
+        thumb.style.background = opts.bg;
+      } else {
+        thumb.innerHTML = audioSvg;
+      }
+      nameEl.textContent = opts.name || 'Медиа';
+      kindEl.textContent = KIND[opts.kind] || '';
+      preview.hidden = false;
+      trigger.classList.add('has-media');
+      close();
+    }
+
+    function clearMedia(){ clearUrl(); preview.hidden = true; thumb.innerHTML = ''; thumb.removeAttribute('style'); trigger.classList.remove('has-media'); }
+
+    var fileInput = overlay.querySelector('input[type=file]');
+    var dropzone = overlay.querySelector('.ml-dropzone');
+    function handleFile(file){
+      if(!file) return;
+      var kind = file.type.indexOf('image') === 0 ? 'image' : file.type.indexOf('video') === 0 ? 'video' : 'audio';
+      setMedia({ kind: kind, name: file.name, url: (kind === 'audio' ? null : URL.createObjectURL(file)) });
+    }
+    fileInput.addEventListener('change', function(){ handleFile(fileInput.files[0]); fileInput.value = ''; });
+    ['dragover','dragenter'].forEach(function(ev){ dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); }); });
+    ['dragleave','dragend'].forEach(function(ev){ dropzone.addEventListener(ev, function(){ dropzone.classList.remove('drag'); }); });
+    dropzone.addEventListener('drop', function(e){ e.preventDefault(); dropzone.classList.remove('drag'); if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+
+    overlay.querySelectorAll('[data-libtile]').forEach(function(tile){
+      tile.addEventListener('click', function(){
+        setMedia({ kind: tile.getAttribute('data-kind'), name: tile.getAttribute('data-name'), bg: tile.style.background });
+      });
+    });
+
+    var removeBtn = trigger.querySelector('[data-umremove]');
+    removeBtn.addEventListener('click', function(e){ e.stopPropagation(); clearMedia(); });
+  })();
+
+  (function(){
+    var pop = document.querySelector('[data-modelpop]');
+    var row = document.querySelector('[data-modeltrigger]');
+    if(!pop || !row) return;
+    var nameEl = row.querySelector('[data-modelname]');
+    var popCard = pop.querySelector('.model-pop');
+    var topWrap = pop.querySelector('[data-mptop]');
+    var famWrap = pop.querySelector('[data-mpfams]');
+    var verWrap = pop.querySelector('[data-mpversions]');
+
+    var TOP = ['Seedance 2.0','Seedance 2.0 Fast','Kling 3.0','Kling 3.0 Turbo','Kling 3.0 Motion Control','HappyHorse','Grok Imagine','Grok Imagine 1.5','Google Veo 3.1 Lite','Wan 2.7'];
+    var FAMILIES = [
+      { name:'Minimax Hailuo', versions:['Minimax Hailuo 2.3 Fast','Minimax Hailuo 2.3','Minimax Hailuo 02 Fast','Minimax Hailuo 02'] },
+      { name:'Kling', versions:['Kling 3.0','Kling 3.0 Turbo','Kling 2.6','Kling O1 Video','Kling O1 Video Edit','Kling Motion Control','Kling 3.0 Motion Control','Kling 2.5 Turbo','Kling 2.1','Kling 2.1 Master'] },
+      { name:'OpenAI Sora 2', versions:['Sora 2','Sora 2 Pro'] },
+      { name:'Google Veo', versions:['Google Veo 3.1 Lite','Google Veo 3.1 Fast','Google Veo 3.1','Google Veo 3 Fast','Google Veo 3'] },
+      { name:'Wan', versions:['Wan 2.7','Wan 2.6','Wan 2.5','Wan 2.5 Fast','Wan 2.2','Wan 2.2 Fast'] },
+      { name:'Seedance', versions:['Seedance 2.0 Fast','Seedance 2.0','Seedance 1.5 Pro','Seedance Pro','Seedance Pro Fast'] },
+      { name:'Grok Imagine', versions:['Grok Imagine','Grok Imagine Pro','Grok Imagine Edit'] },
+      { name:'HappyHorse', versions:[] }
+    ];
+    var current = nameEl.textContent.trim();
+
+    function refreshActive(){
+      pop.querySelectorAll('.mp-item').forEach(function(it){
+        var label = it.querySelector('.mp-label') ? it.querySelector('.mp-label').textContent : '';
+        it.classList.toggle('active', label === current && !it.querySelector('.mp-arrow'));
+      });
+    }
+    function open(){ pop.hidden = false; clearVersions(); refreshActive(); position(); }
+    function close(){ pop.hidden = true; }
+    function position(){
+      var p = pop.querySelector('.model-pop'); var r = row.getBoundingClientRect();
+      p.style.left = Math.max(8, r.left) + 'px';
+      p.style.bottom = (window.innerHeight - r.top + 8) + 'px';
+    }
+    function select(name){ current = name; nameEl.textContent = name; close(); }
+
+    function iconFor(name){
+      if(name.indexOf('Seedance') === 0) return 'bytedance';
+      if(name.indexOf('Kling') === 0) return 'kling';
+      if(name.indexOf('Grok') === 0) return 'grok';
+      if(name.indexOf('Google Veo') === 0 || name.indexOf('Veo') === 0) return 'google';
+      if(name.indexOf('Wan') === 0) return 'qwen';
+      if(name.indexOf('Minimax') === 0) return 'minimax';
+      if(name.indexOf('Sora') === 0 || name.indexOf('OpenAI') === 0) return 'sora';
+      if(name.indexOf('HappyHorse') === 0) return 'happyhorse';
+      return null;
+    }
+    function iconEl(name){
+      var key = iconFor(name);
+      var s = document.createElement('span'); s.className = 'mp-ic';
+      if(key){
+        var i = document.createElement('i');
+        i.style.webkitMaskImage = 'url(assets/model-icons/' + key + '.svg)';
+        i.style.maskImage = 'url(assets/model-icons/' + key + '.svg)';
+        s.appendChild(i);
+      } else {
+        s.classList.add('mp-ic-ph'); s.textContent = (name.charAt(0) || '?').toUpperCase();
+      }
+      return s;
+    }
+    function makeItem(label, opts){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'mp-item';
+      if(label === current) b.classList.add('active');
+      b.appendChild(iconEl(label));
+      var t = document.createElement('span'); t.className = 'mp-label'; t.textContent = label; b.appendChild(t);
+      if(opts && opts.arrow){ var a = document.createElement('span'); a.className = 'mp-arrow'; a.textContent = '›'; b.appendChild(a); }
+      return b;
+    }
+
+    TOP.forEach(function(name){ var b = makeItem(name); b.addEventListener('click', function(){ select(name); }); topWrap.appendChild(b); });
+
+    function showVersions(fam, btn){
+      famWrap.querySelectorAll('.mp-item').forEach(function(x){ x.classList.remove('hovered'); });
+      if(btn) btn.classList.add('hovered');
+      verWrap.innerHTML = '';
+      var h = document.createElement('div'); h.className = 'dropm-ver-h';
+      h.appendChild(iconEl(fam.name));
+      var hn = document.createElement('b'); hn.textContent = fam.name; h.appendChild(hn);
+      verWrap.appendChild(h);
+      fam.versions.forEach(function(v){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'dropm-ver-item';
+        if(v === current) b.classList.add('active');
+        b.textContent = v; b.addEventListener('click', function(){ select(v); }); verWrap.appendChild(b);
+      });
+      verWrap.style.top = '0px';
+      popCard.classList.add('show-ver');
+      // выравниваем верх плавающего окна по наведённому пункту (с защитой от выхода за экран)
+      if(btn){
+        var cr = popCard.getBoundingClientRect(), brr = btn.getBoundingClientRect();
+        var maxTop = (window.innerHeight - 8) - cr.top - verWrap.offsetHeight;
+        verWrap.style.top = Math.max(0, Math.min(brr.top - cr.top, maxTop)) + 'px';
+      }
+    }
+    function clearVersions(){ verWrap.innerHTML = ''; popCard.classList.remove('show-ver'); famWrap.querySelectorAll('.mp-item').forEach(function(x){ x.classList.remove('hovered'); }); }
+    clearVersions();
+    topWrap.querySelectorAll('.mp-item').forEach(function(b){ b.addEventListener('mouseenter', clearVersions); });
+
+    FAMILIES.forEach(function(fam){
+      var has = fam.versions.length > 0;
+      var b = makeItem(fam.name, { arrow: has });
+      if(has){
+        b.addEventListener('mouseenter', function(){ showVersions(fam, b); });
+        b.addEventListener('click', function(){ showVersions(fam, b); });
+      } else {
+        b.addEventListener('mouseenter', clearVersions);
+        b.addEventListener('click', function(){ select(fam.name); });
+      }
+      famWrap.appendChild(b);
+    });
+
+    row.addEventListener('click', function(e){ e.preventDefault(); pop.hidden ? open() : close(); });
+    pop.querySelectorAll('[data-modelclose]').forEach(function(b){ b.addEventListener('click', close); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !pop.hidden) close(); });
+    window.addEventListener('resize', function(){ if(!pop.hidden) position(); });
+
+    function applyHash(){ var m = new URLSearchParams(location.hash.replace(/^#/, '')).get('model'); if(m){ current = m; nameEl.textContent = m; } }
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+  })();
+
+  // выбор длительности видео (ползунок 3–15 с)
+  (function(){
+    var pop = document.querySelector('[data-durpop]');
+    var pill = document.querySelector('[data-durpill]');
+    if(!pop || !pill) return;
+    var card = pop.querySelector('.dur-pop');
+    var range = pop.querySelector('[data-durrange]');
+    var fill = pop.querySelector('[data-durfill]');
+    var bubble = pop.querySelector('[data-durbubble]');
+    var pillVal = pill.querySelector('[data-durval]');
+
+    function render(){
+      var v = +range.value, min = +range.min, max = +range.max;
+      var pct = (v - min) / (max - min) * 100;
+      fill.style.width = pct + '%';
+      bubble.textContent = v + 'с';
+      pillVal.textContent = v;
+    }
+    function position(){
+      var r = pill.getBoundingClientRect();
+      var w = card.offsetWidth || 300;
+      var left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+      card.style.left = Math.round(left) + 'px';
+      card.style.bottom = Math.round(window.innerHeight - r.top + 8) + 'px';
+    }
+    function open(){ pop.hidden = false; render(); position(); }
+    function close(){ pop.hidden = true; }
+
+    pill.addEventListener('click', function(e){ e.preventDefault(); pop.hidden ? open() : close(); });
+    pop.querySelectorAll('[data-durclose]').forEach(function(b){ b.addEventListener('click', close); });
+    range.addEventListener('input', render);
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !pop.hidden) close(); });
+    window.addEventListener('resize', function(){ if(!pop.hidden) position(); });
+
+    render();
+  })();
+
+  // выбор формата (соотношение сторон)
+  (function(){
+    var pop = document.querySelector('[data-arpop]');
+    var pill = document.querySelector('[data-arpill]');
+    if(!pop || !pill) return;
+    var card = pop.querySelector('.ar-pop');
+    var listEl = pop.querySelector('[data-aroptions]');
+    var pillVal = pill.querySelector('[data-arval]');
+    var OPTS = ['Auto','16:9','9:16','4:3','3:4','1:1','21:9'];
+    var current = pillVal.textContent.trim();
+
+    function build(){
+      listEl.innerHTML = '';
+      OPTS.forEach(function(o){
+        var b = document.createElement('button'); b.type = 'button';
+        b.className = 'ar-opt' + (o === current ? ' active' : '');
+        b.setAttribute('role', 'menuitemradio');
+        b.setAttribute('aria-checked', o === current ? 'true' : 'false');
+        var l = document.createElement('span'); l.textContent = o; b.appendChild(l);
+        var c = document.createElement('span'); c.className = 'ar-check'; c.textContent = '✓'; b.appendChild(c);
+        b.addEventListener('click', function(){ select(o); });
+        listEl.appendChild(b);
+      });
+    }
+    function select(o){ current = o; pillVal.textContent = o; close(); }
+    function position(){
+      var r = pill.getBoundingClientRect();
+      var w = card.offsetWidth || 200;
+      var left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+      card.style.left = Math.round(left) + 'px';
+      card.style.bottom = Math.round(window.innerHeight - r.top + 8) + 'px';
+    }
+    function open(){ build(); pop.hidden = false; position(); }
+    function close(){ pop.hidden = true; }
+
+    pill.addEventListener('click', function(e){ e.preventDefault(); pop.hidden ? open() : close(); });
+    pop.querySelectorAll('[data-arclose]').forEach(function(b){ b.addEventListener('click', close); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !pop.hidden) close(); });
+    window.addEventListener('resize', function(){ if(!pop.hidden) position(); });
+  })();
+  </script>
+</body>
+</html>

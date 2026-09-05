@@ -33,8 +33,8 @@
 
     <!-- ВЕРХ-ПРАВО: команда + поделиться + аватар -->
     <div class="board-tr">
-      <button class="board-btn"><span>💬</span> <span>Команда</span></button>
-      <button class="board-btn board-btn--grad">Поделиться</button>
+      <button class="board-btn" type="button" data-team-canvas><span>💬</span> <span>Команда</span></button>
+      <button class="board-btn board-btn--grad" type="button" data-share-canvas>Поделиться</button>
       <a class="avatar" href="dashboard.html" title="Профиль">Ф</a>
     </div>
 
@@ -122,11 +122,11 @@
 
       <!-- ЛЕВАЯ ПАНЕЛЬ: история + масштаб -->
       <div class="board-rail">
-        <button title="Отменить" aria-label="Отменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a6 6 0 0 1 0 12H9"/><path d="M7 4 3 8l4 4"/></svg></button>
-        <button title="Повторить" aria-label="Повторить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8H10a6 6 0 0 0 0 12h5"/><path d="M17 4l4 4-4 4"/></svg></button>
+        <button title="Отменить" aria-label="Отменить" data-undo disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a6 6 0 0 1 0 12H9"/><path d="M7 4 3 8l4 4"/></svg></button>
+        <button title="Повторить" aria-label="Повторить" data-redo disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8H10a6 6 0 0 0 0 12h5"/><path d="M17 4l4 4-4 4"/></svg></button>
         <div class="rail-sep"></div>
         <button title="По размеру экрана" aria-label="По размеру экрана" data-fit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M20 9V5a1 1 0 0 0-1-1h-4"/><path d="M4 15v4a1 1 0 0 0 1 1h4"/><path d="M20 15v4a1 1 0 0 1-1 1h-4"/></svg></button>
-        <button title="Мини-карта" aria-label="Мини-карта"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></button>
+        <button title="Мини-карта" aria-label="Мини-карта" data-minimap aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></button>
         <div class="rail-sep"></div>
         <button title="Приблизить" aria-label="Приблизить" data-zoom="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
         <button title="Отдалить" aria-label="Отдалить" data-zoom="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>

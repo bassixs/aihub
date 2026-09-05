@@ -1,6 +1,6 @@
 /* ============================================================
-   CaretNeuro — клиентский движок (нерабочий фронтенд / демо)
-   Без бэкенда: формы показывают mock-успех. Деградирует без GSAP.
+   CaretNeuro — клиентский движок демонстрационного интерфейса.
+   Без бэкенда: сетевые действия явно помечаются как демо. Деградирует без GSAP.
    ============================================================ */
 (() => {
   'use strict';
@@ -13,6 +13,30 @@
   const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
   const motion  = hasGsap && !reduce;
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+  let globalToast = null, globalToastTimer = null;
+  window.cnToast = function (message) {
+    if (!globalToast) {
+      globalToast = document.createElement('div');
+      globalToast.className = 'cn-toast';
+      globalToast.setAttribute('role', 'status');
+      globalToast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(globalToast);
+    }
+    globalToast.textContent = message;
+    void globalToast.offsetWidth;
+    globalToast.classList.add('show');
+    clearTimeout(globalToastTimer);
+    globalToastTimer = setTimeout(() => globalToast.classList.remove('show'), 2600);
+  };
+  const trapModalTab = (root, e) => {
+    if (e.key !== 'Tab') return;
+    const focusable = $$('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', root).filter(x => x.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
 
   /* ---------- Lenis плавный скролл ---------- */
   if (typeof Lenis !== 'undefined' && !reduce) {
@@ -137,20 +161,29 @@
   $$('.acc-item').forEach(item => {
     const btn = $('.acc-btn', item), panel = $('.acc-panel', item);
     if (!btn || !panel) return;
+    if (!panel.id) panel.id = 'acc-' + Math.random().toString(36).slice(2, 9);
+    btn.setAttribute('aria-controls', panel.id);
+    btn.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
     btn.addEventListener('click', () => {
       const open = item.classList.contains('open');
-      $$('.acc-item.open').forEach(o => { o.classList.remove('open'); $('.acc-panel', o).style.maxHeight = null; });
-      if (!open) { item.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px'; }
+      $$('.acc-item.open').forEach(o => {
+        o.classList.remove('open');
+        $('.acc-panel', o).style.maxHeight = null;
+        $('.acc-btn', o)?.setAttribute('aria-expanded', 'false');
+      });
+      if (!open) { item.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px'; btn.setAttribute('aria-expanded', 'true'); }
     });
   });
 
   /* ---------- переключатель оплаты (тарифы) ---------- */
   const bill = $('[data-bill]');
   if (bill) {
+    $$('button', bill).forEach(x => { x.setAttribute('role', 'tab'); x.setAttribute('aria-selected', x.classList.contains('active') ? 'true' : 'false'); });
     bill.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       $$('button', bill).forEach(x => x.classList.remove('active'));
       b.classList.add('active');
+      $$('button', bill).forEach(x => { const on = x === b; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
       const yearly = b.dataset.period === 'year';
       $$('[data-month]').forEach(el => el.classList.toggle('hide-desktop', yearly) || (el.style.display = yearly ? 'none' : ''));
       $$('[data-year]').forEach(el => el.style.display = yearly ? '' : 'none');
@@ -164,19 +197,29 @@
       if (!inp) return;
       inp.type = inp.type === 'password' ? 'text' : 'password';
       btn.textContent = inp.type === 'password' ? '👁' : '✕';
+      btn.setAttribute('aria-label', inp.type === 'password' ? 'Показать пароль' : 'Скрыть пароль');
     });
   });
 
-  /* ---------- mock-сабмит форм авторизации ---------- */
+  /* ---------- demo-сабмит форм авторизации ---------- */
   $$('[data-auth-form]').forEach(form => {
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const consent = $('input[type=checkbox][required]', form);
-      if (consent && !consent.checked) { consent.focus(); return; }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
       const card = form.closest('.auth-card');
-      if (card) card.classList.add('sent');
+      if (card) {
+        form.reset();
+        card.classList.add('sent');
+        const success = $('.auth-success', card);
+        if (success) setTimeout(() => success.focus(), 0);
+      }
     });
   });
+  $$('[data-demo-vk]').forEach(btn => btn.addEventListener('click', () => window.cnToast('VK ID будет доступен после подключения OAuth')));
+  $$('[data-reset-password]').forEach(btn => btn.addEventListener('click', () => window.cnToast('Восстановление пароля требует backend и почтового сервиса')));
 
   /* ---------- чипы промта (студия) ---------- */
   $$('[data-chip]').forEach(chip => {
@@ -191,10 +234,12 @@
 
   /* ---------- сегментные переключатели ---------- */
   $$('[data-seg]').forEach(seg => {
+    $$('button', seg).forEach(x => x.setAttribute('aria-pressed', x.classList.contains('active') ? 'true' : 'false'));
     seg.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      $$('button', seg).forEach(x => x.classList.remove('active'));
+      $$('button', seg).forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
       b.classList.add('active');
+      b.setAttribute('aria-pressed', 'true');
     });
   });
 
@@ -207,21 +252,120 @@
         const on = x === b;
         x.classList.toggle('active', on);
         x.setAttribute('aria-selected', on ? 'true' : 'false');
+        x.tabIndex = on ? 0 : -1;
       });
+    });
+  });
+  $$('[role="tablist"]').forEach(list => {
+    const tabs = $$('[role="tab"],button', list);
+    tabs.forEach((tab, i) => { if (!tab.hasAttribute('tabindex')) tab.tabIndex = tab.classList.contains('active') || i === 0 ? 0 : -1; });
+    list.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const current = Math.max(0, tabs.indexOf(document.activeElement));
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (current + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next]?.focus(); tabs[next]?.click();
     });
   });
 
   /* ---------- демо-кнопка генерации ---------- */
   $$('[data-generate]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const bar = $('[data-genbar] i');
-      btn.textContent = 'Генерируем…';
-      btn.setAttribute('disabled', '');
-      if (bar) { bar.style.width = '4%'; let w = 4;
-        const t = setInterval(() => { w = Math.min(100, w + 6); bar.style.width = w + '%';
-          if (w >= 100) { clearInterval(t); btn.textContent = 'Готово · открыть'; btn.removeAttribute('disabled'); } }, 140);
+      if (btn.disabled) return;
+      if (btn.dataset.ready === '1') {
+        const result = btn.closest('.ws')?.querySelector('.ws-stage, .studio-canvas') || document.querySelector('.ws-stage, .studio-canvas');
+        if (result) { result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); result.classList.add('result-ready'); setTimeout(() => result.classList.remove('result-ready'), 1600); }
+        else window.cnToast('Демо-результат готов; подключите API для получения файла');
+        return;
       }
+      const localScope = btn.closest('.genwin, .ws-panel, .prompt-dock, main');
+      const bar = localScope?.querySelector('[data-genbar] i') || $('[data-genbar] i');
+      if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
+      btn.textContent = 'Генерируем…';
+      btn.disabled = true;
+      let w = 4;
+      if (bar) bar.style.width = w + '%';
+      const t = setInterval(() => {
+        w = Math.min(100, w + 6);
+        if (bar) bar.style.width = w + '%';
+        if (w >= 100) {
+          clearInterval(t);
+          btn.textContent = 'Готово · открыть';
+          btn.dataset.ready = '1';
+          btn.disabled = false;
+          window.cnToast('Демо-генерация завершена без обращения к API');
+        }
+      }, 140);
     });
+  });
+
+  /* ---------- поиск и честные демо-действия ---------- */
+  function openSearch() {
+    if ($('.cn-search-backdrop')) return;
+    const lastFocus = document.activeElement;
+    const pages = [
+      ['Главная', 'index.html'], ['Создать', 'create.html'], ['Изображения', 'image-studio.html'],
+      ['Видео', 'video-studio.html'], ['Аудио', 'audio-studio.html'], ['Cinema Studio', 'cinema-studio.html'],
+      ['Marketing Studio', 'marketing-studio.html'], ['AI Influencer', 'ai-influencer.html'],
+      ['Канва', 'canvas.html'], ['Тарифы', 'pricing.html'], ['Кабинет', 'dashboard.html'], ['Конфиденциальность', 'privacy.html']
+    ];
+    const back = document.createElement('div');
+    back.className = 'cn-modal-backdrop cn-search-backdrop';
+    back.innerHTML = '<div class="cn-modal cn-search" role="dialog" aria-modal="true" aria-label="Поиск по CaretNeuro">' +
+      '<div class="cn-search-row"><span class="ico-search" aria-hidden="true"></span><input type="search" placeholder="Страница или инструмент…" aria-label="Поисковый запрос"><button type="button" aria-label="Закрыть">✕</button></div>' +
+      '<div class="cn-search-results"></div></div>';
+    const input = $('input', back), results = $('.cn-search-results', back);
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      const found = pages.filter(([name]) => !q || name.toLowerCase().includes(q));
+      results.innerHTML = '';
+      found.forEach(([name, href]) => { const a = document.createElement('a'); a.href = href; a.textContent = name; results.appendChild(a); });
+      if (!found.length) { const p = document.createElement('p'); p.textContent = 'Ничего не найдено'; results.appendChild(p); }
+    };
+    const close = () => { back.classList.remove('open'); document.removeEventListener('keydown', onKey); setTimeout(() => back.remove(), 170); if (lastFocus?.focus) lastFocus.focus(); };
+    const onKey = e => { if (e.key === 'Escape') close(); else trapModalTab(back, e); };
+    input.addEventListener('input', render);
+    back.addEventListener('pointerdown', e => { if (e.target === back) close(); });
+    $('button', back).addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(back); render(); requestAnimationFrame(() => back.classList.add('open')); setTimeout(() => input.focus(), 30);
+  }
+  $$('.search-pill').forEach(btn => btn.addEventListener('click', openSearch));
+  document.addEventListener('keydown', e => {
+    if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && !/^(input|textarea|select)$/i.test(e.target.tagName)) { e.preventDefault(); openSearch(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || e.defaultPrevented) return;
+    const dialogs = $$('[role="dialog"]').filter(x => x.offsetParent !== null);
+    if (dialogs.length) trapModalTab(dialogs[dialogs.length - 1], e);
+  });
+
+  $$('.icon-btn').forEach(btn => btn.addEventListener('click', () => window.cnToast((btn.getAttribute('aria-label') || 'Раздел') + ': данных пока нет')));
+  const resultActions = $$('.ws-stage .btn:not([data-generate]), .studio-canvas .btn:not([data-generate])');
+  resultActions.forEach(btn => btn.addEventListener('click', () => {
+    const label = btn.textContent.trim();
+    if (/скач/i.test(label)) {
+      const blob = new Blob([JSON.stringify({ demo: true, page: location.pathname.split('/').pop(), action: label, createdAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'caretneuro-demo-result.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      window.cnToast('Скачан демо-манифест; медиа появится после подключения API');
+    } else window.cnToast(label.replace(/^[^\p{L}\p{N}]+/u, '') + ': требуется подключение API генерации');
+  }));
+
+  $$('[data-audio-tab]').forEach(btn => btn.addEventListener('click', () => {
+    $$('[data-audio-tab]').forEach(x => { const on = x === btn; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    window.cnToast(btn.dataset.audioTab === 'favorites' ? 'Избранных пресетов пока нет' : 'Показаны все пресеты');
+  }));
+  $$('[data-audio-new]').forEach(btn => btn.addEventListener('click', () => {
+    const ta = $('.audio-dock .da-mid p'); if (ta) ta.textContent = 'Новый проект · опишите текст для озвучки после подключения редактора';
+    window.cnToast('Создан новый демо-проект');
+  }));
+  $('.vp-play')?.addEventListener('click', e => {
+    const btn = e.currentTarget, playing = btn.dataset.playing === '1';
+    btn.dataset.playing = playing ? '0' : '1'; btn.textContent = playing ? '▶' : '❚❚';
+    btn.setAttribute('aria-label', playing ? 'Прослушать' : 'Остановить');
+    window.cnToast(playing ? 'Прослушивание остановлено' : 'Демо-прослушивание пресета');
+    if (!playing) setTimeout(() => { if (btn.dataset.playing === '1') { btn.dataset.playing = '0'; btn.textContent = '▶'; btn.setAttribute('aria-label', 'Прослушать'); } }, 2200);
   });
 
   /* ---------- cookie ---------- */
@@ -293,14 +437,16 @@
       const g = CN_MODELS[cat]; if (!g || !g.items) continue;
       const m = g.items.find(x => x.n === name);
       if (m && m.i) return MODEL_ICONS + m.i + '.svg';
+      const fam = (g.families || []).filter(x => name === x.n || name.indexOf(x.n + ' ') === 0).sort((a, b) => b.n.length - a.n.length)[0];
+      if (fam?.i) return MODEL_ICONS + fam.i + '.svg';
     }
     return '';
   };
   window.CN_MODELS = CN_MODELS;
 
   // рендер выпадающего меню моделей в топ-баре (иконка + название ярко + описание полупрозрачным снизу)
-  const escAttr = s => String(s).replace(/"/g, '&quot;');
-  const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const escAttr = escHtml;
   const maskStyle = path => '-webkit-mask-image:url(' + path + ');mask-image:url(' + path + ')';
   const modelIcon = i => i
     ? '<span class="model-ic"><i style="' + maskStyle(MODEL_ICONS + i + '.svg') + '"></i></span>'
@@ -422,9 +568,12 @@
   document.addEventListener('click', () => $$('[data-drop].open').forEach(i => i.classList.remove('open')));
 
   /* ---------- таймер акции ---------- */
-  $$('[data-countdown]').forEach(el => {
+  $$('[data-countdown]').forEach((el, idx) => {
     const secs = parseInt(el.dataset.countdown) || 7200;
-    const end = Date.now() + secs * 1000;
+    const key = 'cn_countdown_end:' + location.pathname + ':' + idx;
+    let end = 0;
+    try { end = parseInt(localStorage.getItem(key), 10) || 0; } catch (e) {}
+    if (!end) { end = Date.now() + secs * 1000; try { localStorage.setItem(key, String(end)); } catch (e) {} }
     const put = (k, v) => { const n = el.querySelector('[data-cd="' + k + '"]'); if (n) n.textContent = String(v).padStart(2, '0'); };
     const tick = () => {
       let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
@@ -483,11 +632,13 @@
     const cancelText = opts.cancelText || 'Отмена';
     const danger = opts.danger !== false;   // по умолчанию — опасное действие (красная кнопка)
     return new Promise(resolve => {
+      const lastFocus = document.activeElement;
+      const titleId = 'cn-modal-title-' + Math.random().toString(36).slice(2, 8);
       const back = document.createElement('div');
       back.className = 'cn-modal-backdrop';
       back.innerHTML =
-        '<div class="cn-modal" role="dialog" aria-modal="true">' +
-          '<h3></h3>' + (message ? '<p></p>' : '') +
+        '<div class="cn-modal" role="dialog" aria-modal="true" aria-labelledby="' + titleId + '">' +
+          '<h3 id="' + titleId + '"></h3>' + (message ? '<p></p>' : '') +
           '<div class="cn-modal-actions">' +
             '<button class="cn-btn cn-btn--ghost" data-no></button>' +
             '<button class="cn-btn ' + (danger ? 'cn-btn--danger' : 'cn-btn--grad') + '" data-yes></button>' +
@@ -503,9 +654,10 @@
         back.classList.remove('open');
         setTimeout(() => back.remove(), 170);
         document.removeEventListener('keydown', onKey);
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
         resolve(val);
       };
-      const onKey = e => { if (e.key === 'Escape') done(false); else if (e.key === 'Enter') done(true); };
+      const onKey = e => { if (e.key === 'Escape') done(false); else if (e.key === 'Enter') done(true); else trapModalTab(back, e); };
       back.addEventListener('pointerdown', e => { if (e.target === back) done(false); });
       back.querySelector('[data-no]').addEventListener('click', () => done(false));
       back.querySelector('[data-yes]').addEventListener('click', () => done(true));
@@ -606,23 +758,35 @@
       'Topaz':                [ aspect() ],
     };
 
-    // мини-тост (общий для дока)
-    let toastEl = null, toastT = null;
-    const cnToast = msg => {
-      if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'cn-toast'; document.body.appendChild(toastEl); }
-      toastEl.textContent = msg; void toastEl.offsetWidth; toastEl.classList.add('show');
-      clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2000);
-    };
+    const cnToast = window.cnToast;
 
     // скрытый input — загрузка с устройства (системное окно Windows)
     const fileInput = document.createElement('input');
     fileInput.type = 'file'; fileInput.accept = 'image/*'; fileInput.multiple = true; fileInput.style.display = 'none';
     document.body.appendChild(fileInput);
+    const attachments = document.createElement('div');
+    attachments.className = 'dock-attachments'; attachments.hidden = true;
+    $('.dock-top', promptDock)?.insertAdjacentElement('afterend', attachments);
+    const attachmentUrls = new Set();
+    const addAttachment = file => {
+      if (!file.type.startsWith('image/')) { cnToast('Можно прикреплять только изображения'); return; }
+      if (file.size > 15 * 1024 * 1024) { cnToast('Файл больше 15 МБ'); return; }
+      if (attachments.children.length >= 4) { cnToast('Можно прикрепить не более 4 изображений'); return; }
+      const url = URL.createObjectURL(file); attachmentUrls.add(url);
+      const chip = document.createElement('span'); chip.className = 'dock-attachment';
+      const img = document.createElement('img'); img.src = url; img.alt = '';
+      const name = document.createElement('span'); name.textContent = file.name;
+      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '✕'; remove.setAttribute('aria-label', 'Убрать ' + file.name);
+      remove.addEventListener('click', () => { URL.revokeObjectURL(url); attachmentUrls.delete(url); chip.remove(); attachments.hidden = !attachments.children.length; });
+      chip.append(img, name, remove); attachments.appendChild(chip); attachments.hidden = false;
+    };
     fileInput.addEventListener('change', () => {
+      [...fileInput.files].forEach(addAttachment);
       const n = fileInput.files.length;
-      if (n) cnToast(n === 1 ? 'Загружено: ' + fileInput.files[0].name : 'Загружено файлов: ' + n);
+      if (n) cnToast(n === 1 ? 'Изображение прикреплено' : 'Прикреплено изображений: ' + Math.min(n, 4));
       fileInput.value = '';
     });
+    addEventListener('beforeunload', () => attachmentUrls.forEach(url => URL.revokeObjectURL(url)));
 
     // плавающее меню над доком
     let pop = null;
@@ -826,6 +990,7 @@
 
     // модалка «Соглашение о загрузке медиа» (перед загрузкой с устройства)
     function openUploadAgreement(onAgree) {
+      const lastFocus = document.activeElement;
       const logo = '<svg class="agree-logo" viewBox="0 0 48 48" aria-hidden="true">' +
         '<defs><linearGradient id="agl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D6D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs>' +
         '<rect width="48" height="48" rx="13" fill="url(#agl)"/>' +
@@ -837,13 +1002,13 @@
           '<div class="agree-head">' + logo + '<button class="agree-close" type="button" aria-label="Закрыть">✕</button></div>' +
           '<h3 class="agree-title">Соглашение о загрузке медиа</h3>' +
           '<div class="agree-item"><b>Загрузка соответствует условиям CaretNeuro</b>' +
-            '<p>Начиная загрузку, вы соглашаетесь с нашими <a href="privacy.html" target="_blank" rel="noopener">Условиями использования</a> и <a href="privacy.html#consent" target="_blank" rel="noopener">Политикой конфиденциальности</a>. Нарушения могут привести к блокировке аккаунта и юридической ответственности.</p></div>' +
+            '<p>В текущем демо файл остаётся в браузере и используется только для предпросмотра. Перед production-запуском будут применяться утверждённые <a href="privacy.html" target="_blank" rel="noopener">условия и политика</a>.</p></div>' +
           '<div class="agree-item"><b>Загружаемые медиа — мои</b>' +
             '<p>Я подтверждаю, что владею или имею разрешение использовать все загружаемые материалы для генерации контента.</p></div>' +
           '<div class="agree-item"><b>Люди на изображениях дали согласие</b>' +
             '<p>У вас должно быть разрешение на каждое узнаваемое лицо. Используйте ИИ ответственно.</p></div>' +
           '<div class="agree-item"><b>Я понимаю, что генерация расходует кредиты</b>' +
-            '<p>Это занимает время и расходует кредиты. Следите за расходом в профиле.</p></div>' +
+            '<p>В демо кредиты не списываются; расчёт и списание появятся после подключения backend.</p></div>' +
           '<div class="cn-modal-actions">' +
             '<button class="cn-btn cn-btn--ghost" data-no>Отмена</button>' +
             '<button class="cn-btn cn-btn--grad" data-yes>Согласен, продолжить</button>' +
@@ -851,8 +1016,8 @@
         '</div>';
       document.body.appendChild(back);
       requestAnimationFrame(() => back.classList.add('open'));
-      const close = () => { back.classList.remove('open'); setTimeout(() => back.remove(), 170); document.removeEventListener('keydown', onKey); };
-      const onKey = e => { if (e.key === 'Escape') close(); };
+      const close = () => { back.classList.remove('open'); setTimeout(() => back.remove(), 170); document.removeEventListener('keydown', onKey); if (lastFocus?.focus) lastFocus.focus(); };
+      const onKey = e => { if (e.key === 'Escape') close(); else trapModalTab(back, e); };
       back.addEventListener('pointerdown', e => { if (e.target === back) close(); });
       back.querySelector('.agree-close').addEventListener('click', close);
       back.querySelector('[data-no]').addEventListener('click', close);
@@ -863,6 +1028,7 @@
 
     // модалка «Библиотека генераций» (демо-сетка изображений)
     function openLibrary() {
+      const lastFocus = document.activeElement;
       const grads = [
         'radial-gradient(circle at 30% 30%, #FF8A3D, #2a1610)',
         'radial-gradient(circle at 70% 40%, #FF4D6D, #2a1014)',
@@ -879,7 +1045,7 @@
       ];
       const back = document.createElement('div'); back.className = 'cn-modal-backdrop';
       back.innerHTML =
-        '<div class="cn-modal cn-modal--wide">' +
+        '<div class="cn-modal cn-modal--wide" role="dialog" aria-modal="true" aria-label="Библиотека генераций">' +
           '<div class="lib-head"><h3>Библиотека генераций</h3><button class="lib-close" type="button" aria-label="Закрыть">✕</button></div>' +
           '<div class="lib-grid">' +
             grads.map((g, i) => '<button class="lib-tile" type="button" style="background:' + g + '" aria-label="Генерация ' + (i + 1) + '"></button>').join('') +
@@ -887,8 +1053,8 @@
         '</div>';
       document.body.appendChild(back);
       requestAnimationFrame(() => back.classList.add('open'));
-      const close = () => { back.classList.remove('open'); setTimeout(() => back.remove(), 170); document.removeEventListener('keydown', onKey); };
-      const onKey = e => { if (e.key === 'Escape') close(); };
+      const close = () => { back.classList.remove('open'); setTimeout(() => back.remove(), 170); document.removeEventListener('keydown', onKey); if (lastFocus?.focus) lastFocus.focus(); };
+      const onKey = e => { if (e.key === 'Escape') close(); else trapModalTab(back, e); };
       back.addEventListener('pointerdown', e => { if (e.target === back) close(); });
       back.querySelector('.lib-close').addEventListener('click', close);
       back.querySelectorAll('.lib-tile').forEach(t => t.addEventListener('click', () => { close(); cnToast('Добавлено из библиотеки'); }));

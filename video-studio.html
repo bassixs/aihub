@@ -260,6 +260,7 @@
 
   <script src="js/main.js?v=13" defer></script>
   <script>
+  window.addEventListener('DOMContentLoaded', function(){
   (function(){
     var overlay = document.querySelector('[data-mloverlay]');
     var trigger = document.querySelector('[data-upload]');
@@ -313,8 +314,12 @@
     var dropzone = overlay.querySelector('.ml-dropzone');
     function handleFile(file){
       if(!file) return;
-      var kind = file.type.indexOf('image') === 0 ? 'image' : file.type.indexOf('video') === 0 ? 'video' : 'audio';
+      var kind = file.type.indexOf('image/') === 0 ? 'image' : file.type.indexOf('video/') === 0 ? 'video' : file.type.indexOf('audio/') === 0 ? 'audio' : '';
+      if(!kind){ window.cnToast && window.cnToast('Неподдерживаемый формат файла'); return; }
+      var limits = { image: 20, audio: 50, video: 500 };
+      if(file.size > limits[kind] * 1024 * 1024){ window.cnToast && window.cnToast('Файл слишком большой. Лимит: ' + limits[kind] + ' МБ'); return; }
       setMedia({ kind: kind, name: file.name, url: (kind === 'audio' ? null : URL.createObjectURL(file)) });
+      window.cnToast && window.cnToast('Файл прикреплён: ' + file.name);
     }
     fileInput.addEventListener('change', function(){ handleFile(fileInput.files[0]); fileInput.value = ''; });
     ['dragover','dragenter'].forEach(function(ev){ dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); }); });
@@ -341,17 +346,11 @@
     var famWrap = pop.querySelector('[data-mpfams]');
     var verWrap = pop.querySelector('[data-mpversions]');
 
-    var TOP = ['Seedance 2.0','Seedance 2.0 Fast','Kling 3.0','Kling 3.0 Turbo','Kling 3.0 Motion Control','HappyHorse','Grok Imagine','Grok Imagine 1.5','Google Veo 3.1 Lite','Wan 2.7'];
-    var FAMILIES = [
-      { name:'Minimax Hailuo', versions:['Minimax Hailuo 2.3 Fast','Minimax Hailuo 2.3','Minimax Hailuo 02 Fast','Minimax Hailuo 02'] },
-      { name:'Kling', versions:['Kling 3.0','Kling 3.0 Turbo','Kling 2.6','Kling O1 Video','Kling O1 Video Edit','Kling Motion Control','Kling 3.0 Motion Control','Kling 2.5 Turbo','Kling 2.1','Kling 2.1 Master'] },
-      { name:'OpenAI Sora 2', versions:['Sora 2','Sora 2 Pro'] },
-      { name:'Google Veo', versions:['Google Veo 3.1 Lite','Google Veo 3.1 Fast','Google Veo 3.1','Google Veo 3 Fast','Google Veo 3'] },
-      { name:'Wan', versions:['Wan 2.7','Wan 2.6','Wan 2.5','Wan 2.5 Fast','Wan 2.2','Wan 2.2 Fast'] },
-      { name:'Seedance', versions:['Seedance 2.0 Fast','Seedance 2.0','Seedance 1.5 Pro','Seedance Pro','Seedance Pro Fast'] },
-      { name:'Grok Imagine', versions:['Grok Imagine','Grok Imagine Pro','Grok Imagine Edit'] },
-      { name:'HappyHorse', versions:[] }
-    ];
+    var catalog = window.CN_MODELS && window.CN_MODELS.video;
+    var TOP = catalog ? catalog.top.slice() : [];
+    var FAMILIES = catalog ? catalog.families.map(function(fam){
+      return { name: fam.n, versions: fam.versions.slice() };
+    }) : [];
     var current = nameEl.textContent.trim();
 
     function refreshActive(){
@@ -530,6 +529,7 @@
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !pop.hidden) close(); });
     window.addEventListener('resize', function(){ if(!pop.hidden) position(); });
   })();
+  });
   </script>
 </body>
 </html>

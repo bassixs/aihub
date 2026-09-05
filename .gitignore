@@ -1,0 +1,19 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+.cache/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.log
+
+# Microsoft Office lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx

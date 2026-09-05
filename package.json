@@ -1,0 +1,10 @@
+{
+  "name": "caretneuro-static-demo",
+  "private": true,
+  "scripts": {
+    "test": "node _build/check-project.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

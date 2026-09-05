@@ -77,14 +77,14 @@
     <!-- рейл проектов -->
     <aside class="audio-rail">
       <div class="ar-tabs">
-        <button class="subtab active">Все</button>
-        <button class="subtab">♥ Избранное</button>
+        <button class="subtab active" type="button" data-audio-tab="all" aria-pressed="true">Все</button>
+        <button class="subtab" type="button" data-audio-tab="favorites" aria-pressed="false">♥ Избранное</button>
       </div>
       <p class="ar-cap">Проекты</p>
-      <a class="ar-link active" href="#"><span class="ic">▦</span>Мои генерации</a>
-      <a class="ar-link" href="#"><span class="ic">＋</span>Новый проект</a>
+      <button class="ar-link active" type="button" data-audio-view="generations"><span class="ic">▦</span>Мои генерации</button>
+      <button class="ar-link" type="button" data-audio-new><span class="ic">＋</span>Новый проект</button>
       <div style="margin-top:auto">
-        <a class="btn btn-dark btn-block btn-sm" href="#">＋ Новый проект</a>
+        <button class="btn btn-dark btn-block btn-sm" type="button" data-audio-new>＋ Новый проект</button>
       </div>
     </aside>
 

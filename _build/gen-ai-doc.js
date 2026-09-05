@@ -1,4 +1,5 @@
 const fs = require("fs");
+const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   AlignmentType, LevelFormat, HeadingLevel, BorderStyle, WidthType,
@@ -108,7 +109,8 @@ const doc = new Document({
     children: [
       new Paragraph({ spacing: { after: 40 }, children: [txt("CaretNeuro", { bold: true, size: 56, color: ACCENT }), txt("  ·  AI-студия", { size: 28, color: "9A6A5A" })] }),
       new Paragraph({ spacing: { after: 60 }, children: [txt("Требуемые нейросети и API-ключи", { bold: true, size: 34 })] }),
-      new Paragraph({ spacing: { after: 240 }, children: [txt("Документ для заполнения. Впишите ключи в правый столбец «API-ключ» и верните файл. Где удобнее — отметьте, какие сервисы используем, остальные оставьте пустыми. Строки со ★ — рекомендуемый минимум для запуска.", { size: 20, italics: true, color: "6A5A52" })] }),
+      new Paragraph({ spacing: { after: 80 }, children: [txt("Документ для заполнения. Впишите ключи в правый столбец «API-ключ» и верните файл. Где удобнее — отметьте, какие сервисы используем, остальные оставьте пустыми. Строки со ★ — рекомендуемый минимум для запуска.", { size: 20, italics: true, color: "6A5A52" })] }),
+      new Paragraph({ spacing: { after: 240 }, children: [txt("Каталог моделей синхронизирован с интерфейсом CaretNeuro 01.09.2026. Перед production-запуском проверьте фактическую доступность выбранных моделей у провайдера.", { size: 18, color: "9A6A5A" })] }),
 
       calloutBox("Минимальный набор для старта MVP (★)", [
         [txt("Агрегатор моделей — ", { bold: true }), txt("fal.ai или Replicate")," — один ключ закрывает и видео, и картинки (FLUX, Kling, Veo, Seedance и др.)."],
@@ -133,25 +135,25 @@ const doc = new Document({
 
       h1("2. Генерация изображений"),
       makeTable([
-        { name: "FLUX.1 (Black Forest Labs)", use: "Флагман text-to-image, фотореализм.", where: "bfl.ai или через fal/Replicate", ru: "Через агрегатор проще.", ruOk: false, rec: true },
-        { name: "Nano Banana Pro / Gemini Image", use: "Топ-редактирование и реализм, правки по тексту.", where: "ai.google.dev / fal", ru: "Оплата из РФ затруднена.", ruOk: false },
-        { name: "Seedream 4.0 (ByteDance)", use: "Фотореалистичные кадры, персонажи.", where: "через fal / Replicate", ru: "Через агрегатор.", ruOk: false },
+        { name: "FLUX.2 (Black Forest Labs)", use: "Фотореализм, точные правки и вариативность качества.", where: "bfl.ai или через fal/Replicate", ru: "Через агрегатор проще.", ruOk: false, rec: true },
+        { name: "Nano Banana 2 / Pro", use: "Реалистичная генерация и точные правки по тексту.", where: "Google AI / агрегатор", ru: "Оплата из РФ затруднена.", ruOk: false },
+        { name: "Seedream 4.5 / 5.0 Lite (ByteDance)", use: "Чёткие 2K/4K-кадры, персонажи и текст.", where: "через fal / Replicate", ru: "Через агрегатор.", ruOk: false },
         { name: "Stable Diffusion XL / SD3", use: "База, дёшево, тонкая настройка, пресеты.", where: "stability.ai / fal", ru: "Через агрегатор.", ruOk: false },
-        { name: "OpenAI GPT Image", use: "Генерация и редактирование изображений.", where: "platform.openai.com", ru: "Оплата из РФ затруднена.", ruOk: false },
+        { name: "OpenAI GPT Image 2", use: "Генерация и редактирование изображений, 4K и работа с текстом.", where: "platform.openai.com", ru: "Оплата из РФ затруднена.", ruOk: false },
         { name: "Kandinsky (Sber FusionBrain)", use: "RU-генерация, дёшево/бесплатно.", where: "fusionbrain.ai", ru: "Оплата из РФ — да.", ruOk: true },
         { name: "YandexART", use: "RU-генерация изображений.", where: "yandex.cloud", ru: "Оплата из РФ — да.", ruOk: true },
       ]),
 
       h1("3. Генерация видео"),
       makeTable([
-        { name: "Kling 2.x (Kuaishou)", use: "Флагман видео, движение, длинные планы.", where: "fal / PiAPI / klingai", ru: "PiAPI/агрегатор — оплата проще.", ruOk: false, rec: true },
-        { name: "Google Veo 3", use: "Видео со звуком, кинематографичность.", where: "fal / Google", ru: "Оплата из РФ затруднена.", ruOk: false },
+        { name: "Kling 3.x (Kuaishou)", use: "Флагман видео, движение, длинные планы и motion control.", where: "fal / PiAPI / klingai", ru: "PiAPI/агрегатор — оплата проще.", ruOk: false, rec: true },
+        { name: "Google Veo 3.1", use: "Видео со звуком, кинематографичность и 4K.", where: "fal / Google", ru: "Оплата из РФ затруднена.", ruOk: false },
         { name: "OpenAI Sora 2", use: "Видео по тексту.", where: "platform.openai.com", ru: "Доступ ограничен.", ruOk: false },
         { name: "Runway Gen-4", use: "Видео + продвинутое редактирование.", where: "dev.runwayml.com", ru: "Оплата из РФ затруднена.", ruOk: false },
-        { name: "MiniMax Hailuo 02", use: "Видео, выразительная анимация.", where: "minimaxi.com / fal", ru: "Через агрегатор проще.", ruOk: false },
-        { name: "Seedance (ByteDance)", use: "Видео, динамичные сцены.", where: "через fal", ru: "Через агрегатор.", ruOk: false },
+        { name: "MiniMax Hailuo 2.3", use: "Видео, выразительная анимация и эмоции.", where: "minimaxi.com / fal", ru: "Через агрегатор проще.", ruOk: false },
+        { name: "Seedance 2.0 (ByteDance)", use: "Реалистичное видео, динамичные сцены и референсы.", where: "через fal", ru: "Через агрегатор.", ruOk: false },
         { name: "Luma Dream Machine", use: "Видео, плавные камеры.", where: "lumalabs.ai", ru: "Оплата из РФ затруднена.", ruOk: false },
-        { name: "Wan 2.2 (Alibaba)", use: "Видео, открытая модель, дёшево.", where: "fal / Replicate", ru: "Через агрегатор.", ruOk: false },
+        { name: "Wan 2.7 (Alibaba)", use: "Видео 1080p со звуком и правками.", where: "fal / Replicate", ru: "Через агрегатор.", ruOk: false },
       ]),
 
       new Paragraph({ children: [new PageBreak()] }),
@@ -203,7 +205,8 @@ const doc = new Document({
 });
 
 Packer.toBuffer(doc).then(buf => {
-  const out = "C:/Users/Филипп/Documents/CaretNeuro/CaretNeuro — Нейросети и API-ключи.docx";
+  const out = path.resolve(process.argv[2] || path.join(__dirname, "..", "CaretNeuro — Нейросети и API-ключи.docx"));
+  fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, buf);
   console.log("WROTE", out, buf.length, "bytes");
 });

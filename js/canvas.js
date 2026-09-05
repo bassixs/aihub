@@ -10,8 +10,9 @@
   const layer = wrap.querySelector('.node-layer');
   const svg = wrap.querySelector('.edges');
   const ns = 'http://www.w3.org/2000/svg';
+  const ITEM_SEL = '.node, .sticky, .like-sticker, .board-item';
 
-  let zTop = 6, zBottom = 1, addId = 0, clipboardNode = null;
+  let zTop = 6, zBottom = 1, addId = 0, minimap = null, emptyHint = null;
 
   // связи: [откуда, куда] по data-node
   let links = [
@@ -69,6 +70,7 @@
       e.hit.setAttribute('d', d); e.vis.setAttribute('d', d);
       e.mid.x = (p1.x + p2.x) / 2; e.mid.y = (p1.y + p2.y) / 2;
     });
+    if (minimap && minimap.classList.contains('open')) renderMinimap();
   }
   function removeEdge(key) {
     const e = edges.get(key);
@@ -145,8 +147,12 @@
   // режим панорамы: зажат пробел или активен инструмент «Рука»
   let space = false;
   const toolNow = () => wrap.querySelector('.dock-tool.active')?.dataset.tool || 'select';
+  const placementTools = new Set(['marker', 'folder', 'shape', 'text', 'arrow', 'like', 'comment', 'newfolder']);
   const panMode = () => space || toolNow() === 'hand';
-  const setPanCursor = () => wrap.classList.toggle('pan-ready', panMode());
+  const setPanCursor = () => {
+    wrap.classList.toggle('pan-ready', panMode());
+    wrap.classList.toggle('tool-place', placementTools.has(toolNow()));
+  };
   addEventListener('keydown', e => {
     if (e.code === 'Space' && !space && !/^(input|textarea)$/i.test(e.target.tagName)) {
       space = true; e.preventDefault(); setPanCursor();
@@ -173,13 +179,13 @@
   });
 
   /* ---------- выделение нескольких нод ---------- */
-  const selectables = () => [...layer.querySelectorAll('.node, .sticky, .like-sticker')];
+  const selectables = () => [...layer.querySelectorAll(ITEM_SEL)];
   function clearSelection() { selectables().forEach(n => n.classList.remove('selected')); }
 
   // рамка-выделение: ЛКМ по пустому полю (инструмент «Выбор»)
   wrap.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || panMode()) return;
-    if (e.target.closest('.node, .sticky, .like-sticker, .port, .edge-hit, .board-rail, .board-dock, .board-tr, .board-tl, .ctx-menu')) return;
+    if (e.button !== 0 || panMode() || toolNow() !== 'select') return;
+    if (e.target.closest(ITEM_SEL + ', .port, .edge-hit, .board-rail, .board-dock, .board-tr, .board-tl, .ctx-menu')) return;
     e.preventDefault();
     clearSelection();
     const start = toLayer(e.clientX, e.clientY);
@@ -297,8 +303,10 @@
   /* ---------- сохранение холста между перезагрузками (localStorage) ---------- */
   const store = window.CanvasStore;
   // id холста берём из hash (#id=...) — query-строку dev-сервер срезает, hash остаётся
-  const hash = location.hash.slice(1);
-  let canvasId = hash.indexOf('id=') === 0 ? decodeURIComponent(hash.slice(3)) : '';
+  const hashParams = new URLSearchParams(location.hash.slice(1));
+  let canvasId = hashParams.get('id') || '';
+  const sharedNodeId = hashParams.get('node') || '';
+  const sharedSnapshot = hashParams.get('snapshot') || '';
   if (!canvasId) {
     // нет id (прямой заход / старая ссылка) — заводим новый холст и фиксируем в URL
     canvasId = store ? store.create() : ('c' + Date.now().toString(36));
@@ -306,14 +314,49 @@
   }
   const SKEY = store ? store.keyOf(canvasId) : ('cn_canvas_' + canvasId);
   const titleInput = document.querySelector('.board-title input');
-  let saveT = null, restoring = false;
+  let saveT = null, restoring = false, applyingHistory = false;
+  let historyStates = [], historyIndex = -1, historyReady = false;
+
+  function encodeSnapshot(value) {
+    const bytes = new TextEncoder().encode(value);
+    let binary = '';
+    bytes.forEach(b => { binary += String.fromCharCode(b); });
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeSnapshot(value) {
+    try {
+      const padded = value.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((value.length + 3) % 4);
+      const binary = atob(padded);
+      return new TextDecoder().decode(Uint8Array.from(binary, c => c.charCodeAt(0)));
+    } catch (e) { return ''; }
+  }
+
+  function safeItemFromHTML(html) {
+    if (typeof html !== 'string' || html.length > 120000) return null;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = html.trim();
+    const root = tpl.content.firstElementChild;
+    if (!root || !root.matches(ITEM_SEL)) return null;
+    const blocked = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META', 'FORM']);
+    [...root.querySelectorAll('*')].forEach(node => {
+      if (blocked.has(node.tagName)) { node.remove(); return; }
+      [...node.attributes].forEach(attr => {
+        const name = attr.name.toLowerCase(), value = attr.value;
+        if (name.startsWith('on') || name === 'srcdoc') node.removeAttribute(attr.name);
+        else if ((name === 'src' || name === 'href') && !/^(?:assets\/|#)/.test(value)) node.removeAttribute(attr.name);
+        else if (name === 'style' && /(?:expression|javascript:|url\((?!["']?assets\/))/i.test(value)) node.removeAttribute('style');
+      });
+    });
+    [...root.attributes].forEach(attr => { if (attr.name.toLowerCase().startsWith('on')) root.removeAttribute(attr.name); });
+    return root;
+  }
 
   function serialize() {
     return {
       title: titleInput ? titleInput.value : '',
       view: { x: view.x, y: view.y, k: view.k },
       links,
-      items: [...layer.querySelectorAll('.node, .sticky, .like-sticker')].map(n => {
+      items: [...layer.querySelectorAll(ITEM_SEL)].map(n => {
         const c = n.cloneNode(true);
         c.classList.remove('selected', 'dragging');   // временные классы не сохраняем
         return c.outerHTML;
@@ -326,31 +369,66 @@
     try { localStorage.setItem(SKEY, JSON.stringify(state)); } catch (e) {}
     // обновляем карточку холста в библиотеке (название + кол-во нод + время)
     if (store) store.touch(canvasId, { title: state.title || 'Без названия', nodes: layer.querySelectorAll('.node').length });
+    if (historyReady && !applyingHistory) recordHistory(state);
   }
   function scheduleSave() { clearTimeout(saveT); saveT = setTimeout(save, 350); }
-  function restore() {
-    let raw;
-    try { raw = localStorage.getItem(SKEY); } catch (e) { return false; }
-    if (!raw) return false;
-    let st; try { st = JSON.parse(raw); } catch (e) { return false; }
+  function applyState(st, wireNodes) {
     if (!st || !Array.isArray(st.items)) return false;
     restoring = true;
-    layer.querySelectorAll('.node, .sticky, .like-sticker').forEach(n => n.remove());
+    layer.querySelectorAll(ITEM_SEL).forEach(n => n.remove());
     edges.forEach(e => { e.hit.remove(); e.vis.remove(); }); edges.clear();
-    const tmp = document.createElement('div');
-    st.items.forEach(html => { tmp.innerHTML = html; if (tmp.firstElementChild) layer.appendChild(tmp.firstElementChild); });
-    links = Array.isArray(st.links) ? st.links : [];
-    if (st.view) { view.x = +st.view.x || 0; view.y = +st.view.y || 0; view.k = +st.view.k || 1; }
+    st.items.forEach(html => { const item = safeItemFromHTML(html); if (item) layer.appendChild(item); });
+    const ids = new Set([...layer.querySelectorAll('[data-node]')].map(n => n.dataset.node));
+    links = Array.isArray(st.links) ? st.links.filter(x => Array.isArray(x) && x.length === 2 && ids.has(String(x[0])) && ids.has(String(x[1]))) : [];
+    if (st.view) {
+      view.x = Number.isFinite(+st.view.x) ? clamp(+st.view.x, -100000, 100000) : 0;
+      view.y = Number.isFinite(+st.view.y) ? clamp(+st.view.y, -100000, 100000) : 0;
+      view.k = Number.isFinite(+st.view.k) ? clamp(+st.view.k, .25, 2.5) : 1;
+    }
     if (titleInput && typeof st.title === 'string') titleInput.value = st.title;
     // восстановить счётчики z-index и id, чтобы новые ноды не конфликтовали
     let maxZ = 1, maxId = 0;
-    layer.querySelectorAll('.node, .sticky, .like-sticker').forEach(n => {
+    layer.querySelectorAll(ITEM_SEL).forEach(n => {
       const z = parseInt(n.style.zIndex) || 0; if (z > maxZ) maxZ = z;
       const m = /-(\d+)$/.exec(n.dataset.node || ''); if (m) maxId = Math.max(maxId, +m[1]);
     });
     zTop = Math.max(zTop, maxZ); addId = Math.max(addId, maxId);
+    if (wireNodes) layer.querySelectorAll(ITEM_SEL).forEach(registerNode);
     restoring = false;
+    applyView(); redraw(); autosizeTitle(); updateEmpty();
     return true;
+  }
+  function restore() {
+    let raw = sharedSnapshot ? decodeSnapshot(sharedSnapshot) : '';
+    if (!raw) { try { raw = localStorage.getItem(SKEY); } catch (e) { return false; } }
+    if (!raw) return false;
+    let st; try { st = JSON.parse(raw); } catch (e) { return false; }
+    const ok = applyState(st, false);
+    if (ok && sharedSnapshot) try { localStorage.setItem(SKEY, JSON.stringify(serialize())); } catch (e) {}
+    return ok;
+  }
+
+  function updateHistoryButtons() {
+    const undo = wrap.querySelector('[data-undo]'), redo = wrap.querySelector('[data-redo]');
+    if (undo) undo.disabled = historyIndex <= 0;
+    if (redo) redo.disabled = historyIndex < 0 || historyIndex >= historyStates.length - 1;
+  }
+  function recordHistory(state) {
+    const raw = JSON.stringify(state);
+    if (historyStates[historyIndex] === raw) return;
+    historyStates = historyStates.slice(0, historyIndex + 1);
+    historyStates.push(raw);
+    if (historyStates.length > 50) historyStates.shift();
+    historyIndex = historyStates.length - 1;
+    updateHistoryButtons();
+  }
+  function goHistory(delta) {
+    const next = historyIndex + delta;
+    if (next < 0 || next >= historyStates.length) return;
+    historyIndex = next; applyingHistory = true;
+    applyState(JSON.parse(historyStates[historyIndex]), true);
+    try { localStorage.setItem(SKEY, historyStates[historyIndex]); } catch (e) {}
+    applyingHistory = false; updateHistoryButtons();
   }
 
   /* ---------- название холста: автосайз под текст ---------- */
@@ -371,15 +449,17 @@
   // очищаем демо-ноды и СРАЗУ сохраняем, чтобы холст всегда был в библиотеке
   if (!restore()) {
     links = [];
-    layer.querySelectorAll('.node, .sticky, .like-sticker').forEach(n => n.remove());
+    layer.querySelectorAll(ITEM_SEL).forEach(n => n.remove());
     save();
   }
-  layer.querySelectorAll('.node, .sticky, .like-sticker').forEach(registerNode);
+  layer.querySelectorAll(ITEM_SEL).forEach(registerNode);
   autosizeTitle();
+  historyReady = true;
+  recordHistory(serialize());
 
   // автосохранение: любые изменения нод (позиция / добавление / удаление / связи) + название
   const mo = new MutationObserver(scheduleSave);
-  mo.observe(layer, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+  mo.observe(layer, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'class'] });
   if (titleInput) titleInput.addEventListener('input', () => { autosizeTitle(); scheduleSave(); });
 
   // «Удалить» в меню логотипа — спрашиваем подтверждение, затем удаляем холст
@@ -394,13 +474,44 @@
     location.href = 'canvas.html';
   });
 
+  document.querySelector('[data-share-canvas]')?.addEventListener('click', async () => {
+    save();
+    const url = new URL(location.href);
+    const params = new URLSearchParams();
+    params.set('id', canvasId);
+    params.set('snapshot', encodeSnapshot(JSON.stringify(serialize())));
+    url.hash = params.toString();
+    if (url.href.length > 60000) { toast('Холст слишком большой для ссылки — экспортируйте его файлом'); return; }
+    const ok = await copyText(url.href);
+    toast(ok ? 'Ссылка-снимок холста скопирована' : 'Не удалось скопировать ссылку');
+  });
+  document.querySelector('[data-team-canvas]')?.addEventListener('click', () => {
+    toast('Командный режим станет доступен после подключения backend');
+  });
+
   /* ---------- инструменты нижней панели ---------- */
+  function activateTool(name) {
+    wrap.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === name));
+    setPanCursor();
+  }
   wrap.querySelectorAll('[data-tool]').forEach(btn => {
     btn.addEventListener('click', () => {
-      wrap.querySelectorAll('[data-tool].active').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      setPanCursor();
+      activateTool(btn.dataset.tool);
+      if (placementTools.has(btn.dataset.tool)) toast('Щёлкните по холсту, чтобы добавить элемент');
     });
+  });
+
+  wrap.addEventListener('pointerdown', e => {
+    const type = toolNow();
+    if (e.button !== 0 || !placementTools.has(type)) return;
+    if (e.target.closest(ITEM_SEL + ', .port, .edge-hit, .board-rail, .board-dock, .board-tr, .board-tl, .ctx-menu')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const p = toLayer(e.clientX, e.clientY);
+    const item = spawnBoardItem(type, p.x, p.y);
+    activateTool('select');
+    const editable = item?.querySelector('[contenteditable]');
+    if (editable) setTimeout(() => editable.focus(), 0);
   });
 
   /* ---------- масштаб через левую панель ---------- */
@@ -411,7 +522,48 @@
     });
   });
   wrap.querySelector('[data-fit]')?.addEventListener('click', () => {
-    view.x = 0; view.y = 0; view.k = 1; applyView();
+    const items = selectables();
+    if (!items.length) { view.x = 0; view.y = 0; view.k = 1; applyView(); return; }
+    const minX = Math.min(...items.map(n => n.offsetLeft));
+    const minY = Math.min(...items.map(n => n.offsetTop));
+    const maxX = Math.max(...items.map(n => n.offsetLeft + n.offsetWidth));
+    const maxY = Math.max(...items.map(n => n.offsetTop + n.offsetHeight));
+    const r = wrap.getBoundingClientRect(), pad = Math.min(110, r.width * .12);
+    const k = clamp(Math.min((r.width - pad * 2) / Math.max(1, maxX - minX), (r.height - pad * 2) / Math.max(1, maxY - minY)), .25, 1.5);
+    view.k = k;
+    view.x = r.width / 2 - ((minX + maxX) / 2) * k;
+    view.y = r.height / 2 - ((minY + maxY) / 2) * k;
+    applyView(); scheduleSave();
+  });
+  wrap.querySelector('[data-undo]')?.addEventListener('click', () => goHistory(-1));
+  wrap.querySelector('[data-redo]')?.addEventListener('click', () => goHistory(1));
+
+  minimap = el('div', 'board-minimap');
+  minimap.setAttribute('aria-hidden', 'true');
+  wrap.appendChild(minimap);
+  function renderMinimap() {
+    if (!minimap) return;
+    const items = selectables();
+    minimap.innerHTML = '';
+    if (!items.length) return;
+    const minX = Math.min(...items.map(n => n.offsetLeft));
+    const minY = Math.min(...items.map(n => n.offsetTop));
+    const maxX = Math.max(...items.map(n => n.offsetLeft + n.offsetWidth));
+    const maxY = Math.max(...items.map(n => n.offsetTop + n.offsetHeight));
+    const w = Math.max(1, maxX - minX), h = Math.max(1, maxY - minY);
+    items.forEach(n => {
+      const dot = el('span', n.classList.contains('node') ? 'mini-node' : 'mini-item');
+      dot.style.left = ((n.offsetLeft - minX) / w * 100) + '%';
+      dot.style.top = ((n.offsetTop - minY) / h * 100) + '%';
+      dot.style.width = Math.max(4, n.offsetWidth / w * 100) + '%';
+      dot.style.height = Math.max(4, n.offsetHeight / h * 100) + '%';
+      minimap.appendChild(dot);
+    });
+  }
+  wrap.querySelector('[data-minimap]')?.addEventListener('click', e => {
+    const open = minimap.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (open) renderMinimap();
   });
 
   /* ---------- добавление ноды (шаблоны в JS — работают и на пустом холсте) ---------- */
@@ -478,6 +630,35 @@
     updateEmpty();
     return node;
   }
+
+  function spawnBoardItem(type, lx, ly) {
+    if (type === 'folder' || type === 'newfolder') {
+      const node = spawnNode('folder', lx - 130, ly - 65);
+      toast('Папка добавлена');
+      return node;
+    }
+
+    const specs = {
+      marker:  { cls: 'board-mark', dx: 90, dy: 11, html: '<span aria-hidden="true"></span>' },
+      shape:   { cls: 'board-shape', dx: 60, dy: 45, html: '<span>Фигура</span>' },
+      text:    { cls: 'board-text', dx: 90, dy: 22, html: '<span class="board-item-handle" aria-hidden="true">⋮⋮</span><span class="board-editable" contenteditable="true" role="textbox" aria-label="Текст на холсте">Текст</span>' },
+      arrow:   { cls: 'board-arrow', dx: 30, dy: 30, html: '<span aria-hidden="true">↗</span>' },
+      like:    { cls: 'like-sticker', dx: 16, dy: 16, html: '👍' },
+      comment: { cls: 'sticky sticky--white', dx: 95, dy: 74, html: '<span class="board-editable" contenteditable="true" role="textbox" aria-label="Комментарий">Комментарий…</span><span class="st-author">@you</span>' },
+    };
+    const spec = specs[type];
+    if (!spec) return null;
+    const item = el('div', 'board-item ' + spec.cls, spec.html);
+    item.dataset.node = type + '-' + (++addId);
+    item.style.left = (lx - spec.dx) + 'px';
+    item.style.top = (ly - spec.dy) + 'px';
+    item.style.zIndex = ++zTop;
+    layer.appendChild(item);
+    registerNode(item);
+    updateEmpty();
+    toast('Элемент добавлен');
+    return item;
+  }
   // «+» в нижнем баре — открывает меню выбора ноды (как ПКМ по пустому полю)
   wrap.querySelectorAll('[data-add]').forEach(btn => {
     btn.addEventListener('click', e => {
@@ -490,11 +671,11 @@
   });
 
   /* подсказка пустого холста (исчезает, как только появилась нода) */
-  const emptyHint = el('div', 'board-empty',
+  emptyHint = el('div', 'board-empty',
     '<span class="be-ic">＋</span><b>Пустой холст</b>' +
-    '<span class="be-sub">Правый клик по полю или кнопка <b>＋</b> снизу — добавить ноду</span>');
+    '<span class="be-sub">Выберите инструмент снизу, щёлкните по полю или нажмите <b>＋</b>, чтобы добавить ноду</span>');
   wrap.appendChild(emptyHint);
-  function updateEmpty() { emptyHint.style.display = layer.querySelector('.node') ? 'none' : 'flex'; }
+  function updateEmpty() { if (emptyHint) emptyHint.style.display = layer.querySelector(ITEM_SEL) ? 'none' : 'flex'; }
 
   /* ---------- тост ---------- */
   let toastEl = null, toastT = null;
@@ -506,7 +687,22 @@
     clearTimeout(toastT);
     toastT = setTimeout(() => toastEl.classList.remove('show'), 1800);
   }
-  const copyText = t => { try { navigator.clipboard && navigator.clipboard.writeText(t); } catch (e) {} };
+  async function copyText(t) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(t);
+        return true;
+      }
+      const area = document.createElement('textarea');
+      area.value = t;
+      area.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
 
   /* ---------- контекстные меню ---------- */
   let activeMenu = null;
@@ -567,8 +763,19 @@
       toast('Нода продублирована');
     } else if (act === 'front') { node.style.zIndex = ++zTop; toast('На передний план'); }
     else if (act === 'back') { node.style.zIndex = --zBottom; toast('На задний план'); }
-    else if (act === 'share') { copyText(location.origin + '/canvas-board.html#' + (node.dataset.node || 'node')); toast('Ссылка на ноду скопирована'); }
-    else if (act === 'copy') { clipboardNode = node; copyText(node.textContent.trim()); toast('Скопировано'); }
+    else if (act === 'share') {
+      const url = new URL(location.href);
+      const params = new URLSearchParams();
+      params.set('id', canvasId);
+      params.set('node', node.dataset.node || 'node');
+      params.set('snapshot', encodeSnapshot(JSON.stringify(serialize())));
+      url.hash = params.toString();
+      if (url.href.length > 60000) toast('Холст слишком большой для ссылки');
+      else copyText(url.href).then(ok => toast(ok ? 'Ссылка-снимок элемента скопирована' : 'Не удалось скопировать ссылку'));
+    }
+    else if (act === 'copy') {
+      copyText(node.textContent.trim()).then(ok => toast(ok ? 'Скопировано' : 'Не удалось скопировать'));
+    }
     else if (act === 'lock') { node.classList.toggle('locked'); toast(node.classList.contains('locked') ? 'Нода заблокирована' : 'Нода разблокирована'); }
     else if (act === 'del') { dropEdges(node.dataset.node); node.remove(); redraw(); updateEmpty(); toast('Нода удалена'); }
   }
@@ -609,7 +816,7 @@
   wrap.addEventListener('contextmenu', e => {
     if (e.target.closest('.board-rail,.board-dock,.board-tr,.board-tl')) return;
     e.preventDefault();
-    const node = e.target.closest('.node, .sticky, .like-sticker');
+    const node = e.target.closest(ITEM_SEL);
     if (node) openMenu(buildNodeMenu(node), e.clientX, e.clientY);
     else { const p = toLayer(e.clientX, e.clientY); openMenu(buildAddMenu(p.x, p.y), e.clientX, e.clientY); }
   });
@@ -621,6 +828,19 @@
   updateEmpty();
   applyView();
   redraw();
+  if (sharedNodeId) {
+    const safeId = sharedNodeId.replace(/"/g, '\\"');
+    const shared = layer.querySelector('[data-node="' + safeId + '"]');
+    if (shared) {
+      clearSelection();
+      shared.classList.add('selected');
+      const r = wrap.getBoundingClientRect();
+      view.x = r.width / 2 - (shared.offsetLeft + shared.offsetWidth / 2) * view.k;
+      view.y = r.height / 2 - (shared.offsetTop + shared.offsetHeight / 2) * view.k;
+      applyView();
+      toast('Открыт элемент по ссылке');
+    }
+  }
   requestAnimationFrame(() => requestAnimationFrame(redraw));
   setTimeout(redraw, 60);
   setTimeout(redraw, 300);

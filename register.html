@@ -49,15 +49,15 @@
 
         <!-- VK (бесплатный OAuth) -->
         <div class="social-row">
-          <a href="#vk-oauth" class="btn btn-vk btn-block" aria-label="Зарегистрироваться через VK ID">
+          <button type="button" class="btn btn-vk btn-block" data-demo-vk aria-label="Зарегистрироваться через VK ID">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.94 16.4c-5.2 0-8.42-3.66-8.55-9.74h2.64c.09 4.46 2.12 6.36 3.7 6.75V6.66h2.51v3.78c1.54-.17 3.16-1.96 3.7-3.78h2.46c-.42 2.24-2.13 4.03-3.35 4.77 1.22.6 3.17 2.16 3.92 4.97h-2.71c-.58-1.85-2.05-3.28-3.92-3.48v3.48h-.95z"/></svg>
             Продолжить с VK ID
-          </a>
+          </button>
         </div>
 
         <div class="divider">или по почте</div>
 
-        <form class="auth-form" data-auth-form novalidate>
+        <form class="auth-form" data-auth-form>
           <div class="field">
             <label for="name">Имя</label>
             <input class="input" id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
@@ -78,32 +78,28 @@
           <!-- Согласие 152-ФЗ -->
           <label class="consent">
             <input type="checkbox" required>
-            <span>Я даю согласие на обработку моих персональных данных в соответствии с
-              <a href="privacy.html#consent">Политикой конфиденциальности</a> и
-              Федеральным законом <a href="https://pd.rkn.gov.ru/" target="_blank" rel="noopener">№ 152-ФЗ «О персональных данных»</a>
-              (официальный портал Роскомнадзора).</span>
+            <span>Я ознакомлен с <a href="privacy.html#consent">черновиком политики</a> и понимаю, что это демонстрационная форма: данные не отправляются, а production-регистрация будет доступна только после утверждения документов и подключения backend. Справочная информация по <a href="https://pd.rkn.gov.ru/" target="_blank" rel="noopener">№ 152-ФЗ</a>.</span>
           </label>
 
           <button type="submit" class="btn btn-grad btn-block btn-lg">Создать аккаунт</button>
         </form>
 
-        <!-- успех (mock) -->
-        <div class="auth-success">
-          <div class="ic">✓</div>
-          <h3 class="h3">Почти готово!</h3>
-          <p class="muted" style="margin:10px 0 18px">Мы отправили письмо для подтверждения на вашу почту. Перейдите по ссылке из письма, чтобы активировать аккаунт.</p>
-          <a href="dashboard.html" class="btn btn-grad btn-block">Перейти в кабинет</a>
+        <div class="auth-success" role="status" aria-live="polite" tabindex="-1">
+          <div class="ic">ℹ</div>
+          <h3 class="h3">Форма проверена</h3>
+          <p class="muted" style="margin:10px 0 18px">Backend регистрации ещё не подключён: аккаунт и письмо не создавались, данные никуда не отправлялись.</p>
+          <a href="dashboard.html" class="btn btn-grad btn-block">Открыть демо-кабинет</a>
         </div>
 
         <!-- Плашка изоляции ПДн -->
         <div class="pii-note">
           <span class="ic">🔒</span>
-          <p>Ваши персональные данные хранятся в отдельном зашифрованном контуре с ограниченным доступом. Пароли — только в виде необратимого хеша. Платёжные данные обрабатывает банк-эквайер и мы их не храним. Подробнее о защите — в <a href="privacy.html" style="color:var(--c1)">политике</a>.</p>
+          <p>Это демонстрационная форма без серверного хранилища. Перед запуском продукта необходимо подключить backend, хеширование паролей, защищённое хранение и утвердить <a href="privacy.html" style="color:var(--c1)">политику</a>.</p>
         </div>
 
         <p class="auth-legal">
           Регистрируясь, вы принимаете <a href="privacy.html">условия использования</a>.
-          Оператор персональных данных действует по 152-ФЗ. Реестр операторов —
+          Реквизиты оператора и производственная политика обработки данных пока не настроены. Реестр операторов —
           <a href="https://pd.rkn.gov.ru/" target="_blank" rel="noopener">pd.rkn.gov.ru</a>.
         </p>
       </div>

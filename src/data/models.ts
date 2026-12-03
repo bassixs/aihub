@@ -8,13 +8,15 @@ export interface TierCapability {
   icon: 'brain' | 'image' | 'film' | 'check' | 'audio' | 'mic' | 'users' | 'scan';
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 export const AI_MODELS: ModelOption[] = [
   {
     id: 'aihub-core-1',
     name: 'AIHub Core 1.0',
     category: 'orchestrator',
     description: 'Замысел, сценарий и оркестрация генераций',
-    iconPath: '/assets/favicon.svg',
+    iconPath: `${BASE}assets/favicon.svg`,
     tierRequired: 'lite',
   },
   {
@@ -22,7 +24,7 @@ export const AI_MODELS: ModelOption[] = [
     name: 'Nano Banana Pro',
     category: 'image',
     description: 'Фотореализм и точные правки по тексту',
-    iconPath: '/assets/model-icons/nanobanana.svg',
+    iconPath: `${BASE}assets/model-icons/nanobanana.svg`,
     tierRequired: 'lite',
   },
   {
@@ -30,7 +32,7 @@ export const AI_MODELS: ModelOption[] = [
     name: 'FLUX.2',
     category: 'image',
     description: 'Высокая детализация и художественный стиль',
-    iconPath: '/assets/model-icons/flux.svg',
+    iconPath: `${BASE}assets/model-icons/flux.svg`,
     tierRequired: 'lite',
   },
   {
@@ -38,7 +40,7 @@ export const AI_MODELS: ModelOption[] = [
     name: 'GPT Image 2',
     category: 'image',
     description: 'Генерация 4K-сцен и работа с текстом',
-    iconPath: '/assets/model-icons/openai.svg',
+    iconPath: `${BASE}assets/model-icons/openai.svg`,
     tierRequired: 'ultra',
   },
   {
@@ -46,7 +48,7 @@ export const AI_MODELS: ModelOption[] = [
     name: 'Seedance 2.0',
     category: 'video',
     description: 'Плавные видеосцены и управление камерой',
-    iconPath: '/assets/model-icons/bytedance.svg',
+    iconPath: `${BASE}assets/model-icons/bytedance.svg`,
     tierRequired: 'lite',
   },
   {
@@ -54,7 +56,7 @@ export const AI_MODELS: ModelOption[] = [
     name: 'Kling 3.0',
     category: 'video',
     description: 'Кинематографичная динамика и motion control',
-    iconPath: '/assets/model-icons/kling.svg',
+    iconPath: `${BASE}assets/model-icons/kling.svg`,
     tierRequired: 'ultra',
   },
   {
@@ -62,7 +64,7 @@ export const AI_MODELS: ModelOption[] = [
     name: 'Eleven V3',
     category: 'audio',
     description: 'Естественная озвучка, в том числе на русском',
-    iconPath: '/assets/model-icons/elevenlabs.svg',
+    iconPath: `${BASE}assets/model-icons/elevenlabs.svg`,
     tierRequired: 'lite',
   },
 ];

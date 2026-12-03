@@ -33,7 +33,7 @@ test('full Plumar One prototype walkthrough, screenshots and screen recording', 
   });
 
   // 1. Главный экран без проектов
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await expect(page.getByText('Всё начинается с твоей идеи')).toBeVisible();

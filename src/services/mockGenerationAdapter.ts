@@ -20,11 +20,13 @@ export interface RunMockGenerationParams {
   onProgress: (info: MockGenerationProgress) => void;
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 const DEMO_GALLERY_IMAGES = [
-  '/assets/gallery/fuji-pagoda.webp',
-  '/assets/gallery/sakura-lake.webp',
-  '/assets/gallery/y2k-mustang.webp',
-  '/assets/gallery/y2k-girl.webp',
+  `${BASE}assets/gallery/fuji-pagoda.webp`,
+  `${BASE}assets/gallery/sakura-lake.webp`,
+  `${BASE}assets/gallery/y2k-mustang.webp`,
+  `${BASE}assets/gallery/y2k-girl.webp`,
 ];
 
 function pickGalleryImage(prompt: string): string {

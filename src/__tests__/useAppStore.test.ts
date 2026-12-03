@@ -1,5 +1,4 @@
 import { normalizeRehydratedProjects, useAppStore } from '../store/useAppStore';
-import { registerStorageErrorHandler, safeLocalStorage } from '../store/safeStorage';
 import { clearAllMediaBlobs, getMediaBlob, saveMediaBlob } from '../services/mediaStorage';
 import { Project } from '../types/project';
 
@@ -121,19 +120,65 @@ describe('useAppStore & Storage Regression Tests', () => {
     expect(retriedMsg.generation?.sourceAttachments?.[0].name).toBe('ref.jpg');
   });
 
-  it('V2-006: safeLocalStorage catches QuotaExceededError and triggers storageWarning handler', () => {
-    let captured = '';
-    registerStorageErrorHandler(msg => {
-      captured = msg;
+  it.each([
+    ['QuotaExceededError', 'Превышен лимит'],
+    ['SecurityError', 'доступ к хранилищу ограничен'],
+  ])('NOVA-016-101: keeps project updates in memory and resumes saving after %s', async (errorName, warning) => {
+    const key = 'aihub_v2_state';
+    const id = useAppStore.getState().createProject({ prompt: '', title: 'Сохранённый проект' });
+    const lastSaved = localStorage.getItem(key);
+    const setItem = Storage.prototype.setItem;
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage write failed', errorName);
     });
 
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new DOMException('Quota exceeded', 'QuotaExceededError');
-    });
+    try {
+      useAppStore.getState().renameProject(id, 'Изменено в памяти');
+      expect(write).toHaveBeenCalledTimes(1);
+      expect(useAppStore.getState().storageWarning).toContain(warning);
+      expect(useAppStore.getState().projects[0].title).toBe('Изменено в памяти');
+      expect(localStorage.getItem(key)).toBe(lastSaved);
 
-    safeLocalStorage.setItem('aihub_v2_state', '{"test":1}');
-    expect(captured).toContain('Превышен лимит');
-    spy.mockRestore();
-    registerStorageErrorHandler(null);
+      useAppStore.getState().dismissStorageWarning();
+      expect(useAppStore.getState().storageWarning).toBeNull();
+      expect(write).toHaveBeenCalledTimes(1);
+
+      useAppStore.getState().setProjectDraft(id, { text: 'Новый черновик', attachments: [] });
+      expect(write).toHaveBeenCalledTimes(2);
+      expect(useAppStore.getState().storageWarning).toContain(warning);
+
+      write.mockImplementation(setItem);
+      useAppStore.getState().renameProject(id, 'Сохранено после восстановления');
+      expect(write).toHaveBeenCalledTimes(3);
+      const saved = JSON.parse(localStorage.getItem(key)!);
+      expect(saved.state.projects[0]).toMatchObject({ id, title: 'Сохранено после восстановления' });
+      expect(saved.state.draftsByProjectId[id].text).toBe('Новый черновик');
+      expect(saved.state).not.toHaveProperty('storageWarning');
+
+      useAppStore.getState().dismissStorageWarning();
+      await useAppStore.persist.rehydrate();
+      expect(write).toHaveBeenCalledTimes(3);
+      expect(useAppStore.getState().projects).toEqual(saved.state.projects);
+      expect(useAppStore.getState().draftsByProjectId).toEqual(saved.state.draftsByProjectId);
+      expect(useAppStore.getState().storageWarning).toBeNull();
+    } finally {
+      write.mockRestore();
+    }
+  });
+
+  it('NOVA-016-101: warns about malformed saved data without attempting to overwrite it', async () => {
+    const key = 'aihub_v2_state';
+    const malformed = '{"state":';
+    localStorage.setItem(key, malformed);
+    const write = vi.spyOn(Storage.prototype, 'setItem');
+
+    try {
+      await useAppStore.persist.rehydrate();
+      expect(useAppStore.getState().storageWarning).toContain('Не удалось прочитать');
+      expect(write).not.toHaveBeenCalled();
+      expect(localStorage.getItem(key)).toBe(malformed);
+    } finally {
+      write.mockRestore();
+    }
   });
 });

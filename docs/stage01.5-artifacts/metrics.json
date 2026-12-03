@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-03T12:22:35.949Z",
+  "cpu1x": {
+    "cpuRate": 1,
+    "headedGpu": true,
+    "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "cycles30": {
+      "frames": 1395,
+      "fpsAvg": 59.7,
+      "avgMs": 16.75,
+      "p95Ms": 16.8,
+      "maxMs": 83.3,
+      "dropped20": 3,
+      "dropped33": 2
+    },
+    "longTasksCount": 0,
+    "longTasksMaxMs": 0,
+    "cdpLayoutCount": 292,
+    "cdpLayoutDurationMs": 71.7,
+    "cdpRecalcStyleCount": 2198,
+    "jsHeapStartMB": 8.32,
+    "jsHeapEndMB": 21.76,
+    "settledRect": {
+      "x": 653,
+      "y": 0,
+      "width": 134,
+      "height": 28
+    },
+    "hairlineCount": 0,
+    "panelCountAfterClose": 0,
+    "triggerOpacity": "1",
+    "triggerVisibility": "visible",
+    "finalPerfTier": "high"
+  },
+  "cpu4x": {
+    "cpuRate": 4,
+    "headedGpu": true,
+    "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "cycles30": {
+      "frames": 1458,
+      "fpsAvg": 53.1,
+      "avgMs": 18.85,
+      "p95Ms": 33.3,
+      "maxMs": 150.1,
+      "dropped20": 94,
+      "dropped33": 58
+    },
+    "longTasksCount": 49,
+    "longTasksMaxMs": 145,
+    "cdpLayoutCount": 285,
+    "cdpLayoutDurationMs": 228.4,
+    "cdpRecalcStyleCount": 2113,
+    "jsHeapStartMB": 9.32,
+    "jsHeapEndMB": 17.69,
+    "settledRect": {
+      "x": 653,
+      "y": 0,
+      "width": 134,
+      "height": 28
+    },
+    "hairlineCount": 0,
+    "panelCountAfterClose": 0,
+    "triggerOpacity": "1",
+    "triggerVisibility": "visible",
+    "finalPerfTier": "balanced"
+  }
+}

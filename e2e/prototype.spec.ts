@@ -103,11 +103,20 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, 'glow-02-plumar.png') });
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '01-home-empty.png') });
 
-  // Переключение свечения: Воздушный / Насыщенный + проверка физического морфинга TopNotch
-  const notchCollapsedWidth = (await page.getByTestId('top-notch-morph').boundingBox())!.width;
+  // Переключение свечения: Воздушный / Насыщенный + проверка физического морфинга TopNotch без верхней чёрной полосы
+  await expect(page.locator('.top-edge-hairline')).toHaveCount(0);
+  const collapsedMorphBox = (await page.getByTestId('top-notch-morph').boundingBox())!;
+  expect(Math.round(collapsedMorphBox.y)).toBe(0);
+  expect(collapsedMorphBox.width).toBeGreaterThanOrEqual(130);
+  expect(collapsedMorphBox.width).toBeLessThanOrEqual(138);
+  expect(collapsedMorphBox.height).toBeGreaterThanOrEqual(26);
+  expect(collapsedMorphBox.height).toBeLessThanOrEqual(30);
+  expect(collapsedMorphBox.width / collapsedMorphBox.height).toBeGreaterThan(4.3);
+
+  const notchCollapsedWidth = collapsedMorphBox.width;
   await page.getByTestId('top-notch-trigger').click();
   await expect(page.getByTestId('top-notch-panel')).toBeVisible();
-  await page.waitForTimeout(320);
+  await page.waitForTimeout(340);
   const notchExpandedWidth = (await page.getByTestId('top-notch-morph').boundingBox())!.width;
   expect(notchExpandedWidth).toBeGreaterThan(notchCollapsedWidth * 2);
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '02-top-notch-expanded.png') });
@@ -269,4 +278,142 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
 
   expect(consoleErrors).toEqual([]);
   expect(failedRequests).toEqual([]);
+});
+
+async function assertCollapsedNotchSettled(page: Page) {
+  await expect(page.getByTestId('top-notch-panel')).toHaveCount(0);
+  const trigger = page.getByTestId('top-notch-trigger');
+  await expect(trigger).toBeVisible();
+  await expect(trigger).toHaveText('AIHub One');
+  const styles = await trigger.evaluate(el => {
+    const cs = getComputedStyle(el);
+    return { opacity: cs.opacity, visibility: cs.visibility };
+  });
+  expect(styles.opacity).toBe('1');
+  expect(styles.visibility).toBe('visible');
+
+  const morphBox = (await page.getByTestId('top-notch-morph').boundingBox())!;
+  expect(Math.round(morphBox.y)).toBe(0);
+  expect(morphBox.width).toBeGreaterThanOrEqual(132);
+  expect(morphBox.width).toBeLessThanOrEqual(136);
+  expect(morphBox.height).toBeGreaterThanOrEqual(26);
+  expect(morphBox.height).toBeLessThanOrEqual(30);
+}
+
+test('Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/aihub/');
+
+  // 0. Проверяем отсутствие горизонтальной полосы и корректную геометрию по умолчанию
+  await expect(page.locator('.top-edge-hairline')).toHaveCount(0);
+  await assertCollapsedNotchSettled(page);
+
+  const tabs = ['modes', 'balance', 'settings', 'profile'] as const;
+
+  // 1. Минимум 32 последовательных цикла раскрытия и закрытия (X, Escape, клик вне, смена вкладок)
+  for (let i = 0; i < 32; i++) {
+    await page.getByTestId('top-notch-trigger').click();
+    await expect(page.getByTestId('top-notch-panel')).toBeVisible();
+    await page.getByTestId(`notch-tab-${tabs[i % tabs.length]}`).click();
+
+    if (i % 3 === 0) {
+      await page.getByTestId('notch-close').click();
+    } else if (i % 3 === 1) {
+      await page.keyboard.press('Escape');
+    } else {
+      await page.getByTestId('notch-backdrop').click({ position: { x: 24, y: 200 } });
+    }
+
+    await page.waitForTimeout(440);
+    await assertCollapsedNotchSettled(page);
+  }
+
+  // 2. Быстрые повторные нажатия и прерывание закрытия/открытия (12 кликов)
+  for (let i = 0; i < 12; i++) {
+    const triggerVisible = await page.getByTestId('top-notch-trigger').isVisible().catch(() => false);
+    if (triggerVisible && !(await page.getByTestId('notch-close').isVisible().catch(() => false))) {
+      await page.getByTestId('top-notch-trigger').click({ force: true, timeout: 600 }).catch(() => {});
+    } else {
+      await page.getByTestId('notch-close').click({ force: true, timeout: 600 }).catch(() => {});
+    }
+    await page.waitForTimeout(45);
+  }
+  // Дозакрываем, если осталось открытым
+  if (await page.getByTestId('notch-close').isVisible().catch(() => false)) {
+    await page.getByTestId('notch-close').click({ force: true, timeout: 1000 }).catch(() => {});
+  }
+  await page.waitForTimeout(480);
+  await assertCollapsedNotchSettled(page);
+
+  // 3. Открытие TopNotch внутри рабочего окна проекта (Escape и клик вне закрывают ТОЛЬКО чёлку)
+  await page.getByTestId('home-prompt-input').fill('Архитектурный купол');
+  await page.getByTestId('home-submit-btn').click();
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
+
+  await page.getByTestId('top-notch-trigger').click();
+  await expect(page.getByTestId('top-notch-panel')).toBeVisible();
+  await page.getByTestId('notch-tab-settings').click();
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(440);
+  await assertCollapsedNotchSettled(page);
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
+
+  await page.getByTestId('top-notch-trigger').click();
+  await expect(page.getByTestId('top-notch-panel')).toBeVisible();
+  await page.mouse.click(24, 200);
+  await page.waitForTimeout(440);
+  await assertCollapsedNotchSettled(page);
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
+
+  await page.getByTestId('overlay-close-btn').click();
+  await page.waitForTimeout(550);
+
+  // 4. Проверка всех 3 уровней производительности (high, balanced, lite) + reduced-motion
+  for (const tier of ['high', 'balanced', 'lite'] as const) {
+    await page.evaluate(t => window.__AIHUB_SET_PERF_TIER__?.(t), tier);
+    await expect(page.locator('.app-shell')).toHaveAttribute('data-perf-tier', tier);
+
+    await page.getByTestId('top-notch-trigger').click();
+    await page.getByTestId('notch-tab-settings').click();
+    await page.getByTestId('notch-close').click();
+    await page.waitForTimeout(440);
+    await assertCollapsedNotchSettled(page);
+  }
+  await page.evaluate(() => window.__AIHUB_SET_PERF_TIER__?.('high'));
+
+  // Включаем reduced-motion ("Минимум") и проверяем мгновенное закрытие без остаточного блока
+  await page.getByTestId('top-notch-trigger').click();
+  await page.getByTestId('notch-tab-settings').click();
+  await page.getByRole('button', { name: 'Минимум' }).click();
+  await page.getByTestId('notch-close').click();
+  await page.waitForTimeout(80);
+  await assertCollapsedNotchSettled(page);
+
+  // Возвращаем обычный режим анимации и проверяем мобильные экраны (390x844, 320x568)
+  await page.getByTestId('top-notch-trigger').click();
+  await page.getByTestId('notch-tab-settings').click();
+  await page.getByRole('button', { name: 'Обычно' }).click();
+  await page.getByTestId('notch-close').click();
+  await page.waitForTimeout(440);
+
+  for (const vp of [
+    { width: 390, height: 844 },
+    { width: 320, height: 568 },
+  ]) {
+    await page.setViewportSize(vp);
+    await page.waitForTimeout(120);
+    await assertCollapsedNotchSettled(page);
+    await page.getByTestId('top-notch-trigger').click();
+    await expect(page.getByTestId('top-notch-panel')).toBeVisible();
+    await page.getByTestId('notch-tab-settings').click();
+    const panelBox = (await page.getByTestId('top-notch-panel').boundingBox())!;
+    expect(panelBox.x).toBeGreaterThanOrEqual(0);
+    expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(vp.width);
+    await page.getByTestId('notch-close').click();
+    await page.waitForTimeout(440);
+    await assertCollapsedNotchSettled(page);
+  }
 });

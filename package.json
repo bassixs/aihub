@@ -14,7 +14,8 @@
     "record:stage01.3:before": "node scripts/record-stage01.3.mjs --phase before",
     "record:stage01.3:after": "node scripts/record-stage01.3.mjs --phase after",
     "profile:stage01.4:before": "node scripts/profile-stage01.4.mjs --phase before",
-    "profile:stage01.4:after": "node scripts/profile-stage01.4.mjs --phase after"
+    "profile:stage01.4:after": "node scripts/profile-stage01.4.mjs --phase after",
+    "verify:stage01.5": "node scripts/verify-stage01.5.mjs"
   },
   "engines": {
     "node": ">=20"

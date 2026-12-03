@@ -245,7 +245,7 @@ export const ProjectOverlay: React.FC = () => {
     if (!isOpenActive) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (confirmDeleteOpen) {
+      if (confirmDeleteOpen || useAppStore.getState().topBarOpen) {
         return;
       }
       e.stopPropagation();

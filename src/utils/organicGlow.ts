@@ -1,5 +1,5 @@
 import { LuminousState } from '../types/project';
-import { getPerformanceTier, recordFrameSample } from './performanceGovernor';
+import { getPerformanceTier, onPerformanceTierChange, recordFrameSample } from './performanceGovernor';
 
 /**
  * C2-гладкий одномерный шум (Stage 01.4 — Zero-Blur, Unified Single-rAF Scheduler).
@@ -206,6 +206,16 @@ function ensureSharedLoop() {
         ensureSharedLoop();
       } else {
         stopSharedLoop();
+      }
+    });
+    onPerformanceTierChange(tier => {
+      if (tier === 'lite') {
+        for (const inst of activeInstances) {
+          if (inst.isActive()) inst.step(0.016, true);
+        }
+        stopSharedLoop();
+      } else {
+        ensureSharedLoop();
       }
     });
   }

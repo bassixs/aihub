@@ -6,7 +6,10 @@
 # Dependencies and build output
 node_modules/
 dist/
+*.tsbuildinfo
 .cache/
+test-results/
+playwright-report/
 
 # Editor and operating-system files
 .DS_Store

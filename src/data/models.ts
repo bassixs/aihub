@@ -1,0 +1,120 @@
+import { ModelOption, ModelTier } from '../types/project';
+
+export interface TierCapability {
+  id: string;
+  title: string;
+  description: string;
+  availableIn: ModelTier[];
+  icon: 'brain' | 'image' | 'film' | 'check' | 'audio' | 'mic' | 'users' | 'scan';
+}
+
+export const AI_MODELS: ModelOption[] = [
+  {
+    id: 'aihub-core-1',
+    name: 'AIHub Core 1.0',
+    category: 'orchestrator',
+    description: 'Замысел, сценарий и оркестрация генераций',
+    iconPath: '/assets/favicon.svg',
+    tierRequired: 'lite',
+  },
+  {
+    id: 'nano-banana-pro',
+    name: 'Nano Banana Pro',
+    category: 'image',
+    description: 'Фотореализм и точные правки по тексту',
+    iconPath: '/assets/model-icons/nanobanana.svg',
+    tierRequired: 'lite',
+  },
+  {
+    id: 'flux-2',
+    name: 'FLUX.2',
+    category: 'image',
+    description: 'Высокая детализация и художественный стиль',
+    iconPath: '/assets/model-icons/flux.svg',
+    tierRequired: 'lite',
+  },
+  {
+    id: 'gpt-image-2',
+    name: 'GPT Image 2',
+    category: 'image',
+    description: 'Генерация 4K-сцен и работа с текстом',
+    iconPath: '/assets/model-icons/openai.svg',
+    tierRequired: 'ultra',
+  },
+  {
+    id: 'seedance-2',
+    name: 'Seedance 2.0',
+    category: 'video',
+    description: 'Плавные видеосцены и управление камерой',
+    iconPath: '/assets/model-icons/bytedance.svg',
+    tierRequired: 'lite',
+  },
+  {
+    id: 'kling-3',
+    name: 'Kling 3.0',
+    category: 'video',
+    description: 'Кинематографичная динамика и motion control',
+    iconPath: '/assets/model-icons/kling.svg',
+    tierRequired: 'ultra',
+  },
+  {
+    id: 'eleven-v3',
+    name: 'Eleven V3',
+    category: 'audio',
+    description: 'Естественная озвучка, в том числе на русском',
+    iconPath: '/assets/model-icons/elevenlabs.svg',
+    tierRequired: 'lite',
+  },
+];
+
+export const TIER_CAPABILITIES: TierCapability[] = [
+  {
+    id: 'core',
+    title: 'AIHub Core 1.0',
+    description: 'Замысел, сценарий и постановка сцен (в прототипе — тестовый адаптер)',
+    availableIn: ['lite', 'ultra'],
+    icon: 'brain',
+  },
+  {
+    id: 'base-models',
+    title: 'Основные модели',
+    description: 'Изображения и видео до 480p · до 10 с',
+    availableIn: ['lite', 'ultra'],
+    icon: 'image',
+  },
+  {
+    id: 'unified-balance',
+    title: 'One и Canvas Pro',
+    description: 'Единый проект и общий баланс для всех сред',
+    availableIn: ['lite', 'ultra'],
+    icon: 'check',
+  },
+  {
+    id: 'voice-tts',
+    title: 'Озвучка',
+    description: 'Eleven V3 · готовые голоса, включая русский',
+    availableIn: ['lite', 'ultra'],
+    icon: 'audio',
+  },
+  {
+    id: 'voice-clone',
+    title: 'Собственный голос',
+    description: 'Создание по описанию и клонирование доступны в Ultra',
+    availableIn: ['ultra'],
+    icon: 'mic',
+  },
+  {
+    id: 'character-lib',
+    title: 'Библиотека персонажей',
+    description: 'До 5 карточек в Lite и без ограничений в Ultra',
+    availableIn: ['lite', 'ultra'],
+    icon: 'users',
+  },
+  {
+    id: 'human-id',
+    title: 'Консистентность лица',
+    description: 'Доступна в Ultra после подключения серверных моделей',
+    availableIn: ['ultra'],
+    icon: 'scan',
+  },
+];

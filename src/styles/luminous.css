@@ -1,0 +1,287 @@
+/* ============================================================
+   LuminousFrame — Переливающаяся стеклянная рамка и поверхность.
+   Имитирует движение холодного света внутри полупрозрачного стекла.
+   Использует композитные свойства (transform, opacity) для 60fps.
+   ============================================================ */
+
+.luminous-frame {
+  position: relative;
+  isolation: isolate;
+  padding: 1.5px;
+  border-radius: var(--luminous-radius, 26px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(191, 219, 254, 0.72),
+    rgba(226, 232, 240, 0.88)
+  );
+  transition: transform 0.28s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+/* Внешний рассеянный световой ореол */
+.luminous-ambient {
+  position: absolute;
+  inset: -14px;
+  z-index: -2;
+  border-radius: inherit;
+  background:
+    radial-gradient(62% 72% at 22% 30%, rgba(96, 165, 250, 0.34) 0%, transparent 68%),
+    radial-gradient(58% 68% at 78% 72%, rgba(147, 197, 253, 0.32) 0%, transparent 68%),
+    radial-gradient(80% 50% at 50% 100%, rgba(191, 219, 254, 0.36) 0%, transparent 72%);
+  filter: blur(24px);
+  opacity: 0.72;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+/* Слой движущегося внутреннего блика по стеклянной кромке */
+.luminous-sheen-mask {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.luminous-sheen-beam {
+  position: absolute;
+  inset: -45%;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.85) 44%,
+    rgba(96, 165, 250, 0.68) 50%,
+    rgba(186, 230, 253, 0.72) 56%,
+    transparent 72%
+  );
+  opacity: 0.36;
+  transform: translate3d(-24%, -10%, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.luminous-content {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(var(--luminous-radius, 26px) - 1.5px);
+  height: 100%;
+}
+
+/* ---------- 1. IDLE: мягкий ненавязчивый перелив ---------- */
+.luminous-frame[data-luminous-state='idle'] .luminous-ambient {
+  animation: luminousIdleFloat 9s ease-in-out infinite;
+}
+
+.luminous-frame[data-luminous-state='idle'] .luminous-sheen-beam {
+  animation: luminousIdleSweep 11s ease-in-out infinite;
+}
+
+@keyframes luminousIdleFloat {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.84;
+    transform: translate3d(0, 2px, 0) scale(1.018);
+  }
+}
+
+@keyframes luminousIdleSweep {
+  0%,
+  100% {
+    transform: translate3d(-22%, -8%, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(18%, 8%, 0);
+    opacity: 0.44;
+  }
+}
+
+/* ---------- 2. HOVER: усиление свечения ---------- */
+.luminous-frame[data-luminous-state='hover'] .luminous-ambient,
+.luminous-frame:hover .luminous-ambient {
+  opacity: 0.94;
+  transform: scale(1.025);
+}
+
+.luminous-frame[data-luminous-state='hover'] .luminous-sheen-beam,
+.luminous-frame:hover .luminous-sheen-beam {
+  opacity: 0.56;
+}
+
+/* ---------- 3. FOCUS: плавное изменение интенсивности ---------- */
+.luminous-frame[data-luminous-state='focus'] .luminous-ambient,
+.luminous-frame:focus-within .luminous-ambient {
+  opacity: 1;
+  transform: scale(1.03);
+  background:
+    radial-gradient(65% 75% at 25% 25%, rgba(59, 130, 246, 0.44) 0%, transparent 68%),
+    radial-gradient(65% 75% at 75% 75%, rgba(96, 165, 250, 0.42) 0%, transparent 68%),
+    radial-gradient(85% 55% at 50% 100%, rgba(147, 197, 253, 0.46) 0%, transparent 72%);
+}
+
+.luminous-frame[data-luminous-state='focus'] .luminous-sheen-beam,
+.luminous-frame:focus-within .luminous-sheen-beam {
+  opacity: 0.64;
+  animation: luminousFocusDrift 6s ease-in-out infinite;
+}
+
+@keyframes luminousFocusDrift {
+  0%,
+  100% {
+    transform: translate3d(-12%, -6%, 0);
+  }
+  50% {
+    transform: translate3d(14%, 6%, 0);
+  }
+}
+
+/* ---------- 4. PROCESSING: активный движущийся световой поток ---------- */
+.luminous-frame[data-luminous-state='processing'] {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(96, 165, 250, 0.78),
+    rgba(219, 234, 254, 0.92)
+  );
+}
+
+.luminous-frame[data-luminous-state='processing'] .luminous-ambient {
+  opacity: 1;
+  animation: luminousProcessingPulse 2.4s ease-in-out infinite;
+}
+
+.luminous-frame[data-luminous-state='processing'] .luminous-sheen-beam {
+  opacity: 0.88;
+  animation: luminousProcessingFlow 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.luminous-processing-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(
+    140deg,
+    rgba(239, 246, 255, 0.86) 0%,
+    rgba(219, 234, 254, 0.62) 50%,
+    rgba(241, 245, 249, 0.9) 100%
+  );
+}
+
+.luminous-processing-surface::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.88) 48%,
+    rgba(96, 165, 250, 0.34) 54%,
+    transparent 68%
+  );
+  animation: luminousProcessingFlow 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+@keyframes luminousProcessingPulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1.01);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes luminousProcessingFlow {
+  0% {
+    transform: translate3d(-45%, -12%, 0);
+  }
+  100% {
+    transform: translate3d(45%, 12%, 0);
+  }
+}
+
+/* ---------- 5. SUCCESS: мягкое затухание и проявление результата ---------- */
+.luminous-frame[data-luminous-state='success'] .luminous-ambient {
+  opacity: 0.38;
+  transform: scale(1);
+  animation: luminousSuccessSettle 0.9s var(--ease-out) forwards;
+}
+
+.luminous-frame[data-luminous-state='success'] .luminous-sheen-beam {
+  opacity: 0.2;
+}
+
+@keyframes luminousSuccessSettle {
+  0% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0.36;
+    transform: scale(1);
+  }
+}
+
+/* ---------- 6. ERROR: спокойное отображение ошибки ---------- */
+.luminous-frame[data-luminous-state='error'] {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(244, 63, 94, 0.42),
+    rgba(226, 232, 240, 0.85)
+  );
+}
+
+.luminous-frame[data-luminous-state='error'] .luminous-ambient {
+  background: radial-gradient(75% 75% at 50% 50%, var(--status-error-glow), transparent 72%);
+  opacity: 0.7;
+  animation: none;
+}
+
+.luminous-frame[data-luminous-state='error'] .luminous-sheen-beam {
+  opacity: 0;
+  animation: none;
+}
+
+/* ---------- 7. CANCELLED: корректное спокойное завершение ---------- */
+.luminous-frame[data-luminous-state='cancelled'] {
+  background: linear-gradient(145deg, rgba(226, 232, 240, 0.9), rgba(203, 213, 225, 0.72));
+}
+
+.luminous-frame[data-luminous-state='cancelled'] .luminous-ambient {
+  opacity: 0.22;
+  animation: none;
+}
+
+.luminous-frame[data-luminous-state='cancelled'] .luminous-sheen-beam {
+  opacity: 0;
+  animation: none;
+}
+
+/* ---------- Поддержка prefers-reduced-motion и ручного отключения ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .luminous-ambient,
+  .luminous-sheen-beam,
+  .luminous-processing-surface::after {
+    animation: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+}
+
+[data-reduced-motion='true'] .luminous-ambient,
+[data-reduced-motion='true'] .luminous-sheen-beam,
+[data-reduced-motion='true'] .luminous-processing-surface::after {
+  animation: none !important;
+  transition: opacity 0.2s ease !important;
+}

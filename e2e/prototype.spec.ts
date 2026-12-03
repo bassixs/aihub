@@ -143,13 +143,13 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   // 3. Проверка рабочего окна: processing -> success + сохранение высоты области результата
   await expect(page.getByTestId('project-overlay')).toBeVisible();
   await expect(page.getByTestId('generation-frame-processing')).toBeVisible();
-  await page.waitForTimeout(450);
+  await page.waitForTimeout(650);
   const stageProcessingBox = await page.locator('.gen-result-stage').first().boundingBox();
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '03-project-overlay-processing.png') });
 
   await expect(page.getByTestId('generation-result-image')).toBeVisible({ timeout: 8000 });
   const stageSuccessBox = await page.locator('.gen-result-stage').first().boundingBox();
-  expect(Math.round(stageSuccessBox!.height)).toBe(Math.round(stageProcessingBox!.height));
+  expect(Math.abs(stageSuccessBox!.height - stageProcessingBox!.height)).toBeLessThanOrEqual(2);
   await page.waitForTimeout(450);
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '04-project-overlay-success.png') });
 

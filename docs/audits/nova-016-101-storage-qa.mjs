@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 
-const [target, revision] = process.argv.slice(2);
+const [target, revision, mode = 'synchronous'] = process.argv.slice(2);
 const url = new URL(target);
 assert.equal(url.hostname, '127.0.0.1');
 assert.equal(url.protocol, 'http:');
 assert.equal(url.pathname, '/aihub/');
 assert.match(revision, /^[0-9a-f]{40}$/);
+assert.ok(['synchronous', 'locked'].includes(mode));
 
 const require = createRequire(resolve(process.env.NOVA_QA_APP ?? '.', 'package.json'));
 const { chromium, expect } = require('@playwright/test');
@@ -151,6 +152,42 @@ async function damaged(page, errors) {
   } };
 }
 
+async function lockedWriteFailure(page, fault, errors) {
+  const renamed = 'QA правка при отказе';
+  const draft = 'QA следующее сохранение';
+  await start(page);
+  await card(page).getByTestId('project-open-btn').press('Enter');
+  await expect(page.getByTestId('overlay-title-btn')).toBeVisible();
+  const before = await read(page);
+  await page.evaluate(fault => { window.qa101.fault = fault; window.qa101.attempts = 0; }, fault);
+  await editTitle(page, renamed);
+  const immediate = await attemptCount(page);
+  await expect(alert(page)).toBeVisible();
+  const writes = await attemptCount(page);
+  const warning = await alert(page).allTextContents();
+  const storedValuePreserved = await read(page) === before;
+  const localTitle = (await page.getByTestId('overlay-title-btn').textContent())?.trim();
+  await page.getByRole('button', { name: 'Скрыть предупреждение' }).click();
+  await expect(alert(page)).toHaveCount(0);
+  const dismissWrites = await attemptCount(page) - writes;
+  await page.evaluate(() => { window.qa101.fault = null; });
+  await page.getByTestId('overlay-prompt-input').fill(draft);
+  await expect.poll(async () => JSON.parse(await read(page)).state.draftsByProjectId?.[fixture.id]?.text).toBe(draft);
+  const recoveryWrites = await attemptCount(page) - writes - dismissWrites;
+  await start(page);
+  await card(page).getByTestId('project-open-btn').press('Enter');
+  const restoredTitle = (await page.getByTestId('overlay-title-btn').textContent())?.trim();
+  const restoredDraft = await page.getByTestId('overlay-prompt-input').inputValue();
+  return { immediate, writes, warning, localTitle, dismissWrites, recoveryWrites, restoredTitle, restoredDraft, checks: {
+    oneFailedWrite: writes === 1,
+    accessibleRelevantWarning: warning.some(value => fault === 'QuotaExceededError' ? /лимит/i.test(value) : /ограничен/i.test(value)),
+    dismissDoesNotWrite: dismissWrites === 0,
+    pendingEditAndOldSnapshotIntact: localTitle === renamed && storedValuePreserved,
+    nextWritePersistsBothEdits: recoveryWrites === 1 && restoredTitle === renamed && restoredDraft === draft,
+    noBrowserErrors: Object.values(errors).every(values => values.length === 0),
+  } };
+}
+
 try {
   const results = [];
   for (const viewport of viewports) {
@@ -159,7 +196,8 @@ try {
       const { context, page, errors, externalOriginsBlocked } =
         await prepare(viewport, corrupt ? damagedSnapshot : normalSnapshot);
       try {
-        const observation = corrupt ? await damaged(page, errors) : await writeFailure(page, scenario, errors);
+        const exercise = mode === 'locked' ? lockedWriteFailure : writeFailure;
+        const observation = corrupt ? await damaged(page, errors) : await exercise(page, scenario, errors);
         results.push({ viewport, scenario, ...observation, errors, externalOriginsBlocked: [...externalOriginsBlocked] });
       } catch (error) {
         results.push({ viewport, scenario, harnessError: error.message, errors, externalOriginsBlocked: [...externalOriginsBlocked] });
@@ -168,7 +206,7 @@ try {
       }
     }
   }
-  console.log(JSON.stringify({ revision, url: url.href,
+  console.log(JSON.stringify({ revision, url: url.href, mode,
     environment: { node: process.version, playwright: require('@playwright/test/package.json').version,
       chromium: browser.version(), headless: true }, results }, null, 2));
   process.exitCode = results.some(result => result.harnessError) ? 2 :

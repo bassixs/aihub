@@ -221,3 +221,48 @@ test('NOVA-016-102 rejects a delayed stale edit after a newer write and a deleti
   }, { key, id: aId, blobId });
   expect(hasLegacyAttachment).toBe(true);
 });
+
+for (const fault of ['QuotaExceededError', 'SecurityError']) {
+  test(`NOVA-016-101 remains stable with asynchronous saving on ${fault}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await seed(page);
+    await open(page, aId);
+    const before = await page.evaluate(key => localStorage.getItem(key), key);
+    await page.evaluate(({ key, fault }) => {
+      const original = Storage.prototype.setItem;
+      const failure = { attempts: 0, restore: () => { Storage.prototype.setItem = original; } };
+      Reflect.set(window, 'nova102WriteFault', failure);
+      Storage.prototype.setItem = function (name, value) {
+        if (this === localStorage && name === key) {
+          failure.attempts++;
+          throw new DOMException('Synthetic storage failure', fault);
+        }
+        original.call(this, name, value);
+      };
+    }, { key, fault });
+    const attempts = () => page.evaluate(() => Reflect.get(window, 'nova102WriteFault').attempts as number);
+
+    await rename(page, 'Правка при отказе');
+    const warning = page.getByRole('alert');
+    await expect(warning).toContainText(fault === 'QuotaExceededError' ? 'Превышен лимит' : 'доступ к хранилищу ограничен');
+    expect(await attempts()).toBe(1);
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(before);
+    await expect(title(page)).toHaveText('Правка при отказе');
+
+    await warning.getByRole('button', { name: 'Скрыть предупреждение' }).click();
+    await expect(warning).toHaveCount(0);
+    await page.getByTestId('top-notch-trigger').click();
+    await expect(page.getByTestId('top-notch-panel')).toBeVisible();
+    expect(await attempts()).toBe(1);
+    await page.getByTestId('notch-close').click();
+    await expect(page.getByTestId('top-notch-panel')).toHaveCount(0);
+
+    await page.evaluate(() => Reflect.get(window, 'nova102WriteFault').restore());
+    await rename(page, 'Правка после восстановления');
+    const expected = { [aId]: 'Правка после восстановления', [bId]: 'Проект B' };
+    await expect.poll(() => titles(page)).toEqual(expected);
+    await expectReloaded([page], expected);
+    expect(errors).toEqual([]);
+  });
+}

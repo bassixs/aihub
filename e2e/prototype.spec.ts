@@ -196,12 +196,13 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   await page.waitForTimeout(160);
   await page.getByTestId('project-open-btn').first().click({ force: true });
   await expect(page.getByTestId('project-overlay')).toBeVisible();
+  await page.waitForTimeout(620);
 
   // Запускаем генерацию и перезагружаем страницу во время processing -> V2-001
   await page.getByTestId('overlay-prompt-input').fill('Проверка прерывания при F5');
   await page.getByTestId('overlay-send-btn').click();
-  await expect(page.getByTestId('generation-frame-processing').first()).toBeVisible();
-  await page.reload();
+  await expect(page.getByTestId('generation-frame-processing').last()).toBeVisible();
+  await page.reload({ waitUntil: 'domcontentloaded' });
 
   // После перезагрузки проекты сохранены, вложения в IndexedDB живы, а processing перешёл в cancelled
   await expect(page.getByTestId('projects-count')).toHaveText('2');

@@ -1,5 +1,4 @@
-import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { create, type StoreApi } from 'zustand';
 import {
   AdapterOutcomeMode,
   AppMode,
@@ -18,7 +17,7 @@ import { AI_MODELS } from '../data/models';
 import { runMockGeneration } from '../services/mockGenerationAdapter';
 import { deleteMediaBlobs } from '../services/mediaStorage';
 import { getSpatialRect, SpatialRect } from '../utils/spatialRegistry';
-import { registerStorageErrorHandler, safeLocalStorage } from './safeStorage';
+import { createProjectPersistence } from './projectPersistence';
 
 export interface SpatialOriginInfo {
   source: 'composer' | 'card' | 'none';
@@ -130,9 +129,38 @@ export interface AppStoreState {
   retryGeneration: (projectId: string, assetId: string, forcedOutcome?: AdapterOutcomeMode) => void;
 }
 
-const createPersistedAppState = (setStorageWarning: (message: string | null) => void) =>
-  persist(
-    (set, get): AppStoreState => {
+export function createAppStore(listenForFocus = false) {
+  return create<AppStoreState>()((set, get) => {
+    let initialStorageWarning: string | null = null;
+    const setStorageWarning = (storageWarning: string | null) => {
+      const state = get();
+      if (!state) initialStorageWarning = storageWarning;
+      else if (state.storageWarning !== storageWarning) set({ storageWarning });
+    };
+
+    const persistence = createProjectPersistence(setStorageWarning, (id, record) => {
+      set(state => {
+        const draftsByProjectId = { ...state.draftsByProjectId };
+        if (record?.draft) draftsByProjectId[id] = record.draft;
+        else delete draftsByProjectId[id];
+        return {
+          projects: state.projects.flatMap(project => project.id !== id ? [project] : record ? [record.project] : []),
+          draftsByProjectId,
+          activeProjectId: !record && state.activeProjectId === id ? null : state.activeProjectId,
+          overlayOrigin: !record && state.hiddenCardProjectId === id ? null : state.overlayOrigin,
+          hiddenCardProjectId: !record && state.hiddenCardProjectId === id ? null : state.hiddenCardProjectId,
+          composerMorphed: !record && state.hiddenCardProjectId === id ? false : state.composerMorphed,
+        };
+      });
+    }, (deleted, retained) => {
+      const retainedIds = new Set(retained.flatMap(({ project, draft }) => collectProjectBlobIds(project, draft)));
+      const deletedIds = new Set(deleted.flatMap(({ project, draft }) => collectProjectBlobIds(project, draft)));
+      const unused = [...deletedIds].filter(id => !retainedIds.has(id));
+      if (unused.length > 0) void deleteMediaBlobs(unused);
+    });
+    if (listenForFocus) window.addEventListener('focus', persistence.resolvePending);
+
+    const createAppState = (set: StoreApi<AppStoreState>['setState']): AppStoreState => {
       return {
         projects: [],
         activeProjectId: null,
@@ -247,20 +275,12 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
         },
 
         deleteProject: id => {
-          const targetProject = get().projects.find(p => p.id === id);
-          const targetDraft = get().draftsByProjectId[id];
-
           activeControllers.forEach((ctrl, key) => {
             if (key.startsWith(`${id}:`)) {
               ctrl.abort();
               activeControllers.delete(key);
             }
           });
-
-          if (targetProject) {
-            const blobIds = collectProjectBlobIds(targetProject, targetDraft);
-            void deleteMediaBlobs(blobIds);
-          }
 
           set(state => {
             const nextDrafts = { ...state.draftsByProjectId };
@@ -357,7 +377,7 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
           ) => {
             set(state => ({
               projects: state.projects.map(p => {
-                if (p.id !== projectId) return p;
+                if (p.id !== projectId || !p.messages.some(message => message.id === assistantMsgId)) return p;
                 return {
                   ...p,
                   coverUrl: coverUrl ?? p.coverUrl,
@@ -470,43 +490,25 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
           });
         },
       };
-    },
-    {
-      name: 'aihub_v2_state',
-      storage: createJSONStorage(() => safeLocalStorage),
-      partialize: state => ({
-        projects: state.projects,
-        draftsByProjectId: state.draftsByProjectId,
-        activeMode: state.activeMode,
-        reducedMotion: state.reducedMotion,
-        glowVariant: state.glowVariant,
-        adapterOutcomeMode: state.adapterOutcomeMode,
-      }),
-      onRehydrateStorage: () => state => {
-        if (!state) return;
-        const normalized = normalizeRehydratedProjects(state.projects);
-        state.projects = normalized;
-      },
-    }
-  );
+    };
 
-const initializeAppStore: ReturnType<typeof createPersistedAppState> = (set, get, api) => {
-  let initialStorageWarning: string | null = null;
+    const state = createAppState(patch => {
+      const before = get();
+      set(patch);
+      persistence.save(before, get());
+    });
+    const saved = persistence.initial;
+    return {
+      ...state,
+      projects: normalizeRehydratedProjects(saved?.projects ?? state.projects),
+      draftsByProjectId: saved?.draftsByProjectId ?? state.draftsByProjectId,
+      activeMode: saved?.activeMode ?? state.activeMode,
+      reducedMotion: saved?.reducedMotion ?? state.reducedMotion,
+      glowVariant: saved?.glowVariant ?? state.glowVariant,
+      adapterOutcomeMode: saved?.adapterOutcomeMode ?? state.adapterOutcomeMode,
+      storageWarning: initialStorageWarning,
+    };
+  });
+}
 
-  // Use the setter outside persist so reporting or dismissing an error performs no storage write.
-  const setStorageWarning = (storageWarning: string | null) => {
-    const state = get();
-    if (!state) {
-      // Initial synchronous hydration can report a read error before Zustand has set its state.
-      initialStorageWarning = storageWarning;
-    } else if (state.storageWarning !== storageWarning) {
-      set({ storageWarning });
-    }
-  };
-
-  registerStorageErrorHandler(setStorageWarning);
-  const state = createPersistedAppState(setStorageWarning)(set, get, api);
-  return initialStorageWarning === null ? state : { ...state, storageWarning: initialStorageWarning };
-};
-
-export const useAppStore = create<AppStoreState>()(initializeAppStore);
+export const useAppStore = createAppStore(true);

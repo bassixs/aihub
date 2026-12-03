@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowUp,
   Brain,
@@ -25,9 +25,10 @@ import {
   MAC_EASE,
   MAC_SPRING_MICRO,
   MAC_SPRING_PRESS,
-  MAC_SPRING_WINDOW,
+  MAC_SPRING_SPATIAL_WINDOW,
   macTransition,
 } from '../../utils/motion';
+import { getSpatialRect, SpatialRect } from '../../utils/spatialRegistry';
 import { AttachmentChip } from '../AttachmentChip/AttachmentChip';
 import { CapabilitiesPopover } from '../CapabilitiesPopover/CapabilitiesPopover';
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog';
@@ -36,14 +37,45 @@ import { GenerationResultCard } from './GenerationResultCard';
 
 const EMPTY_DRAFT = { text: '', attachments: [] };
 
+function computeWindowRect(): SpatialRect {
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
+  const isMobile = vw <= 720;
+  const padX = isMobile ? 8 : 24;
+  const topPad = isMobile ? 46 : 58;
+  const bottomPad = isMobile ? 8 : 26;
+
+  const width = isMobile ? Math.max(260, vw - 16) : Math.min(1060, vw - padX * 2);
+  const height = isMobile
+    ? Math.max(320, vh - topPad - bottomPad)
+    : Math.min(760, vh - topPad - bottomPad);
+  const left = Math.round((vw - width) / 2);
+  const top = Math.round(topPad + Math.max(0, (vh - topPad - bottomPad - height) / 2));
+
+  return { left, top, width, height };
+}
+
+type SpatialAnimationPose = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  borderRadius: number;
+  opacity: number;
+  scale: number;
+  y: number;
+};
+
 export const ProjectOverlay: React.FC = () => {
   const activeProjectId = useAppStore(s => s.activeProjectId);
+  const overlayOrigin = useAppStore(s => s.overlayOrigin);
   const projects = useAppStore(s => s.projects);
   const draftsByProjectId = useAppStore(s => s.draftsByProjectId);
   const adapterOutcomeMode = useAppStore(s => s.adapterOutcomeMode);
   const reducedMotion = useAppStore(s => s.reducedMotion);
 
   const closeProject = useAppStore(s => s.closeProject);
+  const clearSpatialTransition = useAppStore(s => s.clearSpatialTransition);
   const renameProject = useAppStore(s => s.renameProject);
   const deleteProject = useAppStore(s => s.deleteProject);
   const setProjectModel = useAppStore(s => s.setProjectModel);
@@ -55,8 +87,11 @@ export const ProjectOverlay: React.FC = () => {
   const cancelGeneration = useAppStore(s => s.cancelGeneration);
   const retryGeneration = useAppStore(s => s.retryGeneration);
 
-  const project = projects.find(p => p.id === activeProjectId) ?? null;
-  const draft = project ? draftsByProjectId[project.id] ?? EMPTY_DRAFT : EMPTY_DRAFT;
+  const [renderedProjectId, setRenderedProjectId] = useState<string | null>(activeProjectId);
+  const [isClosing, setIsClosing] = useState(false);
+  const [windowRect, setWindowRect] = useState<SpatialRect>(() => computeWindowRect());
+  const [closePose, setClosePose] = useState<SpatialAnimationPose | null>(null);
+  const [closeUseCardVeil, setCloseUseCardVeil] = useState(false);
 
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -72,8 +107,99 @@ export const ProjectOverlay: React.FC = () => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const closeFallbackTimerRef = useRef<number | null>(null);
 
-  useFocusTrap(overlayRef, Boolean(project));
+  const finishCloseTransition = useCallback(() => {
+    if (closeFallbackTimerRef.current !== null) {
+      window.clearTimeout(closeFallbackTimerRef.current);
+      closeFallbackTimerRef.current = null;
+    }
+    setIsClosing(false);
+    setClosePose(null);
+    setCloseUseCardVeil(false);
+    setRenderedProjectId(null);
+    clearSpatialTransition();
+  }, [clearSpatialTransition]);
+
+  // Управление жизненным циклом открытия/закрытия с сохранением скорости при прерывании
+  useLayoutEffect(() => {
+    if (activeProjectId) {
+      if (closeFallbackTimerRef.current !== null) {
+        window.clearTimeout(closeFallbackTimerRef.current);
+        closeFallbackTimerRef.current = null;
+      }
+      setWindowRect(computeWindowRect());
+      setRenderedProjectId(activeProjectId);
+      setIsClosing(false);
+      setClosePose(null);
+      setCloseUseCardVeil(false);
+      return;
+    }
+
+    if (!renderedProjectId) return;
+
+    const targetStillExists = projects.some(p => p.id === renderedProjectId);
+    if (!targetStillExists || reducedMotion) {
+      finishCloseTransition();
+      return;
+    }
+
+    const cardRect = getSpatialRect(`project-card-${renderedProjectId}`);
+    if (cardRect) {
+      setClosePose({
+        left: cardRect.left,
+        top: cardRect.top,
+        width: cardRect.width,
+        height: cardRect.height,
+        borderRadius: 20,
+        opacity: 0.92,
+        scale: 1,
+        y: 0,
+      });
+      setCloseUseCardVeil(true);
+    } else {
+      const cur = computeWindowRect();
+      setClosePose({
+        left: cur.left,
+        top: cur.top,
+        width: cur.width,
+        height: cur.height,
+        borderRadius: 28,
+        opacity: 0,
+        scale: 0.88,
+        y: 34,
+      });
+      setCloseUseCardVeil(false);
+    }
+
+    setPopoverOpen(false);
+    setConfirmDeleteOpen(false);
+    setIsClosing(true);
+
+    closeFallbackTimerRef.current = window.setTimeout(() => {
+      finishCloseTransition();
+    }, 760);
+  }, [activeProjectId, renderedProjectId, projects, reducedMotion, finishCloseTransition]);
+
+  useEffect(() => {
+    const onResize = () => setWindowRect(computeWindowRect());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (closeFallbackTimerRef.current !== null) {
+        window.clearTimeout(closeFallbackTimerRef.current);
+      }
+    };
+  }, []);
+
+  const project = renderedProjectId ? projects.find(p => p.id === renderedProjectId) ?? null : null;
+  const isOpenActive = Boolean(project && !isClosing);
+  const draft = project ? draftsByProjectId[project.id] ?? EMPTY_DRAFT : EMPTY_DRAFT;
+
+  useFocusTrap(overlayRef, isOpenActive);
 
   const scrollToBottom = useCallback(() => {
     const el = workspaceRef.current;
@@ -109,17 +235,17 @@ export const ProjectOverlay: React.FC = () => {
   const lastGenState = project?.messages[project.messages.length - 1]?.generation?.state;
 
   useEffect(() => {
-    if (!project) return;
+    if (!project || isClosing) return;
     const raf = requestAnimationFrame(scrollToBottom);
     return () => cancelAnimationFrame(raf);
-  }, [project?.messages.length, lastGenState, scrollToBottom]);
+  }, [project?.id, project?.messages.length, lastGenState, isClosing, scrollToBottom]);
 
   useEffect(() => {
-    if (!project) return;
+    if (!isOpenActive) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (confirmDeleteOpen) {
-        return; // ConfirmDialog handles its own Escape first
+        return;
       }
       e.stopPropagation();
       if (popoverOpen) {
@@ -132,17 +258,18 @@ export const ProjectOverlay: React.FC = () => {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [project, confirmDeleteOpen, popoverOpen, isEditingTitle, closeProject]);
+  }, [isOpenActive, confirmDeleteOpen, popoverOpen, isEditingTitle, closeProject]);
 
   useEffect(() => {
     return () => recognitionRef.current?.stop();
   }, []);
 
-  const currentModel = project
-    ? AI_MODELS.find(m => m.id === project.modelId) ?? AI_MODELS[0]
-    : AI_MODELS[0];
+  if (!project) {
+    return null;
+  }
 
-  const hasProcessing = project?.messages.some(m => m.generation?.state === 'processing') ?? false;
+  const currentModel = AI_MODELS.find(m => m.id === project.modelId) ?? AI_MODELS[0];
+  const hasProcessing = project.messages.some(m => m.generation?.state === 'processing');
   const overlayGlowState: LuminousState = hasProcessing
     ? 'processing'
     : isFocused
@@ -150,7 +277,7 @@ export const ProjectOverlay: React.FC = () => {
       : 'idle';
 
   const commitTitle = () => {
-    if (project && titleDraft.trim()) {
+    if (titleDraft.trim()) {
       renameProject(project.id, titleDraft);
     }
     setIsEditingTitle(false);
@@ -158,7 +285,6 @@ export const ProjectOverlay: React.FC = () => {
 
   const handleSend = (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (!project) return;
     if (!draft.text.trim() && draft.attachments.length === 0) return;
 
     sendMessageInProject({
@@ -171,7 +297,7 @@ export const ProjectOverlay: React.FC = () => {
   };
 
   const handleFiles = async (fileList: FileList | null) => {
-    if (!project || !fileList || fileList.length === 0) return;
+    if (!fileList || fileList.length === 0) return;
     const next = await filesToAttachments(fileList);
     setProjectDraft(project.id, {
       text: draft.text,
@@ -180,7 +306,6 @@ export const ProjectOverlay: React.FC = () => {
   };
 
   const handleVoiceToggle = () => {
-    if (!project) return;
     if (isListening && recognitionRef.current) {
       recognitionRef.current.stop();
       setIsListening(false);
@@ -222,346 +347,404 @@ export const ProjectOverlay: React.FC = () => {
   };
 
   const canSend = draft.text.trim().length > 0 || draft.attachments.length > 0;
+  const originRect = overlayOrigin?.rect;
+
+  const initialPose: SpatialAnimationPose =
+    reducedMotion || !originRect
+      ? {
+          left: windowRect.left,
+          top: windowRect.top,
+          width: windowRect.width,
+          height: windowRect.height,
+          borderRadius: 28,
+          opacity: reducedMotion ? 1 : 0,
+          scale: reducedMotion ? 1 : 0.94,
+          y: reducedMotion ? 0 : 14,
+        }
+      : {
+          left: originRect.left,
+          top: originRect.top,
+          width: originRect.width,
+          height: originRect.height,
+          borderRadius: overlayOrigin.borderRadius,
+          opacity: 1,
+          scale: 1,
+          y: 0,
+        };
+
+  const openPose: SpatialAnimationPose = {
+    left: windowRect.left,
+    top: windowRect.top,
+    width: windowRect.width,
+    height: windowRect.height,
+    borderRadius: 28,
+    opacity: 1,
+    scale: 1,
+    y: 0,
+  };
+
+  const animatePose = isClosing && closePose ? closePose : openPose;
+  const cardCoverUrl = overlayOrigin?.coverUrl ?? project.coverUrl;
+  const showCardVeil = isClosing ? closeUseCardVeil : overlayOrigin?.source === 'card' && Boolean(originRect);
 
   return (
-    <AnimatePresence>
-      {project && (
-        <motion.div
-          key="project-overlay-backdrop"
-          className="project-overlay-backdrop"
-          data-testid="project-overlay-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={macTransition(reducedMotion, { duration: 0.24, ease: MAC_EASE })}
-          onClick={e => {
-            if (e.target === e.currentTarget) closeProject();
-          }}
+    <div
+      className={`project-overlay-layer ${isClosing ? 'project-overlay-layer--closing' : ''}`}
+      data-testid="project-overlay-backdrop"
+    >
+      <motion.div
+        className="project-overlay-scrim"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isClosing ? 0 : 1 }}
+        transition={macTransition(reducedMotion, { duration: 0.34, ease: MAC_EASE })}
+        onClick={() => {
+          if (!isClosing) closeProject();
+        }}
+      />
+
+      <motion.div
+        key={project.id}
+        ref={overlayRef}
+        className="project-overlay-motion"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Проект: ${project.title}`}
+        tabIndex={-1}
+        initial={initialPose}
+        animate={animatePose}
+        transition={macTransition(reducedMotion, MAC_SPRING_SPATIAL_WINDOW)}
+        onAnimationComplete={() => {
+          if (isClosing) {
+            finishCloseTransition();
+          }
+        }}
+      >
+        <LuminousFrame
+          state={overlayGlowState}
+          radius="inherit"
+          variant="overlay"
+          className="project-overlay-frame"
+          testId="project-overlay-frame"
         >
-          <motion.div
-            ref={overlayRef}
-            className="project-overlay-motion"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Проект: ${project.title}`}
-            tabIndex={-1}
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.955 }}
-            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
-            transition={macTransition(reducedMotion, MAC_SPRING_WINDOW)}
-          >
-            <LuminousFrame
-              state={overlayGlowState}
-              radius="28px"
-              variant="overlay"
-              className="project-overlay-frame"
-              testId="project-overlay-frame"
+          <div className="project-overlay-surface" data-testid="project-overlay">
+            {showCardVeil && (
+              <motion.div
+                className="overlay-card-veil"
+                aria-hidden="true"
+                initial={{ opacity: isClosing ? 0 : 1 }}
+                animate={{ opacity: isClosing ? 0.96 : 0 }}
+                transition={macTransition(reducedMotion, {
+                  duration: isClosing ? 0.24 : 0.22,
+                  delay: isClosing ? 0.1 : 0,
+                  ease: MAC_EASE,
+                })}
+              >
+                {cardCoverUrl && <img src={cardCoverUrl} alt="" className="overlay-card-veil-img" />}
+                <div className="overlay-card-veil-scrim" />
+              </motion.div>
+            )}
+
+            <motion.div
+              className="overlay-inner-chrome"
+              initial={reducedMotion ? false : { opacity: originRect ? 0.25 : 0 }}
+              animate={{ opacity: isClosing ? 0 : 1 }}
+              transition={macTransition(reducedMotion, {
+                duration: isClosing ? 0.16 : 0.28,
+                delay: isClosing ? 0 : 0.08,
+                ease: MAC_EASE,
+              })}
             >
-              <div className="project-overlay-surface" data-testid="project-overlay">
-                <div className="overlay-top-curve" aria-hidden="true">
-                  <svg viewBox="0 0 140 24" className="overlay-curve-svg">
-                    <path
-                      d="M0 0 H140 C122 0 118 22 98 22 H42 C22 22 18 0 0 0 Z"
-                      fill="url(#overlayNotchGrad)"
-                    />
-                    <defs>
-                      <linearGradient id="overlayNotchGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="rgba(147, 197, 253, 0.34)" />
-                        <stop offset="100%" stopColor="rgba(219, 234, 254, 0.72)" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <span className="overlay-curve-label">ONE</span>
-                </div>
+              <div className="overlay-top-curve" aria-hidden="true">
+                <svg viewBox="0 0 140 24" className="overlay-curve-svg">
+                  <path
+                    d="M0 0 H140 C122 0 118 22 98 22 H42 C22 22 18 0 0 0 Z"
+                    fill="url(#overlayNotchGrad)"
+                  />
+                  <defs>
+                    <linearGradient id="overlayNotchGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="rgba(147, 197, 253, 0.34)" />
+                      <stop offset="100%" stopColor="rgba(219, 234, 254, 0.72)" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span className="overlay-curve-label">ONE</span>
+              </div>
 
-                <header className="overlay-header">
-                  <div className="overlay-header-left">
-                    <motion.button
-                      type="button"
-                      className="overlay-close-btn"
-                      aria-label="Закрыть окно проекта"
-                      data-testid="overlay-close-btn"
-                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
-                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                      onClick={closeProject}
-                    >
-                      <X size={16} />
-                    </motion.button>
+              <header className="overlay-header">
+                <div className="overlay-header-left">
+                  <motion.button
+                    type="button"
+                    className="overlay-close-btn"
+                    aria-label="Закрыть окно проекта"
+                    data-testid="overlay-close-btn"
+                    whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                    onClick={closeProject}
+                  >
+                    <X size={16} />
+                  </motion.button>
 
-                    {isEditingTitle ? (
-                      <input
-                        type="text"
-                        className="overlay-title-input"
-                        aria-label="Название проекта"
-                        data-testid="overlay-title-input"
-                        value={titleDraft}
-                        autoFocus
-                        onChange={e => setTitleDraft(e.target.value)}
-                        onBlur={commitTitle}
-                        onKeyDown={e => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault();
-                            commitTitle();
-                          }
-                        }}
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        className="overlay-title-btn"
-                        data-testid="overlay-title-btn"
-                        title={project.title}
-                        onClick={() => {
-                          setTitleDraft(project.title);
-                          setIsEditingTitle(true);
-                        }}
-                      >
-                        <span>{project.title}</span>
-                        <Pencil size={12} opacity={0.45} />
-                      </button>
-                    )}
-
-                    <motion.button
-                      ref={modelBtnRef}
-                      type="button"
-                      className={`model-pill-btn ${popoverOpen ? 'model-pill-btn--open' : ''}`}
-                      aria-expanded={popoverOpen}
-                      data-testid="model-selector-btn"
-                      whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                      onClick={() => setPopoverOpen(prev => !prev)}
-                    >
-                      <Brain size={15} />
-                      <span>{currentModel.name}</span>
-                      <span className="model-status-dot" aria-hidden="true" />
-                      <ChevronDown size={13} className="model-pill-chevron" />
-                    </motion.button>
-
-                    <CapabilitiesPopover
-                      open={popoverOpen}
-                      anchorRef={modelBtnRef}
-                      tier={project.tier}
-                      selectedModelId={project.modelId}
-                      onSelectTier={tier => setProjectTier(project.id, tier)}
-                      onSelectModel={modelId => setProjectModel(project.id, modelId)}
-                      onClose={() => setPopoverOpen(false)}
-                    />
-                  </div>
-
-                  <div className="overlay-header-right">
-                    <motion.button
-                      type="button"
-                      className="overlay-tool-btn"
-                      data-testid="toggle-adapter-outcome-btn"
-                      title={`Тестовый адаптер: «${adapterOutcomeMode === 'success' ? 'Успех' : 'Ошибка'}»`}
-                      aria-label="Переключить сценарий тестового адаптера"
-                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
-                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                      onClick={() =>
-                        setAdapterOutcomeMode(
-                          adapterOutcomeMode === 'success' ? 'error' : 'success'
-                        )
-                      }
-                    >
-                      <FlaskConical
-                        size={15}
-                        color={adapterOutcomeMode === 'error' ? '#e11d48' : undefined}
-                      />
-                    </motion.button>
-
-                    <motion.button
-                      type="button"
-                      className="overlay-tool-btn"
-                      aria-label="Удалить проект"
-                      title="Удалить проект"
-                      data-testid="overlay-delete-btn"
-                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
-                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                      onClick={() => setConfirmDeleteOpen(true)}
-                    >
-                      <Trash2 size={15} />
-                    </motion.button>
-
-                    <span className="overlay-balance-pill" title="Демо-баланс">
-                      0 фр
-                    </span>
-                  </div>
-                </header>
-
-                <div
-                  className="overlay-workspace"
-                  ref={workspaceRef}
-                  data-testid="overlay-workspace"
-                >
-                  {project.messages.map(msg => (
-                    <motion.div
-                      key={msg.id}
-                      className={`chat-row ${msg.role === 'user' ? 'chat-row--user' : 'chat-row--assistant'}`}
-                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={macTransition(reducedMotion, MAC_SPRING_MICRO)}
-                    >
-                      <span className="chat-author">
-                        {msg.role === 'user' ? 'Вы' : 'AIHub One'}
-                      </span>
-
-                      {msg.role === 'user' ? (
-                        <div className="chat-bubble-user">
-                          <div>{msg.text}</div>
-                          {msg.attachments && msg.attachments.length > 0 && (
-                            <div className="chat-attachments">
-                              {msg.attachments.map(att => (
-                                <AttachmentChip key={att.id} attachment={att} />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <>
-                          <div className="chat-bubble-assistant">{msg.text}</div>
-                          {msg.generation && (
-                            <GenerationResultCard
-                              asset={msg.generation}
-                              onCancel={() => cancelGeneration(project.id, msg.generation!.id)}
-                              onRetry={() => retryGeneration(project.id, msg.generation!.id)}
-                              onMediaLoad={scrollToBottom}
-                            />
-                          )}
-                        </>
-                      )}
-                    </motion.div>
-                  ))}
-                </div>
-
-                <footer className="overlay-footer">
-                  <AnimatePresence initial={false}>
-                    {draft.attachments.length > 0 && (
-                      <motion.div
-                        className="attachments-strip overlay-attachments-strip"
-                        data-testid="overlay-attachments"
-                        initial={reducedMotion ? false : { opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
-                        transition={macTransition(reducedMotion, { duration: 0.18, ease: MAC_EASE })}
-                      >
-                        <AnimatePresence mode="popLayout" initial={false}>
-                          {draft.attachments.map(att => (
-                            <AttachmentChip
-                              key={att.id}
-                              attachment={att}
-                              onRemove={() =>
-                                setProjectDraft(project.id, {
-                                  text: draft.text,
-                                  attachments: draft.attachments.filter(x => x.id !== att.id),
-                                })
-                              }
-                            />
-                          ))}
-                        </AnimatePresence>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  <form className="overlay-composer-row" onSubmit={handleSend}>
+                  {isEditingTitle ? (
                     <input
-                      ref={fileInputRef}
-                      type="file"
-                      multiple
-                      accept="image/*,video/*,audio/*"
-                      hidden
-                      data-testid="overlay-file-input"
-                      onChange={e => {
-                        void handleFiles(e.target.files);
-                        e.target.value = '';
-                      }}
-                    />
-
-                    <motion.button
-                      type="button"
-                      className="icon-circle-btn"
-                      aria-label="Прикрепить файл"
-                      data-testid="overlay-attach-btn"
-                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
-                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                      onClick={() => fileInputRef.current?.click()}
-                    >
-                      <Plus size={18} />
-                    </motion.button>
-
-                    <textarea
-                      ref={textareaRef}
-                      rows={1}
-                      className="overlay-composer-textarea"
-                      placeholder="Скажите, что нужно исправить — сцену, кадр, свет…"
-                      aria-label="Уточнение для помощника"
-                      data-testid="overlay-prompt-input"
-                      value={draft.text}
-                      onFocus={() => setIsFocused(true)}
-                      onBlur={() => setIsFocused(false)}
-                      onChange={e =>
-                        setProjectDraft(project.id, {
-                          text: e.target.value,
-                          attachments: draft.attachments,
-                        })
-                      }
+                      type="text"
+                      className="overlay-title-input"
+                      aria-label="Название проекта"
+                      data-testid="overlay-title-input"
+                      value={titleDraft}
+                      autoFocus
+                      onChange={e => setTitleDraft(e.target.value)}
+                      onBlur={commitTitle}
                       onKeyDown={e => {
-                        if (e.key === 'Enter' && !e.shiftKey) {
+                        if (e.key === 'Enter') {
                           e.preventDefault();
-                          handleSend();
+                          commitTitle();
                         }
                       }}
                     />
-
-                    <motion.button
+                  ) : (
+                    <button
                       type="button"
-                      className={`icon-circle-btn ${isListening ? 'icon-circle-btn--active' : ''}`}
-                      aria-label="Голосовой ввод"
-                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
-                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                      onClick={handleVoiceToggle}
+                      className="overlay-title-btn"
+                      data-testid="overlay-title-btn"
+                      title={project.title}
+                      onClick={() => {
+                        setTitleDraft(project.title);
+                        setIsEditingTitle(true);
+                      }}
                     >
-                      {isListening ? <MicOff size={17} /> : <Mic size={17} />}
-                    </motion.button>
+                      <span>{project.title}</span>
+                      <Pencil size={12} opacity={0.45} />
+                    </button>
+                  )}
 
-                    <motion.button
-                      type="submit"
-                      className={`send-circle-btn ${canSend ? 'send-circle-btn--ready' : ''}`}
-                      aria-label="Отправить запрос"
-                      data-testid="overlay-send-btn"
-                      disabled={!canSend}
-                      whileHover={canSend && !reducedMotion ? { scale: 1.05 } : undefined}
-                      whileTap={canSend && !reducedMotion ? { scale: 0.93 } : undefined}
-                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                    >
-                      <ArrowUp size={17} />
-                    </motion.button>
-                  </form>
+                  <motion.button
+                    ref={modelBtnRef}
+                    type="button"
+                    className={`model-pill-btn ${popoverOpen ? 'model-pill-btn--open' : ''}`}
+                    aria-expanded={popoverOpen}
+                    data-testid="model-selector-btn"
+                    whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                    onClick={() => setPopoverOpen(prev => !prev)}
+                  >
+                    <Brain size={15} />
+                    <span>{currentModel.name}</span>
+                    <span className="model-status-dot" aria-hidden="true" />
+                    <ChevronDown size={13} className="model-pill-chevron" />
+                  </motion.button>
 
-                  <div className="demo-adapter-pill">
-                    <span>
-                      Тестовый адаптер ({adapterOutcomeMode === 'success' ? 'успех' : 'ошибка'})
-                      {voiceHint ? ` · ${voiceHint}` : ''}
-                    </span>
-                  </div>
-                </footer>
+                  <CapabilitiesPopover
+                    open={popoverOpen && !isClosing}
+                    anchorRef={modelBtnRef}
+                    tier={project.tier}
+                    selectedModelId={project.modelId}
+                    onSelectTier={tier => setProjectTier(project.id, tier)}
+                    onSelectModel={modelId => setProjectModel(project.id, modelId)}
+                    onClose={() => setPopoverOpen(false)}
+                  />
+                </div>
+
+                <div className="overlay-header-right">
+                  <motion.button
+                    type="button"
+                    className="overlay-tool-btn"
+                    data-testid="toggle-adapter-outcome-btn"
+                    title={`Тестовый адаптер: «${adapterOutcomeMode === 'success' ? 'Успех' : 'Ошибка'}»`}
+                    aria-label="Переключить сценарий тестового адаптера"
+                    whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                    onClick={() =>
+                      setAdapterOutcomeMode(adapterOutcomeMode === 'success' ? 'error' : 'success')
+                    }
+                  >
+                    <FlaskConical
+                      size={15}
+                      color={adapterOutcomeMode === 'error' ? '#e11d48' : undefined}
+                    />
+                  </motion.button>
+
+                  <motion.button
+                    type="button"
+                    className="overlay-tool-btn"
+                    aria-label="Удалить проект"
+                    title="Удалить проект"
+                    data-testid="overlay-delete-btn"
+                    whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                    onClick={() => setConfirmDeleteOpen(true)}
+                  >
+                    <Trash2 size={15} />
+                  </motion.button>
+
+                  <span className="overlay-balance-pill" title="Демо-баланс">
+                    0 фр
+                  </span>
+                </div>
+              </header>
+
+              <div
+                className="overlay-workspace"
+                ref={workspaceRef}
+                data-testid="overlay-workspace"
+              >
+                {project.messages.map(msg => (
+                  <motion.div
+                    key={msg.id}
+                    className={`chat-row ${msg.role === 'user' ? 'chat-row--user' : 'chat-row--assistant'}`}
+                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_MICRO)}
+                  >
+                    <span className="chat-author">{msg.role === 'user' ? 'Вы' : 'AIHub One'}</span>
+
+                    {msg.role === 'user' ? (
+                      <div className="chat-bubble-user">
+                        <div>{msg.text}</div>
+                        {msg.attachments && msg.attachments.length > 0 && (
+                          <div className="chat-attachments">
+                            {msg.attachments.map(att => (
+                              <AttachmentChip key={att.id} attachment={att} />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <>
+                        <div className="chat-bubble-assistant">{msg.text}</div>
+                        {msg.generation && (
+                          <GenerationResultCard
+                            asset={msg.generation}
+                            onCancel={() => cancelGeneration(project.id, msg.generation!.id)}
+                            onRetry={() => retryGeneration(project.id, msg.generation!.id)}
+                            onMediaLoad={scrollToBottom}
+                          />
+                        )}
+                      </>
+                    )}
+                  </motion.div>
+                ))}
               </div>
-            </LuminousFrame>
-          </motion.div>
 
-          <ConfirmDialog
-            open={confirmDeleteOpen}
-            title="Удалить проект?"
-            description={`Проект «${project.title}», переписка и локальные вложения будут удалены без возможности восстановления.`}
-            confirmLabel="Удалить"
-            cancelLabel="Отмена"
-            onCancel={() => setConfirmDeleteOpen(false)}
-            onConfirm={() => {
-              setConfirmDeleteOpen(false);
-              deleteProject(project.id);
-            }}
-          />
-        </motion.div>
-      )}
-    </AnimatePresence>
+              <footer className="overlay-footer">
+                {draft.attachments.length > 0 && (
+                  <div
+                    className="attachments-strip overlay-attachments-strip"
+                    data-testid="overlay-attachments"
+                  >
+                    {draft.attachments.map(att => (
+                      <AttachmentChip
+                        key={att.id}
+                        attachment={att}
+                        onRemove={() =>
+                          setProjectDraft(project.id, {
+                            text: draft.text,
+                            attachments: draft.attachments.filter(x => x.id !== att.id),
+                          })
+                        }
+                      />
+                    ))}
+                  </div>
+                )}
+
+                <form className="overlay-composer-row" onSubmit={handleSend}>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    multiple
+                    accept="image/*,video/*,audio/*"
+                    hidden
+                    data-testid="overlay-file-input"
+                    onChange={e => {
+                      void handleFiles(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+
+                  <motion.button
+                    type="button"
+                    className="icon-circle-btn"
+                    aria-label="Прикрепить файл"
+                    data-testid="overlay-attach-btn"
+                    whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Plus size={18} />
+                  </motion.button>
+
+                  <textarea
+                    ref={textareaRef}
+                    rows={1}
+                    className="overlay-composer-textarea"
+                    placeholder="Скажите, что нужно исправить — сцену, кадр, свет…"
+                    aria-label="Уточнение для помощника"
+                    data-testid="overlay-prompt-input"
+                    value={draft.text}
+                    onFocus={() => setIsFocused(true)}
+                    onBlur={() => setIsFocused(false)}
+                    onChange={e =>
+                      setProjectDraft(project.id, {
+                        text: e.target.value,
+                        attachments: draft.attachments,
+                      })
+                    }
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSend();
+                      }
+                    }}
+                  />
+
+                  <motion.button
+                    type="button"
+                    className={`icon-circle-btn ${isListening ? 'icon-circle-btn--active' : ''}`}
+                    aria-label="Голосовой ввод"
+                    whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                    onClick={handleVoiceToggle}
+                  >
+                    {isListening ? <MicOff size={17} /> : <Mic size={17} />}
+                  </motion.button>
+
+                  <motion.button
+                    type="submit"
+                    className={`send-circle-btn ${canSend ? 'send-circle-btn--ready' : ''}`}
+                    aria-label="Отправить запрос"
+                    data-testid="overlay-send-btn"
+                    disabled={!canSend}
+                    whileHover={canSend && !reducedMotion ? { scale: 1.05 } : undefined}
+                    whileTap={canSend && !reducedMotion ? { scale: 0.93 } : undefined}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                  >
+                    <ArrowUp size={17} />
+                  </motion.button>
+                </form>
+
+                <div className="demo-adapter-pill">
+                  <span>
+                    Тестовый адаптер ({adapterOutcomeMode === 'success' ? 'успех' : 'ошибка'})
+                    {voiceHint ? ` · ${voiceHint}` : ''}
+                  </span>
+                </div>
+              </footer>
+            </motion.div>
+          </div>
+        </LuminousFrame>
+      </motion.div>
+
+      <ConfirmDialog
+        open={confirmDeleteOpen}
+        title="Удалить проект?"
+        description={`Проект «${project.title}», переписка и локальные вложения будут удалены без возможности восстановления.`}
+        confirmLabel="Удалить"
+        cancelLabel="Отмена"
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => {
+          setConfirmDeleteOpen(false);
+          deleteProject(project.id);
+        }}
+      />
+    </div>
   );
 };

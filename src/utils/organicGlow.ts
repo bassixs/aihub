@@ -1,8 +1,8 @@
 import { LuminousState } from '../types/project';
 
 /**
- * C2-гладкий одномерный шум с двумя октавами и несоизмеримыми частотами.
- * Обеспечивает апериодическое, нерегулярное и полностью плавное движение без резких скачков.
+ * C2-гладкий одномерный двух-октавный шум (несоизмеримые частоты).
+ * Формирует непрерывное апериодическое перетекание единой стеклянной среды без пятен и скачков.
  */
 function hashFloat(n: number, seed: number): number {
   const x = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453123;
@@ -25,7 +25,7 @@ export function smoothNoise1D(x: number, seed: number): number {
 export function fbmNoise1D(t: number, seed: number): number {
   const oct1 = smoothNoise1D(t, seed);
   const oct2 = smoothNoise1D(t * 1.6180339 + 19.41, seed + 17.3);
-  return oct1 * 0.68 + oct2 * 0.32;
+  return oct1 * 0.72 + oct2 * 0.28;
 }
 
 interface StatePhysics {
@@ -36,16 +36,16 @@ interface StatePhysics {
 }
 
 const STATE_PHYSICS: Record<LuminousState, StatePhysics> = {
-  idle: { speed: 0.26, intensity: 0.9, travel: 1.0, rate: 2.2 },
-  hover: { speed: 0.38, intensity: 1.06, travel: 1.14, rate: 4.4 },
-  focus: { speed: 0.44, intensity: 1.2, travel: 1.22, rate: 4.8 },
-  processing: { speed: 0.96, intensity: 1.32, travel: 1.44, rate: 5.2 },
-  success: { speed: 0.14, intensity: 0.42, travel: 0.68, rate: 1.9 },
-  error: { speed: 0.14, intensity: 0.72, travel: 0.62, rate: 3.4 },
-  cancelled: { speed: 0.08, intensity: 0.24, travel: 0.45, rate: 2.6 },
+  idle: { speed: 0.22, intensity: 0.88, travel: 1.0, rate: 2.2 },
+  hover: { speed: 0.3, intensity: 1.02, travel: 1.08, rate: 4.0 },
+  focus: { speed: 0.36, intensity: 1.14, travel: 1.14, rate: 4.4 },
+  processing: { speed: 0.62, intensity: 1.24, travel: 1.24, rate: 3.6 },
+  success: { speed: 0.14, intensity: 0.44, travel: 0.72, rate: 2.0 },
+  error: { speed: 0.12, intensity: 0.7, travel: 0.62, rate: 3.2 },
+  cancelled: { speed: 0.08, intensity: 0.24, travel: 0.48, rate: 2.6 },
 };
 
-interface OrbProfile {
+interface LayerProfile {
   seed: number;
   freq: number;
   rangeX: number;
@@ -57,28 +57,23 @@ interface OrbProfile {
   rotAmp: number;
 }
 
-const ORB_PROFILES: OrbProfile[] = [
-  // Голубой основной источник (левый верх / центр)
-  { seed: 11.7, freq: 0.92, rangeX: 22, rangeY: 16, baseScale: 1.04, morphAmp: 0.18, baseOpacity: 0.88, opacityAmp: 0.2, rotAmp: 22 },
-  // Ледяной циановый источник (правый верх / диагональ)
-  { seed: 29.3, freq: 1.07, rangeX: 24, rangeY: 18, baseScale: 1.0, morphAmp: 0.2, baseOpacity: 0.84, opacityAmp: 0.22, rotAmp: 26 },
-  // Чистый белый рефлекс внутри грани
-  { seed: 47.1, freq: 1.21, rangeX: 26, rangeY: 15, baseScale: 0.96, morphAmp: 0.16, baseOpacity: 0.82, opacityAmp: 0.22, rotAmp: 18 },
-  // Нежный сиренево-лавандовый акцент (едва заметный)
-  { seed: 68.9, freq: 0.83, rangeX: 25, rangeY: 19, baseScale: 1.02, morphAmp: 0.22, baseOpacity: 0.62, opacityAmp: 0.24, rotAmp: 28 },
-  // Глубокий небесно-голубой нижний ореол
-  { seed: 91.4, freq: 1.13, rangeX: 20, rangeY: 17, baseScale: 1.06, morphAmp: 0.19, baseOpacity: 0.8, opacityAmp: 0.2, rotAmp: 24 },
+// 3 сверхшироких взаимно перекрывающихся поля внешней ауры (без отдельных кругов)
+const ORB_PROFILES: LayerProfile[] = [
+  { seed: 11.7, freq: 0.88, rangeX: 14, rangeY: 10, baseScale: 1.04, morphAmp: 0.12, baseOpacity: 0.86, opacityAmp: 0.14, rotAmp: 14 },
+  { seed: 29.3, freq: 1.04, rangeX: 16, rangeY: 12, baseScale: 1.02, morphAmp: 0.13, baseOpacity: 0.82, opacityAmp: 0.15, rotAmp: 16 },
+  { seed: 53.9, freq: 0.76, rangeX: 15, rangeY: 11, baseScale: 1.05, morphAmp: 0.11, baseOpacity: 0.78, opacityAmp: 0.14, rotAmp: 12 },
 ];
 
-const CAUSTIC_PROFILES: OrbProfile[] = [
-  { seed: 112.5, freq: 0.88, rangeX: 28, rangeY: 12, baseScale: 1.02, morphAmp: 0.14, baseOpacity: 0.72, opacityAmp: 0.26, rotAmp: 14 },
-  { seed: 149.2, freq: 1.09, rangeX: 26, rangeY: 14, baseScale: 1.0, morphAmp: 0.15, baseOpacity: 0.66, opacityAmp: 0.26, rotAmp: 16 },
+// 2 широкие низкоконтрастные вуали вдоль стеклянной грани
+const CAUSTIC_PROFILES: LayerProfile[] = [
+  { seed: 112.5, freq: 0.82, rangeX: 16, rangeY: 9, baseScale: 1.04, morphAmp: 0.1, baseOpacity: 0.72, opacityAmp: 0.16, rotAmp: 10 },
+  { seed: 149.2, freq: 1.01, rangeX: 15, rangeY: 10, baseScale: 1.02, morphAmp: 0.1, baseOpacity: 0.68, opacityAmp: 0.16, rotAmp: 12 },
 ];
 
-const FLOW_PROFILES: OrbProfile[] = [
-  { seed: 201.3, freq: 1.05, rangeX: 24, rangeY: 15, baseScale: 1.05, morphAmp: 0.18, baseOpacity: 0.82, opacityAmp: 0.2, rotAmp: 14 },
-  { seed: 237.8, freq: 0.87, rangeX: 20, rangeY: 16, baseScale: 1.02, morphAmp: 0.2, baseOpacity: 0.74, opacityAmp: 0.22, rotAmp: 18 },
-  { seed: 274.1, freq: 1.24, rangeX: 22, rangeY: 12, baseScale: 0.98, morphAmp: 0.16, baseOpacity: 0.68, opacityAmp: 0.24, rotAmp: 12 },
+// 2 сверхшироких плавных вуали внутри матового стекла при генерации (та же природа, без белых пятен)
+const FLOW_PROFILES: LayerProfile[] = [
+  { seed: 201.3, freq: 0.92, rangeX: 18, rangeY: 12, baseScale: 1.06, morphAmp: 0.12, baseOpacity: 0.84, opacityAmp: 0.14, rotAmp: 10 },
+  { seed: 237.8, freq: 0.78, rangeX: 16, rangeY: 14, baseScale: 1.04, morphAmp: 0.12, baseOpacity: 0.78, opacityAmp: 0.14, rotAmp: 12 },
 ];
 
 export interface OrganicGlowTargets {
@@ -101,7 +96,7 @@ function clamp(v: number, min: number, max: number): number {
 
 function applyLayer(
   el: HTMLElement | null,
-  profile: OrbProfile,
+  profile: LayerProfile,
   phase: number,
   travel: number,
   intensity: number
@@ -114,15 +109,15 @@ function applyLayer(
   const sy = profile.baseScale + fbmNoise1D(p * 0.89 + 94.8, profile.seed + 19.7) * profile.morphAmp;
   const rot = fbmNoise1D(p * 0.67 + 41.3, profile.seed + 27.9) * profile.rotAmp;
   const alphaRaw =
-    (profile.baseOpacity + fbmNoise1D(p * 1.31 + 17.5, profile.seed + 33.4) * profile.opacityAmp) *
+    (profile.baseOpacity + fbmNoise1D(p * 1.17 + 17.5, profile.seed + 33.4) * profile.opacityAmp) *
     intensity;
 
   el.style.transform = `translate3d(${dx.toFixed(2)}%, ${dy.toFixed(2)}%, 0) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-  el.style.opacity = clamp(alphaRaw, 0.08, 1).toFixed(3);
+  el.style.opacity = clamp(alphaRaw, 0.12, 1).toFixed(3);
 }
 
 /**
- * Запускает цикл requestAnimationFrame для органического света без единого setState/перерисовки React.
+ * Запускает цикл requestAnimationFrame для жидкого оптического света без перерисовок React.
  */
 export function createOrganicGlowController(
   targets: OrganicGlowTargets,
@@ -137,7 +132,6 @@ export function createOrganicGlowController(
   let rafId: number | null = null;
   let lastTs: number | null = null;
 
-  // Стартовая фаза со смещением, чтобы кадры даже у соседних карточек не совпадали
   let phase = Math.random() * 60 + 8;
 
   const initPhys = STATE_PHYSICS[initialState];
@@ -174,13 +168,13 @@ export function createOrganicGlowController(
       applyLayer(
         targets.caustics[i],
         CAUSTIC_PROFILES[i % CAUSTIC_PROFILES.length],
-        staticPhase * 1.15,
+        staticPhase * 1.1,
         travel,
         curIntensity
       );
     }
     for (let i = 0; i < flows.length; i++) {
-      applyLayer(flows[i], FLOW_PROFILES[i % FLOW_PROFILES.length], staticPhase * 1.25, travel, curIntensity);
+      applyLayer(flows[i], FLOW_PROFILES[i % FLOW_PROFILES.length], staticPhase * 1.15, travel, curIntensity);
     }
   };
 
@@ -260,7 +254,6 @@ export function createOrganicGlowController(
   };
   mql?.addEventListener?.('change', onMqlChange);
 
-  // Отрисовать первый кадр сразу и запустить цикл
   renderStaticOrStep(0.016);
   startLoopIfNeeded();
 

@@ -14,12 +14,12 @@ const ALL_STATES: LuminousState[] = [
   'cancelled',
 ];
 
-describe('LuminousFrame 2.0 (Stage 01.2 Organic Glow)', () => {
+describe('LuminousFrame 2.0 (Stage 01.3 Unified Liquid Glass)', () => {
   beforeEach(() => {
     useAppStore.setState({ reducedMotion: false });
   });
 
-  it.each(ALL_STATES)('renders state "%s" with 5 organic orbs and 2 caustics', state => {
+  it.each(ALL_STATES)('renders state "%s" with 3 liquid orbs and 2 caustics', state => {
     const { container } = render(
       <LuminousFrame state={state} testId="lum-frame" showProcessingSurface>
         <div>Содержимое</div>
@@ -28,19 +28,19 @@ describe('LuminousFrame 2.0 (Stage 01.2 Organic Glow)', () => {
 
     const frame = screen.getByTestId('lum-frame');
     expect(frame).toHaveAttribute('data-luminous-state', state);
-    expect(container.querySelectorAll('.luminous-orb')).toHaveLength(5);
+    expect(container.querySelectorAll('.luminous-orb')).toHaveLength(3);
     expect(container.querySelectorAll('.luminous-caustic')).toHaveLength(2);
   });
 
-  it('renders full-surface optical flow only in processing state', () => {
+  it('renders unified liquid processing surface only in processing state', () => {
     const { container, rerender } = render(
       <LuminousFrame state="processing" variant="result" showProcessingSurface>
         <div>Генерация</div>
       </LuminousFrame>
     );
     expect(container.querySelector('.luminous-processing-surface')).toBeInTheDocument();
+    expect(container.querySelector('.luminous-processing-halo')).toBeInTheDocument();
     expect(container.querySelector('.luminous-processing-wave')).toBeInTheDocument();
-    expect(container.querySelector('.luminous-processing-caustic')).toBeInTheDocument();
 
     rerender(
       <LuminousFrame state="success" variant="result" showProcessingSurface>

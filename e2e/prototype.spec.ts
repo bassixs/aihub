@@ -103,10 +103,13 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, 'glow-02-plumar.png') });
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '01-home-empty.png') });
 
-  // Переключение свечения: Воздушный / Насыщенный + проверка компактной верхней панели
+  // Переключение свечения: Воздушный / Насыщенный + проверка физического морфинга TopNotch
+  const notchCollapsedWidth = (await page.getByTestId('top-notch-morph').boundingBox())!.width;
   await page.getByTestId('top-notch-trigger').click();
   await expect(page.getByTestId('top-notch-panel')).toBeVisible();
-  await page.waitForTimeout(250);
+  await page.waitForTimeout(320);
+  const notchExpandedWidth = (await page.getByTestId('top-notch-morph').boundingBox())!.width;
+  expect(notchExpandedWidth).toBeGreaterThan(notchCollapsedWidth * 2);
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '02-top-notch-expanded.png') });
 
   await page.getByTestId('notch-tab-settings').click();
@@ -187,6 +190,12 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   await page.getByTestId('home-submit-btn').click();
   await expect(page.getByTestId('project-overlay')).toBeVisible();
   await expect(page.getByTestId('overlay-prompt-input')).toHaveValue('');
+
+  // Быстрое прерывание открытия/закрытия окна и нотча не оставляет зависших элементов (Stage 01.3)
+  await page.getByTestId('overlay-close-btn').click({ force: true });
+  await page.waitForTimeout(160);
+  await page.getByTestId('project-open-btn').first().click({ force: true });
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
 
   // Запускаем генерацию и перезагружаем страницу во время processing -> V2-001
   await page.getByTestId('overlay-prompt-input').fill('Проверка прерывания при F5');

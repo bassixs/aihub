@@ -1,33 +1,47 @@
 import type { Transition } from 'motion/react';
 
 /**
- * Единая система motion-токенов в стилистике macOS / native optical UI.
- * Без избыточной упругости: точные сбалансированные пружины и плавное замедление.
+ * Пространственная система motion-токенов (Stage 01.3 — Spatial Motion).
+ * Пружинная физика с естественным ускорением/замедлением и контролируемой упругостью:
+ * большие окна (~480–580 мс), нотч и поповеры (~260–340 мс), микровзаимодействия (~150–210 мс).
  */
 
 export const MAC_EASE = [0.22, 1, 0.36, 1] as const;
 export const MAC_EASE_SNAPPY = [0.2, 0.9, 0.25, 1] as const;
 
-/** Плавное раскрытие/закрытие отдельного окна проекта поверх среды */
-export const MAC_SPRING_WINDOW: Transition = {
+/** Пространственная трансформация окна проекта (карточка <-> рабочее окно, композер -> окно) */
+export const MAC_SPRING_SPATIAL_WINDOW: Transition = {
   type: 'spring',
-  stiffness: 380,
-  damping: 34,
-  mass: 0.9,
+  stiffness: 220,
+  damping: 27,
+  mass: 0.94,
 };
 
-/** Раскрытие меню, поповеров, TopNotch и модальных листов */
-export const MAC_SPRING_POPOVER: Transition = {
+/** Обратная совместимость имени для вспомогательных окон */
+export const MAC_SPRING_WINDOW = MAC_SPRING_SPATIAL_WINDOW;
+
+/** Физическое раскрытие и складывание верхней панели TopNotch */
+export const MAC_SPRING_NOTCH: Transition = {
   type: 'spring',
-  stiffness: 480,
-  damping: 36,
+  stiffness: 330,
+  damping: 31,
+  mass: 0.84,
+};
+
+/** Вырастание меню и поповеров из точки вызова (без чрезмерной упругости) */
+export const MAC_SPRING_MENU: Transition = {
+  type: 'spring',
+  stiffness: 410,
+  damping: 33,
   mass: 0.72,
 };
 
-/** Микровзаимодействия: переключение пилюль (layoutId), появление чипов и карточек */
+export const MAC_SPRING_POPOVER = MAC_SPRING_MENU;
+
+/** Микровзаимодействия: вложения, вкладки, сетка проектов, смена высоты */
 export const MAC_SPRING_MICRO: Transition = {
   type: 'spring',
-  stiffness: 520,
+  stiffness: 480,
   damping: 34,
   mass: 0.65,
 };
@@ -35,12 +49,12 @@ export const MAC_SPRING_MICRO: Transition = {
 /** Тактильный отклик нажатия и наведения */
 export const MAC_SPRING_PRESS: Transition = {
   type: 'spring',
-  stiffness: 600,
+  stiffness: 580,
   damping: 32,
   mass: 0.5,
 };
 
-/** Возвращает мгновенный переход при reducedMotion, сохраняя отзывчивость интерфейса и тестов */
+/** Возвращает мгновенный переход при reducedMotion */
 export function macTransition(reducedMotion: boolean, transition: Transition): Transition {
   if (reducedMotion) {
     return { duration: 0 };

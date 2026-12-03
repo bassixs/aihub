@@ -15,7 +15,7 @@ import { AI_MODELS, TIER_CAPABILITIES, TierCapability } from '../../data/models'
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAppStore } from '../../store/useAppStore';
 import { ModelTier } from '../../types/project';
-import { MAC_SPRING_MICRO, MAC_SPRING_POPOVER, macTransition } from '../../utils/motion';
+import { MAC_SPRING_MENU, MAC_SPRING_MICRO, macTransition } from '../../utils/motion';
 import { calcPopoverPosition, PopoverLayout } from '../../utils/popoverPosition';
 
 interface CapabilitiesPopoverProps {
@@ -124,7 +124,7 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
               ? { opacity: 0 }
               : {
                   opacity: 0,
-                  scale: 0.92,
+                  scale: 0.82,
                   y: layout.placement === 'bottom' ? -6 : 6,
                 }
           }
@@ -134,11 +134,11 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
               ? { opacity: 0 }
               : {
                   opacity: 0,
-                  scale: 0.94,
-                  y: layout.placement === 'bottom' ? -4 : 4,
+                  scale: 0.82,
+                  y: layout.placement === 'bottom' ? -5 : 5,
                 }
           }
-          transition={macTransition(reducedMotion, MAC_SPRING_POPOVER)}
+          transition={macTransition(reducedMotion, MAC_SPRING_MENU)}
         >
           <div className="tier-switch" role="tablist" aria-label="Планируемый тариф">
             {(['lite', 'ultra'] as ModelTier[]).map(t => {

@@ -16,9 +16,9 @@ export interface LuminousFrameProps {
 }
 
 /**
- * LuminousFrame 2.0 (Stage 01.2 — Organic Optical Glow).
- * Использует многослойное оптическое стекло с 5 независимыми источниками света
- * и 2 каустиками, управляемыми шумовой интерполяцией через rAF без перерисовок React.
+ * LuminousFrame 2.0 (Stage 01.3 — Unified Liquid Glass).
+ * Единая природа жидкого оптического стекла для главного поля и карточки генерации:
+ * 3 сверхшироких поля внешней ауры + 2 вуали кромки + плавная внутренняя среда при processing.
  */
 export const LuminousFrame: React.FC<LuminousFrameProps> = ({
   state = 'idle',
@@ -55,7 +55,6 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
       controller.destroy();
       controllerRef.current = null;
     };
-    // Создаём rAF-контроллер один раз на жизненный цикл узла, а смены state/reducedMotion передаём без перезапуска фазы.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -92,7 +91,7 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
       onMouseLeave={onMouseLeave}
     >
       <div className="luminous-ambient" aria-hidden="true">
-        {[0, 1, 2, 3, 4].map(idx => (
+        {[0, 1, 2].map(idx => (
           <span
             key={idx}
             ref={el => {
@@ -130,12 +129,6 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
                 flowRefs.current[1] = el;
               }}
               className="luminous-processing-wave"
-            />
-            <span
-              ref={el => {
-                flowRefs.current[2] = el;
-              }}
-              className="luminous-processing-caustic"
             />
           </div>
         )}

@@ -17,7 +17,15 @@ import {
 import { AI_MODELS } from '../data/models';
 import { runMockGeneration } from '../services/mockGenerationAdapter';
 import { deleteMediaBlobs } from '../services/mediaStorage';
+import { getSpatialRect, SpatialRect } from '../utils/spatialRegistry';
 import { registerStorageErrorHandler, safeLocalStorage } from './safeStorage';
+
+export interface SpatialOriginInfo {
+  source: 'composer' | 'card' | 'none';
+  rect: SpatialRect | null;
+  borderRadius: number;
+  coverUrl?: string;
+}
 
 const activeControllers = new Map<string, AbortController>();
 
@@ -69,6 +77,9 @@ export function normalizeRehydratedProjects(projects: Project[]): Project[] {
 export interface AppStoreState {
   projects: Project[];
   activeProjectId: string | null;
+  overlayOrigin: SpatialOriginInfo | null;
+  hiddenCardProjectId: string | null;
+  composerMorphed: boolean;
   draftsByProjectId: Record<string, ProjectDraft>;
   searchQuery: string;
   activeMode: AppMode;
@@ -102,6 +113,7 @@ export interface AppStoreState {
   }) => string;
   openProject: (id: string) => void;
   closeProject: () => void;
+  clearSpatialTransition: () => void;
   renameProject: (id: string, newTitle: string) => void;
   deleteProject: (id: string) => void;
   setProjectModel: (id: string, modelId: string) => void;
@@ -128,6 +140,9 @@ export const useAppStore = create<AppStoreState>()(
       return {
         projects: [],
         activeProjectId: null,
+        overlayOrigin: null,
+        hiddenCardProjectId: null,
+        composerMorphed: false,
         draftsByProjectId: {},
         searchQuery: '',
         activeMode: 'one',
@@ -182,10 +197,14 @@ export const useAppStore = create<AppStoreState>()(
             updatedAt: now,
           };
 
+          const rect = getSpatialRect('composer');
           set(state => ({
             projects: [project, ...state.projects],
             activeProjectId: id,
             topBarOpen: false,
+            overlayOrigin: { source: 'composer', rect, borderRadius: 28 },
+            hiddenCardProjectId: id,
+            composerMorphed: Boolean(rect),
           }));
 
           if (prompt.trim() || attachments.length > 0) {
@@ -195,8 +214,31 @@ export const useAppStore = create<AppStoreState>()(
           return id;
         },
 
-        openProject: id => set({ activeProjectId: id, topBarOpen: false }),
+        openProject: id => {
+          const target = get().projects.find(p => p.id === id);
+          const rect = getSpatialRect(`project-card-${id}`);
+          set({
+            activeProjectId: id,
+            topBarOpen: false,
+            overlayOrigin: {
+              source: 'card',
+              rect,
+              borderRadius: 20,
+              coverUrl: target?.coverUrl,
+            },
+            hiddenCardProjectId: id,
+            composerMorphed: false,
+          });
+        },
+
         closeProject: () => set({ activeProjectId: null }),
+
+        clearSpatialTransition: () =>
+          set({
+            overlayOrigin: null,
+            hiddenCardProjectId: null,
+            composerMorphed: false,
+          }),
 
         renameProject: (id, newTitle) => {
           const clean = newTitle.trim();
@@ -231,6 +273,9 @@ export const useAppStore = create<AppStoreState>()(
               projects: state.projects.filter(p => p.id !== id),
               draftsByProjectId: nextDrafts,
               activeProjectId: state.activeProjectId === id ? null : state.activeProjectId,
+              overlayOrigin: state.hiddenCardProjectId === id ? null : state.overlayOrigin,
+              hiddenCardProjectId: state.hiddenCardProjectId === id ? null : state.hiddenCardProjectId,
+              composerMorphed: state.hiddenCardProjectId === id ? false : state.composerMorphed,
             };
           });
         },

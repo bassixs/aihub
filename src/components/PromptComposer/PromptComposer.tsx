@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Film,
@@ -18,6 +18,7 @@ import {
   SpeechRecognitionLike,
 } from '../../utils/fileAttachments';
 import { MAC_EASE, MAC_SPRING_MICRO, MAC_SPRING_PRESS, macTransition } from '../../utils/motion';
+import { registerSpatialElement } from '../../utils/spatialRegistry';
 import { useAppStore } from '../../store/useAppStore';
 import { AttachmentChip } from '../AttachmentChip/AttachmentChip';
 import { LuminousFrame } from '../LuminousFrame/LuminousFrame';
@@ -32,6 +33,7 @@ const QUICK_ICONS: Record<QuickActionItem['id'], React.ReactNode> = {
 export const PromptComposer: React.FC = () => {
   const createProject = useAppStore(s => s.createProject);
   const reducedMotion = useAppStore(s => s.reducedMotion);
+  const composerMorphed = useAppStore(s => s.composerMorphed);
 
   const [prompt, setPrompt] = useState('');
   const [attachments, setAttachments] = useState<MediaAttachment[]>([]);
@@ -43,7 +45,23 @@ export const PromptComposer: React.FC = () => {
   const [isListening, setIsListening] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+
+  const setComposerSpatialRef = useCallback((el: HTMLDivElement | null) => {
+    registerSpatialElement('composer', el);
+  }, []);
+
+  const syncTextareaHeight = useCallback(() => {
+    const ta = textareaRef.current;
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = `${Math.min(168, Math.max(54, ta.scrollHeight))}px`;
+  }, []);
+
+  useEffect(() => {
+    syncTextareaHeight();
+  }, [prompt, syncTextareaHeight]);
 
   useEffect(() => {
     if (isFocused || prompt.trim().length > 0) return;
@@ -149,158 +167,169 @@ export const PromptComposer: React.FC = () => {
       <h1 className="home-title">Всё начинается с твоей идеи</h1>
 
       <div className="composer-zone">
-        <LuminousFrame
-          state={frameState}
-          radius="28px"
-          variant="composer"
-          testId="home-composer-frame"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
+        <motion.div
+          ref={setComposerSpatialRef}
+          className="composer-spatial-anchor"
+          animate={{
+            opacity: composerMorphed ? 0.16 : 1,
+            scale: composerMorphed ? 0.985 : 1,
+          }}
+          transition={macTransition(reducedMotion, { duration: 0.28, ease: MAC_EASE })}
         >
-          <form
-            className={`composer-card ${isDragging ? 'composer-card--dragging' : ''}`}
-            data-testid="home-composer-card"
-            onSubmit={handleSubmit}
-            onDragOver={e => {
-              e.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={e => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                setIsDragging(false);
-              }
-            }}
-            onDrop={e => {
-              e.preventDefault();
-              setIsDragging(false);
-              void handleFiles(e.dataTransfer.files);
-            }}
+          <LuminousFrame
+            state={frameState}
+            radius="28px"
+            variant="composer"
+            testId="home-composer-frame"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
           >
-            <div className="composer-input-wrap">
-              <div className="composer-textarea-shell">
-                {prompt.length === 0 && (
-                  <div className="composer-placeholder-overlay" aria-hidden="true">
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.span
-                        key={activePlaceholder}
-                        className="composer-placeholder-text"
-                        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                        transition={macTransition(reducedMotion, { duration: 0.28, ease: MAC_EASE })}
-                      >
-                        {activePlaceholder}
-                      </motion.span>
+            <form
+              className={`composer-card ${isDragging ? 'composer-card--dragging' : ''}`}
+              data-testid="home-composer-card"
+              onSubmit={handleSubmit}
+              onDragOver={e => {
+                e.preventDefault();
+                setIsDragging(true);
+              }}
+              onDragLeave={e => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setIsDragging(false);
+                }
+              }}
+              onDrop={e => {
+                e.preventDefault();
+                setIsDragging(false);
+                void handleFiles(e.dataTransfer.files);
+              }}
+            >
+              <div className="composer-input-wrap">
+                <div className="composer-textarea-shell">
+                  {prompt.length === 0 && (
+                    <div className="composer-placeholder-overlay" aria-hidden="true">
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.span
+                          key={activePlaceholder}
+                          className="composer-placeholder-text"
+                          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                          transition={macTransition(reducedMotion, { duration: 0.26, ease: MAC_EASE })}
+                        >
+                          {activePlaceholder}
+                        </motion.span>
+                      </AnimatePresence>
+                    </div>
+                  )}
+
+                  <textarea
+                    ref={textareaRef}
+                    className="composer-textarea"
+                    aria-label="Опишите вашу идею"
+                    data-testid="home-prompt-input"
+                    placeholder={activePlaceholder}
+                    value={prompt}
+                    rows={2}
+                    onFocus={() => setIsFocused(true)}
+                    onBlur={() => setIsFocused(false)}
+                    onChange={e => setPrompt(e.target.value)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSubmit();
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+
+              <AnimatePresence initial={false}>
+                {attachments.length > 0 && (
+                  <motion.div
+                    className="attachments-strip"
+                    data-testid="home-attachments"
+                    initial={reducedMotion ? false : { opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
+                    transition={macTransition(reducedMotion, { duration: 0.2, ease: MAC_EASE })}
+                  >
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {attachments.map(att => (
+                        <AttachmentChip
+                          key={att.id}
+                          attachment={att}
+                          onRemove={() => setAttachments(prev => prev.filter(x => x.id !== att.id))}
+                        />
+                      ))}
                     </AnimatePresence>
-                  </div>
+                  </motion.div>
                 )}
+              </AnimatePresence>
 
-                <textarea
-                  className="composer-textarea"
-                  aria-label="Опишите вашу идею"
-                  data-testid="home-prompt-input"
-                  placeholder={activePlaceholder}
-                  value={prompt}
-                  rows={2}
-                  onFocus={() => setIsFocused(true)}
-                  onBlur={() => setIsFocused(false)}
-                  onChange={e => setPrompt(e.target.value)}
-                  onKeyDown={e => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSubmit();
-                    }
-                  }}
-                />
+              <div className="composer-toolbar">
+                <div className="composer-toolbar-left">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    multiple
+                    accept="image/*,video/*,audio/*"
+                    hidden
+                    data-testid="home-file-input"
+                    onChange={e => {
+                      void handleFiles(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                  <motion.button
+                    type="button"
+                    className="attach-trigger"
+                    data-testid="home-attach-btn"
+                    whileHover={reducedMotion ? undefined : { y: -0.5 }}
+                    whileTap={reducedMotion ? undefined : { scale: 0.97 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Paperclip size={15} className="attach-trigger-icon" />
+                    <span>Прикрепить медиа</span>
+                  </motion.button>
+
+                  <span className="drop-hint">
+                    {isDragging ? 'Отпустите файлы для прикрепления' : 'или перетащите в поле'}
+                  </span>
+                </div>
+
+                <div className="composer-actions-right">
+                  <motion.button
+                    type="button"
+                    className={`icon-circle-btn ${isListening ? 'icon-circle-btn--active' : ''}`}
+                    aria-label="Голосовой ввод"
+                    data-testid="voice-input-btn"
+                    title="Голосовой ввод"
+                    whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+                    whileTap={reducedMotion ? undefined : { scale: 0.94 }}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                    onClick={handleVoiceToggle}
+                  >
+                    {isListening ? <MicOff size={17} /> : <Mic size={17} />}
+                  </motion.button>
+
+                  <motion.button
+                    type="submit"
+                    className={`send-circle-btn ${canSubmit ? 'send-circle-btn--ready' : ''}`}
+                    aria-label="Создать проект"
+                    data-testid="home-submit-btn"
+                    disabled={!canSubmit}
+                    whileHover={canSubmit && !reducedMotion ? { scale: 1.05, y: -1 } : undefined}
+                    whileTap={canSubmit && !reducedMotion ? { scale: 0.94 } : undefined}
+                    transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                  >
+                    <WandSparkles size={16} className="send-wand-icon" />
+                  </motion.button>
+                </div>
               </div>
-            </div>
-
-            <AnimatePresence initial={false}>
-              {attachments.length > 0 && (
-                <motion.div
-                  className="attachments-strip"
-                  data-testid="home-attachments"
-                  initial={reducedMotion ? false : { opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
-                  transition={macTransition(reducedMotion, { duration: 0.2, ease: MAC_EASE })}
-                >
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    {attachments.map(att => (
-                      <AttachmentChip
-                        key={att.id}
-                        attachment={att}
-                        onRemove={() => setAttachments(prev => prev.filter(x => x.id !== att.id))}
-                      />
-                    ))}
-                  </AnimatePresence>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <div className="composer-toolbar">
-              <div className="composer-toolbar-left">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  multiple
-                  accept="image/*,video/*,audio/*"
-                  hidden
-                  data-testid="home-file-input"
-                  onChange={e => {
-                    void handleFiles(e.target.files);
-                    e.target.value = '';
-                  }}
-                />
-                <motion.button
-                  type="button"
-                  className="attach-trigger"
-                  data-testid="home-attach-btn"
-                  whileHover={reducedMotion ? undefined : { y: -0.5 }}
-                  whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                  transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  <Paperclip size={15} className="attach-trigger-icon" />
-                  <span>Прикрепить медиа</span>
-                </motion.button>
-
-                <span className="drop-hint">
-                  {isDragging ? 'Отпустите файлы для прикрепления' : 'или перетащите в поле'}
-                </span>
-              </div>
-
-              <div className="composer-actions-right">
-                <motion.button
-                  type="button"
-                  className={`icon-circle-btn ${isListening ? 'icon-circle-btn--active' : ''}`}
-                  aria-label="Голосовой ввод"
-                  data-testid="voice-input-btn"
-                  title="Голосовой ввод"
-                  whileHover={reducedMotion ? undefined : { scale: 1.04 }}
-                  whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-                  transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                  onClick={handleVoiceToggle}
-                >
-                  {isListening ? <MicOff size={17} /> : <Mic size={17} />}
-                </motion.button>
-
-                <motion.button
-                  type="submit"
-                  className={`send-circle-btn ${canSubmit ? 'send-circle-btn--ready' : ''}`}
-                  aria-label="Создать проект"
-                  data-testid="home-submit-btn"
-                  disabled={!canSubmit}
-                  whileHover={canSubmit && !reducedMotion ? { scale: 1.05, y: -1 } : undefined}
-                  whileTap={canSubmit && !reducedMotion ? { scale: 0.94 } : undefined}
-                  transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                >
-                  <WandSparkles size={16} className="send-wand-icon" />
-                </motion.button>
-              </div>
-            </div>
-          </form>
-        </LuminousFrame>
+            </form>
+          </LuminousFrame>
+        </motion.div>
 
         <AnimatePresence>
           {voiceStatus && (

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { faultSnapshotWrite, fixturePage, savedSnapshot } from './storageFixtures';
 
 const key = 'aihub_v2_state';
 const blobId = 'nova-102-legacy-blob';
@@ -22,7 +23,7 @@ async function load(page: Page) {
 }
 
 async function seed(page: Page, fixture: 'empty' | 'legacy' | 'shared' = 'empty') {
-  await load(page);
+  await fixturePage(page);
   await page.evaluate(async ({ key, projects, attachment, fixture }) => {
     const [first, second] = projects;
     const drafts = fixture === 'legacy' ? { [first.id]: { text: 'Старый черновик', attachments: [attachment] } }
@@ -73,10 +74,7 @@ async function rename(page: Page, value: string) {
 }
 
 async function titles(page: Page): Promise<Record<string, string>> {
-  return page.evaluate(key => {
-    const projects: { id: string; title: string }[] = JSON.parse(localStorage.getItem(key)!).state.projects;
-    return Object.fromEntries(projects.map(({ id, title }) => [id, title]));
-  }, key);
+  return Object.fromEntries(((await savedSnapshot(page))?.state.projects ?? []).map(({ id, title }) => [id, title]));
 }
 
 async function remove(page: Page) {
@@ -110,16 +108,13 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     const prompt = 'Новый проект из другой вкладки';
     await first.getByTestId('home-prompt-input').fill(prompt);
     await first.getByTestId('home-submit-btn').click();
-    await expect.poll(() => first.evaluate(key => {
-      const projects = JSON.parse(localStorage.getItem(key)!).state.projects;
-      return projects[0]?.messages[1]?.generation?.state;
-    }, key)).toBe('success');
-    const before = await first.evaluate(key => localStorage.getItem(key), key);
+    await expect.poll(async () => (await savedSnapshot(first))?.state.projects[0]?.messages[1]?.generation?.state).toBe('success');
+    const before = await savedSnapshot(first);
     const expected = await titles(first);
     expect(Object.values(expected)).toContain(prompt);
     await second.getByTestId('top-notch-trigger').click();
     await expect(second.getByTestId('top-notch-panel')).toBeVisible();
-    expect(await second.evaluate(key => localStorage.getItem(key), key)).toBe(before);
+    expect(await savedSnapshot(second)).toEqual(before);
     await expectReloaded([first, second], expected);
     expect(errors).toEqual([]);
   });
@@ -142,13 +137,13 @@ async function queuedWrites(page: Page) {
 }
 
 async function storedDraft(page: Page, id: string) {
-  return page.evaluate(({ key, id }) => JSON.parse(localStorage.getItem(key)!).state.draftsByProjectId[id], { key, id });
+  return (await savedSnapshot(page))?.state.draftsByProjectId[id];
 }
 
 async function blobBytes(page: Page) {
   return page.evaluate(async id => {
     const blob = await new Promise<Blob | undefined>((resolve, reject) => {
-      const open = indexedDB.open('aihub_media_v2', 1);
+      const open = indexedDB.open('aihub_media_v2');
       open.onerror = () => reject(open.error);
       open.onsuccess = () => {
         const db = open.result;
@@ -171,7 +166,7 @@ for (const outcome of ['save', 'discard', 'close'] as const) {
   test(`NOVA-016-102 rework protects shared Blob across deferred conflict: ${outcome}`, async ({ context, page: first }) => {
     const second = await context.newPage();
     const gate = await context.newPage();
-    await load(gate); // Keeps an empty view, with no references of its own.
+    await fixturePage(gate); // Observer has no live references.
     await seed(first, 'shared');
     await load(second);
     const bytes = await blobBytes(gate);
@@ -180,7 +175,7 @@ for (const outcome of ['save', 'discard', 'close'] as const) {
     await open(second, bId);
     const firstDraft = first.getByTestId('overlay-attachments');
     await firstDraft.getByRole('button').click();
-    await expect.poll(async () => (await storedDraft(gate, bId)).attachments).toEqual([]);
+    await expect.poll(async () => (await storedDraft(gate, bId))?.attachments).toEqual([]);
     expect(await blobBytes(gate)).toEqual(bytes); // The saved history still shares it.
     await first.getByTestId('overlay-close-btn').click();
     await expect(title(first)).toHaveCount(0);
@@ -205,7 +200,7 @@ for (const outcome of ['save', 'discard', 'close'] as const) {
 
     if (outcome === 'save') {
       await confirmConflict(second, '1');
-      await expect.poll(async () => (await storedDraft(gate, bId)).text).toBe('Отложенная правка с вложением');
+      await expect.poll(async () => (await storedDraft(gate, bId))?.text).toBe('Отложенная правка с вложением');
       expect(await blobBytes(gate)).toEqual(bytes);
       await expectReloaded([first, second], { [bId]: 'Проект B' }, aId);
       await open(second, bId);
@@ -215,7 +210,7 @@ for (const outcome of ['save', 'discard', 'close'] as const) {
       // then remove the final reference and confirm that the original bytes are collected.
       await first.close();
       await second.getByTestId('overlay-attachments').getByRole('button').click();
-      await expect.poll(async () => (await storedDraft(gate, bId)).attachments).toEqual([]);
+      await expect.poll(async () => (await storedDraft(gate, bId))?.attachments).toEqual([]);
     } else if (outcome === 'discard') {
       await confirmConflict(second, '2');
       await expect(second.getByTestId('overlay-attachments')).toHaveCount(0);
@@ -236,11 +231,11 @@ for (const fault of ['missing', 'read-abort', 'write-abort'] as const) {
   test(`NOVA-016-102 rework refuses unavailable attachment: ${fault}`, async ({ page }) => {
     await seed(page, fault === 'write-abort' ? 'empty' : 'legacy');
     await open(page, aId);
-    const before = await page.evaluate(key => localStorage.getItem(key), key);
+    const before = await savedSnapshot(page);
     if (fault === 'missing') {
       await page.evaluate(async id => {
         await new Promise<void>((resolve, reject) => {
-          const open = indexedDB.open('aihub_media_v2', 1);
+          const open = indexedDB.open('aihub_media_v2');
           open.onerror = () => reject(open.error);
           open.onsuccess = () => {
             const db = open.result;
@@ -253,16 +248,17 @@ for (const fault of ['missing', 'read-abort', 'write-abort'] as const) {
       }, blobId);
     } else {
       await page.evaluate(fault => {
-        const original = IDBDatabase.prototype.transaction;
-        IDBDatabase.prototype.transaction = function (...args) {
-          const tx = original.apply(this, args);
-          if (this.name === 'aihub_media_v2' &&
-              args[1] === (fault === 'read-abort' ? 'readonly' : 'readwrite')) {
-            queueMicrotask(() => tx.abort());
+        const method = fault === 'read-abort' ? 'get' : 'put';
+        const original = IDBObjectStore.prototype[method];
+        IDBObjectStore.prototype[method] = function (value: unknown, key?: IDBValidKey) {
+          const request = Reflect.apply(original, this, method === 'get' ? [value] : [value, key]);
+          if (this.name === 'blobs' && (method === 'put' || this.transaction.mode === 'readwrite')) {
+            if (method === 'get') queueMicrotask(() => this.transaction.abort());
+            else request.addEventListener('success', () => this.transaction.abort());
           }
-          return tx;
+          return request;
         };
-        Reflect.set(window, 'restoreTransactions', () => { IDBDatabase.prototype.transaction = original; });
+        Reflect.set(window, 'restoreTransactions', () => { IDBObjectStore.prototype[method] = original; });
       }, fault);
     }
     if (fault === 'write-abort') {
@@ -274,7 +270,7 @@ for (const fault of ['missing', 'read-abort', 'write-abort'] as const) {
       await page.getByTestId('overlay-prompt-input').fill('Этот текст останется в открытом черновике');
     }
     await expect(page.getByRole('alert')).toContainText('вложение отсутствует или IndexedDB недоступна');
-    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(before);
+    expect(await savedSnapshot(page)).toEqual(before);
     await expect(page.getByTestId('overlay-attachments')).toBeVisible();
     if (fault !== 'missing') await page.evaluate(() => Reflect.get(window, 'restoreTransactions')());
     if (fault === 'read-abort') {
@@ -300,12 +296,8 @@ for (const mode of ['queued', 'conflict', 'denied'] as const) {
       await rename(other, 'Сохранённая версия другой вкладки');
       await expect.poll(async () => (await titles(other))[aId]).toBe('Сохранённая версия другой вкладки');
     } else {
-      await page.evaluate(() => {
-        const native = Storage.prototype.setItem;
-        Storage.prototype.setItem = () => { throw new DOMException('Denied', 'SecurityError'); };
-        Reflect.set(window, 'restoreWrites', () => { Storage.prototype.setItem = native; });
-      });
-      unblock = () => page.evaluate(() => Reflect.get(window, 'restoreWrites')());
+      await faultSnapshotWrite(page, 'SecurityError');
+      unblock = () => page.evaluate(() => Reflect.get(window, 'restoreSnapshotWrite')());
     }
     const proposed = 'Правка до ухода';
     const conflict = mode === 'conflict' ? page.waitForEvent('dialog').then(dialog => dialog.dismiss()) : undefined;
@@ -367,6 +359,9 @@ for (const reverse of [false, true]) {
     await gate.evaluate(() => document.dispatchEvent(new Event('nova-102-release')));
     const expected = { [aId]: 'Новый A', [bId]: 'Новый B' };
     await expect.poll(() => titles(first)).toEqual(expected);
+    expect(await savedSnapshot(first)).toMatchObject({
+      revision: 2, projectRevisions: { [aId]: reverse ? 2 : 1, [bId]: reverse ? 1 : 2 },
+    });
     await expectReloaded([first, second], expected);
   });
 }
@@ -428,64 +423,59 @@ test('NOVA-016-102 rejects a delayed stale edit after a newer write and a deleti
   await expectReloaded([first, second], { [aId]: 'Новый A' }, bId);
   await open(second, aId);
   await expect(second.getByText('legacy.png')).toBeVisible();
-  const hasLegacyAttachment = await second.evaluate(async ({ key, id, blobId }) => {
-    const draft = JSON.parse(localStorage.getItem(key)!).state.draftsByProjectId[id];
-    if (draft.text !== 'Старый черновик' || draft.attachments[0].id !== blobId) return false;
-    return new Promise<boolean>((resolve, reject) => {
-      const request = indexedDB.open('aihub_media_v2', 1);
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => {
-        const db = request.result;
-        const get = db.transaction('blobs').objectStore('blobs').get(blobId);
-        get.onerror = () => { db.close(); reject(get.error); };
-        get.onsuccess = () => { db.close(); resolve(get.result instanceof Blob && get.result.size > 0); };
-      };
-    });
-  }, { key, id: aId, blobId });
-  expect(hasLegacyAttachment).toBe(true);
+  const persistedDraft = await storedDraft(second, aId);
+  expect(persistedDraft?.text).toBe('Старый черновик');
+  expect(persistedDraft?.attachments[0].id).toBe(blobId);
+  expect(await blobBytes(second)).toHaveLength(68);
 });
 
-for (const fault of ['QuotaExceededError', 'SecurityError']) {
-  test(`NOVA-016-101 remains stable with asynchronous saving on ${fault}`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', error => errors.push(error.message));
-    await seed(page);
-    await open(page, aId);
-    const before = await page.evaluate(key => localStorage.getItem(key), key);
-    await page.evaluate(({ key, fault }) => {
-      const original = Storage.prototype.setItem;
-      const failure = { attempts: 0, restore: () => { Storage.prototype.setItem = original; } };
-      Reflect.set(window, 'nova102WriteFault', failure);
-      Storage.prototype.setItem = function (name, value) {
-        if (this === localStorage && name === key) {
-          failure.attempts++;
-          throw new DOMException('Synthetic storage failure', fault);
-        }
-        original.call(this, name, value);
+for (const outcome of ['commit', 'abort'] as const) {
+  test(`DEC-009 coordinates Blob cleanup with an active snapshot transaction: ${outcome}`, async ({ context, page }) => {
+    await seed(page, 'shared');
+    const remover = await context.newPage();
+    await load(remover);
+    await open(page, bId);
+    await open(remover, aId);
+    const before = await savedSnapshot(page);
+    const bytes = await blobBytes(page);
+
+    await page.evaluate(() => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (...args) {
+        const request = put.apply(this, args);
+        if (this.name !== 'projectSnapshots') return request;
+        IDBObjectStore.prototype.put = put;
+        const tx = this.transaction;
+        const keepAlive = () => {
+          if (!Reflect.get(window, 'finishSnapshot')) {
+            this.count().onsuccess = keepAlive;
+          } else if (Reflect.get(window, 'finishSnapshot') === 'abort') tx.abort();
+        };
+        request.addEventListener('success', () => {
+          Reflect.set(window, 'snapshotWriteRequested', true);
+          keepAlive();
+        });
+        return request;
       };
-    }, { key, fault });
-    const attempts = () => page.evaluate(() => Reflect.get(window, 'nova102WriteFault').attempts as number);
+    });
+    try {
+      await page.getByTestId('overlay-prompt-input').fill('Сохранение со ссылкой');
+      await expect.poll(() => page.evaluate(() => Reflect.get(window, 'snapshotWriteRequested'))).toBe(true);
+      await remove(remover);
+      await expect.poll(() => queuedWrites(page)).toBe(1);
+    } finally {
+      await page.evaluate(outcome => Reflect.set(window, 'finishSnapshot', outcome), outcome);
+    }
 
-    await rename(page, 'Правка при отказе');
-    const warning = page.getByRole('alert');
-    await expect(warning).toContainText(fault === 'QuotaExceededError' ? 'Превышен лимит' : 'доступ к хранилищу ограничен');
-    expect(await attempts()).toBe(1);
-    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(before);
-    await expect(title(page)).toHaveText('Правка при отказе');
-
-    await warning.getByRole('button', { name: 'Скрыть предупреждение' }).click();
-    await expect(warning).toHaveCount(0);
-    await page.getByTestId('top-notch-trigger').click();
-    await expect(page.getByTestId('top-notch-panel')).toBeVisible();
-    expect(await attempts()).toBe(1);
-    await page.getByTestId('notch-close').click();
-    await expect(page.getByTestId('top-notch-panel')).toHaveCount(0);
-
-    await page.evaluate(() => Reflect.get(window, 'nova102WriteFault').restore());
-    await rename(page, 'Правка после восстановления');
-    const expected = { [aId]: 'Правка после восстановления', [bId]: 'Проект B' };
-    await expect.poll(() => titles(page)).toEqual(expected);
-    await expectReloaded([page], expected);
-    expect(errors).toEqual([]);
+    await expect.poll(() => titles(remover)).toEqual({ [bId]: 'Проект B' });
+    expect(await blobBytes(remover)).toEqual(bytes);
+    const result = await savedSnapshot(remover);
+    expect(result?.revision).toBe(outcome === 'commit' ? 2 : 1);
+    expect(result?.state.draftsByProjectId[bId].text).toBe(
+      outcome === 'commit' ? 'Сохранение со ссылкой' : before?.state.draftsByProjectId[bId].text
+    );
+    if (outcome === 'abort') await expect(page.getByRole('alert')).toContainText('транзакция прервана');
+    await expectReloaded([remover], { [bId]: 'Проект B' }, aId);
+    await expect.poll(() => queuedWrites(remover)).toBe(0);
   });
 }

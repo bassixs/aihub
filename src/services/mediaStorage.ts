@@ -1,32 +1,9 @@
-const DB_NAME = 'aihub_media_v2';
-const STORE_NAME = 'blobs';
+import { mediaStore, requestResult, runTransaction } from './localDatabase';
 
 const memoryFallback = new Map<string, Blob>();
 
-function openDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1);
-    req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-async function transaction<T>(
-  mode: IDBTransactionMode,
-  operation: (store: IDBObjectStore) => T
-): Promise<T> {
-  const db = await openDb();
-  try {
-    return await new Promise<T>((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, mode);
-      tx.oncomplete = () => resolve(result);
-      tx.onabort = () => reject(tx.error ?? new Error('IndexedDB transaction aborted'));
-      const result = operation(tx.objectStore(STORE_NAME));
-    });
-  } finally {
-    db.close();
-  }
+function transaction<T>(mode: IDBTransactionMode, operation: (store: IDBObjectStore) => T) {
+  return runTransaction([mediaStore], mode, tx => operation(tx.objectStore(mediaStore)));
 }
 
 export async function saveMediaBlob(id: string, blob: Blob, canPersist = true): Promise<void> {
@@ -54,10 +31,9 @@ export async function getMediaBlob(id: string): Promise<Blob | null> {
   }
 }
 
-export async function findMissingMedia(ids: string[]): Promise<Set<string>> {
-  if (ids.length === 0) return new Set();
-  const requests = await transaction('readonly', store => ids.map(id => store.get(id)));
-  return new Set(ids.filter((_, index) => !(requests[index].result instanceof Blob)));
+export async function findMissingMedia(store: IDBObjectStore, ids: string[]): Promise<Set<string>> {
+  const blobs = await Promise.all(ids.map(id => requestResult(store.get(id))));
+  return new Set(ids.filter((_, index) => !(blobs[index] instanceof Blob)));
 }
 
 export async function listMediaIds(): Promise<string[]> {

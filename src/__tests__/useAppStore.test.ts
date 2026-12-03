@@ -1,11 +1,39 @@
 import { createAppStore, normalizeRehydratedProjects } from '../store/useAppStore';
 import { Project } from '../types/project';
+import type { Snapshot } from '../store/snapshotDatabase';
+
+let disk: Snapshot | undefined;
+vi.mock('../services/mediaStorage', async importOriginal => ({
+  ...await importOriginal<typeof import('../services/mediaStorage')>(),
+  findMissingMedia: (_store: unknown, ids: string[]) => Promise.resolve(new Set(ids)),
+}));
+vi.mock('../store/snapshotDatabase', async importOriginal => {
+  const actual = await importOriginal<typeof import('../store/snapshotDatabase')>();
+  return {
+    ...actual,
+    initializeSnapshot: async () => {
+      disk ??= { version: 0, state: { projects: [], draftsByProjectId: {} } };
+      return structuredClone(disk);
+    },
+    updateSnapshot: async (update: Parameters<typeof actual.updateSnapshot>[0]) => {
+      const updated = await update(structuredClone(disk!), {} as IDBObjectStore);
+      if (updated.snapshot) disk = structuredClone(updated.snapshot);
+      return updated.result;
+    },
+  };
+});
+
+async function loadStore() {
+  const store = createAppStore();
+  await store.getState().loadProjects();
+  return store;
+}
 
 describe('useAppStore & Storage Regression Tests', () => {
   let useAppStore: ReturnType<typeof createAppStore>;
 
-  beforeEach(() => {
-    localStorage.clear();
+  beforeEach(async () => {
+    disk = undefined;
     let tail: Promise<unknown> = Promise.resolve();
     Object.defineProperty(navigator, 'locks', {
       configurable: true,
@@ -15,7 +43,7 @@ describe('useAppStore & Storage Regression Tests', () => {
         return request;
       } },
     });
-    useAppStore = createAppStore();
+    useAppStore = await loadStore();
     useAppStore.setState({
       projects: [],
       activeProjectId: null,
@@ -112,99 +140,33 @@ describe('useAppStore & Storage Regression Tests', () => {
     expect(retriedMsg.generation?.sourceAttachments?.[0].name).toBe('ref.jpg');
   });
 
-  it.each([
-    ['QuotaExceededError', 'Превышен лимит'],
-    ['SecurityError', 'доступ к хранилищу ограничен'],
-  ])('NOVA-016-101: keeps project updates in memory and resumes saving after %s', async (errorName, warning) => {
-    const key = 'aihub_v2_state';
-    const id = useAppStore.getState().createProject({ prompt: '', title: 'Сохранённый проект' });
-    const lastSaved = await vi.waitFor(() => {
-      const value = localStorage.getItem(key);
-      expect(value).toContain(id);
-      return value;
-    });
-    const setItem = Storage.prototype.setItem;
-    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new DOMException('Storage write failed', errorName);
-    });
-
-    try {
-      useAppStore.getState().renameProject(id, 'Изменено в памяти');
-      await vi.waitFor(() => expect(write).toHaveBeenCalledTimes(1));
-      expect(useAppStore.getState().storageWarning).toContain(warning);
-      expect(useAppStore.getState().projects[0].title).toBe('Изменено в памяти');
-      expect(localStorage.getItem(key)).toBe(lastSaved);
-
-      useAppStore.getState().dismissStorageWarning();
-      expect(useAppStore.getState().storageWarning).toBeNull();
-      expect(write).toHaveBeenCalledTimes(1);
-
-      useAppStore.getState().setProjectDraft(id, { text: 'Новый черновик', attachments: [] });
-      await vi.waitFor(() => expect(write).toHaveBeenCalledTimes(2));
-      expect(useAppStore.getState().storageWarning).toContain(warning);
-
-      write.mockImplementation(setItem);
-      useAppStore.getState().renameProject(id, 'Сохранено после восстановления');
-      await vi.waitFor(() => expect(write).toHaveBeenCalledTimes(3));
-      const saved = JSON.parse(localStorage.getItem(key)!);
-      expect(saved.state.projects[0]).toMatchObject({ id, title: 'Сохранено после восстановления' });
-      expect(saved.state.draftsByProjectId[id].text).toBe('Новый черновик');
-      expect(saved.state).not.toHaveProperty('storageWarning');
-
-      useAppStore.getState().dismissStorageWarning();
-      const reloaded = createAppStore();
-      expect(write).toHaveBeenCalledTimes(3);
-      expect(reloaded.getState().projects).toEqual(saved.state.projects);
-      expect(reloaded.getState().draftsByProjectId).toEqual(saved.state.draftsByProjectId);
-      expect(reloaded.getState().storageWarning).toBeNull();
-    } finally {
-      write.mockRestore();
-    }
-  });
-
-  it('NOVA-016-101: warns about malformed saved data without attempting to overwrite it', async () => {
-    const key = 'aihub_v2_state';
-    const malformed = '{"state":';
-    localStorage.setItem(key, malformed);
-    const write = vi.spyOn(Storage.prototype, 'setItem');
-
-    try {
-      const reloaded = createAppStore();
-      expect(reloaded.getState().storageWarning).toContain('Не удалось прочитать');
-      expect(write).not.toHaveBeenCalled();
-      expect(localStorage.getItem(key)).toBe(malformed);
-    } finally {
-      write.mockRestore();
-    }
-  });
-
   it('NOVA-016-102: does not persist a delayed full view or resurrect a deleted project', async () => {
     const key = 'aihub_v2_state';
     const kept = useAppStore.getState().createProject({ prompt: '', title: 'Останется' });
     const deleted = useAppStore.getState().createProject({ prompt: '', title: 'Будет удалён' });
     await navigator.locks.request(key, () => {});
-    const stale = createAppStore();
+    const stale = await loadStore();
     const old = stale.getState();
 
     useAppStore.getState().renameProject(kept, 'Свежая правка');
     useAppStore.getState().deleteProject(deleted);
     await navigator.locks.request(key, () => {});
-    const current = localStorage.getItem(key);
-    expect(current).toContain('Свежая правка');
-    expect(JSON.parse(current!).state.projects.map((project: Project) => project.id)).toEqual([kept]);
+    const current = structuredClone(disk);
+    expect(current?.state.projects[0].title).toBe('Свежая правка');
+    expect(current!.state.projects.map((project: Project) => project.id)).toEqual([kept]);
 
     stale.setState({ projects: old.projects.slice(), draftsByProjectId: { ...old.draftsByProjectId } });
     stale.getState().setTopBarOpen(true);
     stale.getState().renameProject(deleted, 'Запоздалая правка');
     await vi.waitFor(() => expect(stale.getState().storageWarning).toContain('Проект удалён'));
-    expect(localStorage.getItem(key)).toBe(current);
+    expect(disk).toEqual(current);
   });
 
   it('NOVA-016-102: asks again when the version approved in the conflict dialog is superseded', async () => {
     const key = 'aihub_v2_state';
     const id = useAppStore.getState().createProject({ prompt: '', title: 'Исходный проект' });
     await navigator.locks.request(key, () => {});
-    const stale = createAppStore();
+    const stale = await loadStore();
     useAppStore.getState().renameProject(id, 'Первая сохранённая правка');
     await navigator.locks.request(key, () => {});
 
@@ -217,7 +179,7 @@ describe('useAppStore & Storage Regression Tests', () => {
       await vi.waitFor(() => expect(prompt).toHaveBeenCalledTimes(2));
       expect(prompt.mock.calls[1][0]).toContain('Более новая правка');
       expect(stale.getState().projects[0].title).toBe('Локальная правка');
-      expect(createAppStore().getState().projects[0].title).toBe('Более новая правка');
+      expect(disk?.state.projects[0].title).toBe('Более новая правка');
     } finally {
       prompt.mockRestore();
     }
@@ -227,17 +189,17 @@ describe('useAppStore & Storage Regression Tests', () => {
     const key = 'aihub_v2_state';
     const id = useAppStore.getState().createProject({ prompt: '', title: 'Есть сохранённая версия' });
     await navigator.locks.request(key, () => {});
-    const before = localStorage.getItem(key);
+    const before = structuredClone(disk);
     const draft = { text: 'Не терять ввод', attachments: [
       { id: 'missing', name: 'missing.png', size: 1, mimeType: 'image/png', kind: 'image' as const, hasBlob: true },
     ] };
     useAppStore.getState().setProjectDraft(id, draft);
     await vi.waitFor(() => expect(useAppStore.getState().storageWarning).toContain('IndexedDB недоступна'));
     expect(useAppStore.getState().draftsByProjectId[id]).toEqual(draft);
-    expect(localStorage.getItem(key)).toBe(before);
+    expect(disk).toEqual(before);
 
     useAppStore.getState().setProjectDraft(id, { ...draft, attachments: [] });
-    await vi.waitFor(() => expect(createAppStore().getState().draftsByProjectId[id]?.text).toBe(draft.text));
-    expect(createAppStore().getState().draftsByProjectId[id]?.attachments).toEqual([]);
+    await vi.waitFor(() => expect(disk?.state.draftsByProjectId[id]?.text).toBe(draft.text));
+    expect(disk?.state.draftsByProjectId[id]?.attachments).toEqual([]);
   });
 });

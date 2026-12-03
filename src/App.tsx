@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AlertTriangle, X } from 'lucide-react';
 import { TopNotch } from './components/TopNotch/TopNotch';
 import { PromptComposer } from './components/PromptComposer/PromptComposer';
@@ -12,6 +12,9 @@ export const App: React.FC = () => {
   const glowVariant = useAppStore(s => s.glowVariant);
   const storageWarning = useAppStore(s => s.storageWarning);
   const dismissStorageWarning = useAppStore(s => s.dismissStorageWarning);
+  const storageStatus = useAppStore(s => s.storageStatus);
+  const loadProjects = useAppStore(s => s.loadProjects);
+  useEffect(() => { void loadProjects(); }, [loadProjects]);
 
   return (
     <div
@@ -20,7 +23,7 @@ export const App: React.FC = () => {
       data-glow-variant={glowVariant}
       data-perf-tier="high"
     >
-      <TopNotch />
+      {storageStatus === 'ready' && <TopNotch />}
 
       {storageWarning && (
         <div className="storage-warning-toast" role="alert" data-testid="storage-warning-banner">
@@ -37,8 +40,13 @@ export const App: React.FC = () => {
       )}
 
       <main className={`app-canvas ${topBarOpen ? 'app-canvas--blurred' : ''}`}>
-        <PromptComposer />
-        <ProjectsSection />
+        {storageStatus === 'ready' && <>
+          <PromptComposer />
+          <ProjectsSection />
+        </>}
+        {storageStatus === 'error' && <button type="button" className="overlay-action-btn" onClick={loadProjects}>
+          Повторить загрузку проектов
+        </button>}
       </main>
 
       <ProjectOverlay />

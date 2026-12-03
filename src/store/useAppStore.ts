@@ -80,6 +80,7 @@ export interface AppStoreState {
   adapterOutcomeMode: AdapterOutcomeMode;
   stepDelayMs: number;
   storageWarning: string | null;
+  storageStatus: 'loading' | 'ready' | 'error';
 
   setSearchQuery: (q: string) => void;
   setTopBarOpen: (open: boolean) => void;
@@ -90,6 +91,7 @@ export interface AppStoreState {
   setAdapterOutcomeMode: (mode: AdapterOutcomeMode) => void;
   setStepDelayMs: (ms: number) => void;
   dismissStorageWarning: () => void;
+  loadProjects: () => Promise<void>;
   setComposerAttachments: (attachments: MediaAttachment[]) => void;
 
   setProjectDraft: (projectId: string, draft: ProjectDraft) => void;
@@ -130,11 +132,8 @@ export function createAppStore(browserLifecycle = false) {
       .flatMap(project => collectMediaIds(project, state.draftsByProjectId[project.id])),
   ]);
   const store = create<AppStoreState>()((set, get) => {
-    let initialStorageWarning: string | null = null;
     const setStorageWarning = (storageWarning: string | null) => {
-      const state = get();
-      if (!state) initialStorageWarning = storageWarning;
-      else if (state.storageWarning !== storageWarning) set({ storageWarning });
+      if (get().storageWarning !== storageWarning) set({ storageWarning });
     };
 
     const persistence = createProjectPersistence(setStorageWarning, (id, record) => {
@@ -156,6 +155,28 @@ export function createAppStore(browserLifecycle = false) {
       if (browserLifecycle) syncMedia(get());
     });
     if (browserLifecycle) window.addEventListener('focus', persistence.resolvePending);
+    let loading: Promise<void> | undefined;
+    function loadProjects(): Promise<void> {
+      if (get().storageStatus === 'ready') return Promise.resolve();
+      if (!loading) {
+        set({ storageStatus: 'loading', storageWarning: null });
+        loading = persistence.load(saved => {
+          const current = get();
+          set({
+            projects: normalizeRehydratedProjects(saved.projects),
+            draftsByProjectId: saved.draftsByProjectId,
+            activeMode: saved.activeMode ?? current.activeMode,
+            reducedMotion: saved.reducedMotion ?? current.reducedMotion,
+            glowVariant: saved.glowVariant ?? current.glowVariant,
+            adapterOutcomeMode: saved.adapterOutcomeMode ?? current.adapterOutcomeMode,
+            storageStatus: 'ready',
+          });
+        }).then(success => {
+          if (!success) set({ storageStatus: 'error' });
+        }).finally(() => { loading = undefined; });
+      }
+      return loading;
+    }
 
     const createAppState = (set: StoreApi<AppStoreState>['setState']): AppStoreState => {
       return {
@@ -175,6 +196,7 @@ export function createAppStore(browserLifecycle = false) {
         adapterOutcomeMode: 'success',
         stepDelayMs: 460,
         storageWarning: null,
+        storageStatus: 'loading',
 
         setSearchQuery: searchQuery => set({ searchQuery }),
         setTopBarOpen: topBarOpen => set({ topBarOpen }),
@@ -187,6 +209,7 @@ export function createAppStore(browserLifecycle = false) {
         setAdapterOutcomeMode: adapterOutcomeMode => set({ adapterOutcomeMode }),
         setStepDelayMs: stepDelayMs => set({ stepDelayMs }),
         dismissStorageWarning: () => setStorageWarning(null),
+        loadProjects,
         setComposerAttachments: composerAttachments => set({ composerAttachments }),
 
         setProjectDraft: (projectId, draft) =>
@@ -491,22 +514,11 @@ export function createAppStore(browserLifecycle = false) {
       };
     };
 
-    const state = createAppState(patch => {
+    return createAppState(patch => {
       const before = get();
       set(patch);
       persistence.save(before, get());
     });
-    const saved = persistence.initial;
-    return {
-      ...state,
-      projects: normalizeRehydratedProjects(saved?.projects ?? state.projects),
-      draftsByProjectId: saved?.draftsByProjectId ?? state.draftsByProjectId,
-      activeMode: saved?.activeMode ?? state.activeMode,
-      reducedMotion: saved?.reducedMotion ?? state.reducedMotion,
-      glowVariant: saved?.glowVariant ?? state.glowVariant,
-      adapterOutcomeMode: saved?.adapterOutcomeMode ?? state.adapterOutcomeMode,
-      storageWarning: initialStorageWarning,
-    };
   });
   if (browserLifecycle) {
     syncMedia(store.getState());

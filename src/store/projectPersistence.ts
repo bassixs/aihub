@@ -1,29 +1,13 @@
-import type { AppMode, AdapterOutcomeMode, GlowVariant, Project, ProjectDraft } from '../types/project';
-import { readErrorMessage, writeLocalStorage, type StorageErrorHandler } from './safeStorage';
 import { collectMediaIds, collectUnusedMedia } from '../services/mediaRetention';
 import { findMissingMedia } from '../services/mediaStorage';
+import { initializeSnapshot, readSnapshot, updateSnapshot, SnapshotReadError, storageKey,
+  type SavedState, type Snapshot } from './snapshotDatabase';
+import type { Project, ProjectDraft } from '../types/project';
 
-const storageKey = 'aihub_v2_state';
+const mediaWarning = 'Не удалось сохранить проект: вложение отсутствует или IndexedDB недоступна. Правка осталась в этой вкладке. Удалите недоступное вложение или прикрепите файл снова.';
+
 const preferenceKeys = ['activeMode', 'reducedMotion', 'glowVariant', 'adapterOutcomeMode'] as const;
-
-interface Preferences {
-  activeMode: AppMode;
-  reducedMotion: boolean;
-  glowVariant: GlowVariant;
-  adapterOutcomeMode: AdapterOutcomeMode;
-}
-
-interface SavedState extends Partial<Preferences> {
-  projects: Project[];
-  draftsByProjectId: Record<string, ProjectDraft>;
-}
-
-interface Snapshot {
-  state: SavedState;
-  version: 0;
-  revision?: number;
-  projectRevisions?: Record<string, number>;
-}
+type Preferences = Pick<SavedState, typeof preferenceKeys[number]>;
 
 interface ProjectRecord {
   project: Project;
@@ -38,22 +22,6 @@ interface Edit {
   removed?: ProjectRecord;
   conflict?: { record: ProjectRecord; revision: Revision };
   useSaved?: boolean;
-}
-
-function readSnapshot(onError: StorageErrorHandler): Snapshot | undefined {
-  try {
-    const raw = window.localStorage.getItem(storageKey);
-    if (raw === null) return { state: { projects: [], draftsByProjectId: {} }, version: 0 };
-    const snapshot: Snapshot = JSON.parse(raw);
-    if (!Array.isArray(snapshot?.state?.projects) || snapshot.state.projects.some(
-      project => typeof project?.id !== 'string' || !Array.isArray(project.messages)
-    )) throw new Error('Invalid project snapshot');
-    snapshot.state.draftsByProjectId ??= {};
-    return snapshot;
-  } catch {
-    onError(readErrorMessage);
-    return undefined;
-  }
 }
 
 function getRevision(snapshot: Snapshot, record: ProjectRecord): Revision {
@@ -72,15 +40,12 @@ function getRecords(state: SavedState): Map<string, ProjectRecord> {
 const mediaIds = ({ project, draft }: ProjectRecord) => collectMediaIds(project, draft);
 
 export function createProjectPersistence(
-  onError: StorageErrorHandler,
+  onError: (message: string) => void,
   replaceLocal: (id: string, record?: ProjectRecord) => void,
   protectNavigation: boolean,
   observeDeletions: (ids: ReadonlySet<string>) => void
 ) {
-  const initial = readSnapshot(onError);
-  const known = new Map(
-    initial && [...getRecords(initial.state)].map(([id, record]) => [id, getRevision(initial, record)])
-  );
+  const known = new Map<string, Revision>();
   const pending = new Map<string, Edit>();
   let preferences: Partial<Preferences> = {};
   let saving = false;
@@ -104,105 +69,118 @@ export function createProjectPersistence(
     else window.removeEventListener('beforeunload', beforeUnload);
   }
 
-  async function cleanupMedia() {
-    if (!navigator.locks || typeof indexedDB === 'undefined') return;
+  let loaded = false;
+  const channel = protectNavigation && typeof BroadcastChannel !== 'undefined' ?
+    new BroadcastChannel('aihub-project-snapshot') : undefined;
+
+  async function refreshDeletions() {
+    try { reportDeletions(await readSnapshot()); }
+    catch { /* Deletion notifications are advisory. Save and cleanup read the database. */ }
+  }
+
+  async function cleanupMedia(candidates?: string[]) {
+    if (!loaded || !navigator.locks) return;
     try {
-      await navigator.locks.request(storageKey, { ifAvailable: true }, lock => {
-        if (!lock) return;
-        const disk = readSnapshot(onError);
-        if (disk) return collectUnusedMedia(new Set([...getRecords(disk.state).values()].flatMap(mediaIds)));
-      });
-    } catch { /* Keep bytes and retry during the next maintenance pass. */ }
+      // The snapshot Web Lock coordinates live pins and cleanup. Snapshot integrity
+      // itself is enforced by the IndexedDB transaction, including Blob validation.
+      const disk = await readSnapshot();
+      reportDeletions(disk);
+      await collectUnusedMedia(new Set([...getRecords(disk.state).values()].flatMap(mediaIds)), candidates);
+    } catch { /* Retry cleanup in the next maintenance pass. */ }
   }
 
   if (protectNavigation) {
-    // Other tabs can disappear without running any cleanup code. Browser-held pins expire with them.
-    window.setInterval(cleanupMedia, 15_000);
-    window.addEventListener('storage', event => {
-      if (event.key !== storageKey) return;
-      const disk = readSnapshot(onError);
-      if (disk) reportDeletions(disk);
-    });
+    window.setInterval(() => {
+      if (!loaded || !navigator.locks) return;
+      void navigator.locks.request(storageKey, { ifAvailable: true }, lock => lock ? cleanupMedia() : undefined)
+        .catch(() => {});
+    }, 15_000);
+    channel?.addEventListener('message', () => { if (loaded) void refreshDeletions(); });
+  }
+
+  async function load(apply: (state: SavedState) => void): Promise<boolean> {
+    async function hydrate() {
+      const snapshot = await initializeSnapshot();
+      for (const [id, record] of getRecords(snapshot.state)) known.set(id, getRevision(snapshot, record));
+      reportDeletions(snapshot);
+      apply(snapshot.state);
+      loaded = true;
+    }
+    try {
+      if (navigator.locks) await navigator.locks.request(storageKey, hydrate);
+      else await hydrate();
+      return true;
+    } catch (error) {
+      onError(error instanceof SnapshotReadError ? error.message :
+        'Не удалось прочитать сохранённые проекты из IndexedDB. Повторите загрузку после восстановления доступа.');
+      return false;
+    }
   }
 
   async function commit(): Promise<string[]> {
     queued = false;
-    const disk = readSnapshot(onError);
-    if (!disk) return [];
-    reportDeletions(disk);
-
-    const saved = getRecords(disk.state);
     const edits = new Map(pending);
     const savingPreferences = preferences;
-    const revisions = new Map(Object.entries(disk.projectRevisions ?? {}));
-    const nextRevision = (disk.revision ?? 0) + 1;
-    const accepted: string[] = [];
-    const removedMedia = new Set<string>();
-    const newConflicts: string[] = [];
-    const takeSaved: [string, ProjectRecord | undefined, Revision][] = [];
-    let changed = Object.keys(savingPreferences).length > 0;
+    const outcome = await updateSnapshot(async (disk, blobs) => {
+      const saved = getRecords(disk.state);
+      const revisions = new Map(Object.entries(disk.projectRevisions ?? {}));
+      const revision = (disk.revision ?? 0) + 1;
+      const accepted = new Map<string, Revision>();
+      const conflicts = new Map<string, NonNullable<Edit['conflict']>>();
+      const removedMedia = new Set<string>();
+      const takeSaved = new Map<string, { record?: ProjectRecord; revision: Revision }>();
+      const warnings = new Set<string>();
+      const validate = new Map<string, string[]>();
 
-    // Validate only records that this transaction can write. Conflicts and explicit deletes
-    // must still resolve even if an attachment in the discarded version is unavailable.
-    const validate = new Map<string, string[]>();
-    for (const [id, edit] of edits) {
-      if (!edit.record || edit.useSaved) continue;
-      const current = saved.get(id);
-      const canWrite = current ? getRevision(disk, current) === edit.base :
-        edit.base === null && (revisions.get(id) ?? 0) >= 0;
-      if (canWrite) validate.set(id, mediaIds(edit.record));
-    }
-    const referenced = [...new Set([...validate.values()].flat())];
-    let unavailable: Set<string>;
-    try {
-      unavailable = referenced.length ? await findMissingMedia(referenced) : new Set();
-    } catch {
-      unavailable = new Set(referenced);
-    }
-
-    for (const [id, edit] of edits) {
-      if (pending.get(id) !== edit) continue;
-      const current = saved.get(id);
-      const revision = current ? getRevision(disk, current) : null;
-      if (edit.useSaved) {
-        if (edit.record) mediaIds(edit.record).forEach(id => removedMedia.add(id));
-        takeSaved.push([id, current, revision]);
-      } else if (!edit.record) {
-        // An explicit deletion wins over concurrent edits to that project.
-        if (edit.removed) mediaIds(edit.removed).forEach(id => removedMedia.add(id));
-        if (current) {
-          mediaIds(current).forEach(id => removedMedia.add(id));
-          saved.delete(id);
-          revisions.set(id, -nextRevision);
-          changed = true;
+      for (const [id, edit] of edits) {
+        const current = saved.get(id);
+        const currentRevision = current ? getRevision(disk, current) : null;
+        if (edit.useSaved) {
+          if (edit.record) mediaIds(edit.record).forEach(id => removedMedia.add(id));
+          takeSaved.set(id, { record: current, revision: currentRevision });
+        } else if (!edit.record) {
+          if (edit.removed) mediaIds(edit.removed).forEach(id => removedMedia.add(id));
+          if (current) {
+            mediaIds(current).forEach(id => removedMedia.add(id));
+            saved.delete(id);
+            revisions.set(id, -revision);
+          }
+          accepted.set(id, null);
+        } else if (!current && (edit.base !== null || (revisions.get(id) ?? 0) < 0)) {
+          warnings.add('Проект удалён в другой вкладке. Правка отклонена, проект не восстановлен.');
+          takeSaved.set(id, { revision: null });
+        } else if (current && currentRevision !== edit.base) {
+          conflicts.set(id, { record: current, revision: currentRevision });
+        } else {
+          validate.set(id, mediaIds(edit.record));
         }
-        accepted.push(id);
-      } else if (!current && (edit.base !== null || (revisions.get(id) ?? 0) < 0)) {
-        // An edit to a once-saved project can never become a creation.
-        onError('Проект удалён в другой вкладке. Правка отклонена, проект не восстановлен.');
-        takeSaved.push([id, undefined, null]);
-      } else if (current && revision !== edit.base) {
-        if (edit.conflict?.revision !== revision) newConflicts.push(id);
-        edit.conflict = { record: current, revision };
-      } else if (validate.get(id)?.some(id => unavailable.has(id))) {
-        onError('Не удалось сохранить проект: вложение отсутствует или IndexedDB недоступна. Правка осталась в этой вкладке. Удалите недоступное вложение или прикрепите файл снова.');
-      } else {
-        if (current) mediaIds(current).forEach(id => removedMedia.add(id));
-        saved.set(id, edit.record);
-        revisions.set(id, nextRevision);
-        changed = true;
-        accepted.push(id);
       }
-    }
 
-    const remaining = [...saved.values()];
-    if (changed) {
-      const existingIds = new Set(disk.state.projects.map(project => project.id));
+      const referenced = [...new Set([...validate.values()].flat())];
+      const unavailable = await findMissingMedia(blobs, referenced).catch(error => {
+        throw new SnapshotReadError(error instanceof Error ? error.message : 'Blob read failed');
+      });
+      for (const [id, ids] of validate) {
+        if (ids.some(id => unavailable.has(id))) {
+          warnings.add(mediaWarning);
+          continue;
+        }
+        const current = saved.get(id);
+        if (current) mediaIds(current).forEach(id => removedMedia.add(id));
+        saved.set(id, edits.get(id)!.record!);
+        revisions.set(id, revision);
+        accepted.set(id, revision);
+      }
+
+      const changed = Object.keys(savingPreferences).length > 0 ||
+        [...accepted].some(([id, value]) => value !== null || revisions.get(id) === -revision);
+      const remaining = [...saved.values()];
+      const existing = new Set(disk.state.projects.map(project => project.id));
       const ordered = [
-        ...remaining.filter(({ project }) => !existingIds.has(project.id)).reverse(),
-        ...remaining.filter(({ project }) => existingIds.has(project.id)),
+        ...remaining.filter(({ project }) => !existing.has(project.id)).reverse(),
+        ...remaining.filter(({ project }) => existing.has(project.id)),
       ];
-      const snapshot: Snapshot = {
+      const snapshot: Snapshot | undefined = changed ? {
         state: {
           ...disk.state,
           ...savingPreferences,
@@ -210,40 +188,45 @@ export function createProjectPersistence(
           draftsByProjectId: Object.fromEntries(ordered.flatMap(({ project, draft }) => draft ? [[project.id, draft]] : [])),
         },
         version: 0,
-        revision: nextRevision,
+        revision,
         projectRevisions: Object.fromEntries(revisions),
-      };
-      if (writeLocalStorage(storageKey, JSON.stringify(snapshot), onError)) {
-        reportDeletions(snapshot);
-        for (const key of preferenceKeys) {
-          if (preferences[key] === savingPreferences[key]) delete preferences[key];
-        }
-        for (const id of accepted) {
-          if (saved.has(id)) known.set(id, nextRevision);
-          else known.delete(id);
-          pending.delete(id);
-        }
-      } else removedMedia.clear();
-    } else {
-      for (const id of accepted) {
-        known.delete(id);
-        pending.delete(id);
-      }
-    }
+      } : undefined;
+      return { snapshot, result: { snapshot: snapshot ?? disk, changed, accepted, conflicts, takeSaved, warnings, removedMedia } };
+    });
 
-    for (const [id, record, revision] of takeSaved) {
+    // Consumers see no acceptance before IDBTransaction.complete.
+    reportDeletions(outcome.snapshot);
+    const pendingPreferences = { ...preferences };
+    for (const key of preferenceKeys) {
+      if (pendingPreferences[key] === savingPreferences[key]) delete pendingPreferences[key];
+    }
+    preferences = pendingPreferences;
+    for (const [id, revision] of outcome.accepted) {
+      if (revision !== null) known.set(id, revision);
+      else known.delete(id);
+      const latest = pending.get(id);
+      if (latest === edits.get(id)) pending.delete(id);
+      else if (latest && latest.base === edits.get(id)?.base) pending.set(id, { ...latest, base: revision });
+    }
+    for (const [id, { record, revision }] of outcome.takeSaved) {
+      if (pending.get(id) !== edits.get(id)) continue;
       if (record) known.set(id, revision);
       else known.delete(id);
       pending.delete(id);
       replaceLocal(id, record);
     }
-    updateUnloadWarning();
-    if (removedMedia.size > 0) {
-      try {
-        await collectUnusedMedia(new Set(remaining.flatMap(mediaIds)), [...removedMedia]);
-      } catch { /* Maintenance retries cleanup without affecting the committed snapshot. */ }
+    const conflicts: string[] = [];
+    for (const [id, conflict] of outcome.conflicts) {
+      const edit = pending.get(id);
+      if (!edit || edit !== edits.get(id)) continue;
+      if (edit.conflict?.revision !== conflict.revision) conflicts.push(id);
+      pending.set(id, { ...edit, conflict });
     }
-    return newConflicts;
+    updateUnloadWarning();
+    if (outcome.changed) channel?.postMessage(null);
+    for (const warning of outcome.warnings) onError(warning);
+    if (outcome.removedMedia.size > 0) await cleanupMedia([...outcome.removedMedia]);
+    return conflicts;
   }
 
   function offerResolution(ids: Iterable<string>) {
@@ -275,7 +258,7 @@ export function createProjectPersistence(
 
   function schedule() {
     queued = true;
-    if (saving) return;
+    if (saving || !loaded) return;
     if (!navigator.locks) {
       onError('Не удалось сохранить проекты: браузер не поддерживает блокировку локального хранилища. Правки доступны в этой вкладке.');
       return;
@@ -287,7 +270,18 @@ export function createProjectPersistence(
   async function runCommit() {
     let conflicts: string[];
     try {
-      conflicts = await navigator.locks.request(storageKey, commit);
+      conflicts = await navigator.locks.request(storageKey, async () => {
+        try { return await commit(); }
+        catch (error) {
+          if (error instanceof SnapshotReadError) onError(mediaWarning);
+          else if (error instanceof DOMException && error.name === 'QuotaExceededError') {
+            onError('Превышен лимит локального хранилища IndexedDB. Правки доступны в этой вкладке.');
+          } else {
+            onError('Не удалось сохранить состояние в IndexedDB: доступ к хранилищу ограничен или транзакция прервана. Правки доступны в этой вкладке.');
+          }
+          return [];
+        }
+      });
     } catch {
       queued = false;
       saving = false;
@@ -303,7 +297,7 @@ export function createProjectPersistence(
     let changed = false;
     for (const key of preferenceKeys) {
       if (after[key] !== before[key]) {
-          preferences = { ...preferences, [key]: after[key] };
+        preferences = { ...preferences, [key]: after[key] };
         changed = true;
       }
     }
@@ -326,5 +320,5 @@ export function createProjectPersistence(
     }
   }
 
-  return { initial: initial?.state, save, resolvePending: () => offerResolution(pending.keys()) };
+  return { load, save, resolvePending: () => offerResolution(pending.keys()) };
 }

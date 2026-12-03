@@ -34,6 +34,7 @@ export const PromptComposer: React.FC = () => {
   const createProject = useAppStore(s => s.createProject);
   const reducedMotion = useAppStore(s => s.reducedMotion);
   const composerMorphed = useAppStore(s => s.composerMorphed);
+  const isOccluded = useAppStore(s => Boolean(s.activeProjectId) || s.topBarOpen);
 
   const [prompt, setPrompt] = useState('');
   const [attachments, setAttachments] = useState<MediaAttachment[]>([]);
@@ -180,6 +181,7 @@ export const PromptComposer: React.FC = () => {
             state={frameState}
             radius="28px"
             variant="composer"
+            paused={isOccluded}
             testId="home-composer-frame"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}

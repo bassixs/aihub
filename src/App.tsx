@@ -18,6 +18,7 @@ export const App: React.FC = () => {
       className="app-shell"
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
       data-glow-variant={glowVariant}
+      data-perf-tier="high"
     >
       <TopNotch />
 

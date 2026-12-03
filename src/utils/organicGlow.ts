@@ -1,8 +1,10 @@
 import { LuminousState } from '../types/project';
+import { getPerformanceTier, recordFrameSample } from './performanceGovernor';
 
 /**
- * C2-гладкий одномерный двух-октавный шум (несоизмеримые частоты).
- * Формирует непрерывное апериодическое перетекание единой стеклянной среды без пятен и скачков.
+ * C2-гладкий одномерный шум (Stage 01.4 — Zero-Blur, Unified Single-rAF Scheduler).
+ * Обновляет все активные экземпляры LuminousFrame через единый общий цикл requestAnimationFrame,
+ * с автоматической паузой при перекрытии/скрытии и адаптивным троттлингом сложности.
  */
 function hashFloat(n: number, seed: number): number {
   const x = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453123;
@@ -39,7 +41,7 @@ const STATE_PHYSICS: Record<LuminousState, StatePhysics> = {
   idle: { speed: 0.22, intensity: 0.88, travel: 1.0, rate: 2.2 },
   hover: { speed: 0.3, intensity: 1.02, travel: 1.08, rate: 4.0 },
   focus: { speed: 0.36, intensity: 1.14, travel: 1.14, rate: 4.4 },
-  processing: { speed: 0.62, intensity: 1.24, travel: 1.24, rate: 3.6 },
+  processing: { speed: 0.6, intensity: 1.24, travel: 1.22, rate: 3.6 },
   success: { speed: 0.14, intensity: 0.44, travel: 0.72, rate: 2.0 },
   error: { speed: 0.12, intensity: 0.7, travel: 0.62, rate: 3.2 },
   cancelled: { speed: 0.08, intensity: 0.24, travel: 0.48, rate: 2.6 },
@@ -57,24 +59,37 @@ interface LayerProfile {
   rotAmp: number;
 }
 
-// 3 сверхшироких взаимно перекрывающихся поля внешней ауры (без отдельных кругов)
+// 2 сверхшироких взаимно перекрывающихся поля внешней ауры (без CSS blur)
 const ORB_PROFILES: LayerProfile[] = [
-  { seed: 11.7, freq: 0.88, rangeX: 14, rangeY: 10, baseScale: 1.04, morphAmp: 0.12, baseOpacity: 0.86, opacityAmp: 0.14, rotAmp: 14 },
-  { seed: 29.3, freq: 1.04, rangeX: 16, rangeY: 12, baseScale: 1.02, morphAmp: 0.13, baseOpacity: 0.82, opacityAmp: 0.15, rotAmp: 16 },
-  { seed: 53.9, freq: 0.76, rangeX: 15, rangeY: 11, baseScale: 1.05, morphAmp: 0.11, baseOpacity: 0.78, opacityAmp: 0.14, rotAmp: 12 },
+  { seed: 11.7, freq: 0.88, rangeX: 12, rangeY: 9, baseScale: 1.03, morphAmp: 0.1, baseOpacity: 0.88, opacityAmp: 0.12, rotAmp: 12 },
+  { seed: 29.3, freq: 1.04, rangeX: 13, rangeY: 10, baseScale: 1.02, morphAmp: 0.11, baseOpacity: 0.84, opacityAmp: 0.13, rotAmp: 14 },
 ];
 
-// 2 широкие низкоконтрастные вуали вдоль стеклянной грани
-const CAUSTIC_PROFILES: LayerProfile[] = [
-  { seed: 112.5, freq: 0.82, rangeX: 16, rangeY: 9, baseScale: 1.04, morphAmp: 0.1, baseOpacity: 0.72, opacityAmp: 0.16, rotAmp: 10 },
-  { seed: 149.2, freq: 1.01, rangeX: 15, rangeY: 10, baseScale: 1.02, morphAmp: 0.1, baseOpacity: 0.68, opacityAmp: 0.16, rotAmp: 12 },
-];
+// 1 широкая мягкая вуаль вдоль стеклянной грани
+const CAUSTIC_PROFILE: LayerProfile = {
+  seed: 112.5,
+  freq: 0.84,
+  rangeX: 14,
+  rangeY: 8,
+  baseScale: 1.03,
+  morphAmp: 0.09,
+  baseOpacity: 0.74,
+  opacityAmp: 0.14,
+  rotAmp: 9,
+};
 
-// 2 сверхшироких плавных вуали внутри матового стекла при генерации (та же природа, без белых пятен)
-const FLOW_PROFILES: LayerProfile[] = [
-  { seed: 201.3, freq: 0.92, rangeX: 18, rangeY: 12, baseScale: 1.06, morphAmp: 0.12, baseOpacity: 0.84, opacityAmp: 0.14, rotAmp: 10 },
-  { seed: 237.8, freq: 0.78, rangeX: 16, rangeY: 14, baseScale: 1.04, morphAmp: 0.12, baseOpacity: 0.78, opacityAmp: 0.14, rotAmp: 12 },
-];
+// 1 цельная внутренняя вуаль матового стекла при генерации
+const FLOW_PROFILE: LayerProfile = {
+  seed: 201.3,
+  freq: 0.9,
+  rangeX: 15,
+  rangeY: 10,
+  baseScale: 1.05,
+  morphAmp: 0.1,
+  baseOpacity: 0.82,
+  opacityAmp: 0.12,
+  rotAmp: 9,
+};
 
 export interface OrganicGlowTargets {
   container: HTMLElement | null;
@@ -86,6 +101,7 @@ export interface OrganicGlowTargets {
 export interface OrganicGlowController {
   setState: (state: LuminousState) => void;
   setReducedMotion: (reduced: boolean) => void;
+  setPaused: (paused: boolean) => void;
   setFlows: (flows: Array<HTMLElement | null>) => void;
   destroy: () => void;
 }
@@ -116,24 +132,113 @@ function applyLayer(
   el.style.opacity = clamp(alphaRaw, 0.12, 1).toFixed(3);
 }
 
-/**
- * Запускает цикл requestAnimationFrame для жидкого оптического света без перерисовок React.
- */
+interface GlowInstance {
+  step: (dtSec: number, staticMode: boolean) => void;
+  isActive: () => boolean;
+}
+
+// Единый планировщик: максимум 1 активный requestAnimationFrame на всё приложение
+const activeInstances = new Set<GlowInstance>();
+let sharedRafId: number | null = null;
+let sharedLastTs: number | null = null;
+let balancedTickToggle = false;
+let visibilityBound = false;
+
+function hasAnyActiveInstance(): boolean {
+  if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+    return false;
+  }
+  for (const inst of activeInstances) {
+    if (inst.isActive()) return true;
+  }
+  return false;
+}
+
+function stopSharedLoop() {
+  if (sharedRafId !== null && typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(sharedRafId);
+  }
+  sharedRafId = null;
+  sharedLastTs = null;
+}
+
+function sharedTick(ts: number) {
+  if (!hasAnyActiveInstance()) {
+    stopSharedLoop();
+    return;
+  }
+
+  const rawDtMs = sharedLastTs === null ? 16.67 : ts - sharedLastTs;
+  sharedLastTs = ts;
+  const tier = recordFrameSample(rawDtMs);
+  const dtSec = clamp(rawDtMs / 1000, 0.001, 0.05);
+
+  if (tier === 'lite') {
+    for (const inst of activeInstances) {
+      if (inst.isActive()) inst.step(dtSec, true);
+    }
+    stopSharedLoop();
+    return;
+  }
+
+  balancedTickToggle = !balancedTickToggle;
+  const shouldDrawThisFrame = tier === 'high' || balancedTickToggle;
+
+  if (shouldDrawThisFrame) {
+    const stepDt = tier === 'balanced' ? Math.min(0.05, dtSec * 2) : dtSec;
+    for (const inst of activeInstances) {
+      if (inst.isActive()) {
+        inst.step(stepDt, false);
+      }
+    }
+  }
+
+  if (typeof requestAnimationFrame === 'function') {
+    sharedRafId = requestAnimationFrame(sharedTick);
+  }
+}
+
+function ensureSharedLoop() {
+  if (!visibilityBound && typeof document !== 'undefined') {
+    visibilityBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        ensureSharedLoop();
+      } else {
+        stopSharedLoop();
+      }
+    });
+  }
+
+  if (!hasAnyActiveInstance()) {
+    stopSharedLoop();
+    return;
+  }
+
+  if (getPerformanceTier() === 'lite') {
+    return;
+  }
+
+  if (sharedRafId === null && typeof requestAnimationFrame === 'function') {
+    sharedLastTs = null;
+    sharedRafId = requestAnimationFrame(sharedTick);
+  }
+}
+
 export function createOrganicGlowController(
   targets: OrganicGlowTargets,
   initialState: LuminousState,
-  initialReducedMotion: boolean
+  initialReducedMotion: boolean,
+  initialPaused = false
 ): OrganicGlowController {
   let currentState: LuminousState = initialState;
   let reducedMotion = initialReducedMotion;
+  let paused = initialPaused;
   let flows = targets.flows;
   let isVisible = true;
   let isDestroyed = false;
-  let rafId: number | null = null;
-  let lastTs: number | null = null;
 
   let phase = Math.random() * 60 + 8;
-
   const initPhys = STATE_PHYSICS[initialState];
   let curSpeed = initPhys.speed;
   let curIntensity = initPhys.intensity;
@@ -146,90 +251,39 @@ export function createOrganicGlowController(
 
   const isReducedActive = () => reducedMotion || Boolean(mql?.matches);
 
-  const renderStaticOrStep = (dt: number) => {
+  const renderStep = (dtSec: number, forceStatic = false) => {
+    const useStatic = forceStatic || isReducedActive();
     const target = STATE_PHYSICS[currentState];
-    const smoothFactor = isReducedActive() ? 1 : 1 - Math.exp(-dt * target.rate);
+    const smoothFactor = useStatic ? 1 : 1 - Math.exp(-dtSec * target.rate);
 
     curSpeed += (target.speed - curSpeed) * smoothFactor;
     curIntensity += (target.intensity - curIntensity) * smoothFactor;
     curTravel += (target.travel - curTravel) * smoothFactor;
 
-    if (!isReducedActive()) {
-      phase += dt * curSpeed;
+    if (!useStatic) {
+      phase += dtSec * curSpeed;
     }
 
-    const staticPhase = isReducedActive() ? 12.4 : phase;
-    const travel = isReducedActive() ? 0.3 : curTravel;
+    const activePhase = useStatic ? 12.4 : phase;
+    const travel = useStatic ? 0.3 : curTravel;
 
     for (let i = 0; i < targets.orbs.length; i++) {
-      applyLayer(targets.orbs[i], ORB_PROFILES[i % ORB_PROFILES.length], staticPhase, travel, curIntensity);
+      applyLayer(targets.orbs[i], ORB_PROFILES[i % ORB_PROFILES.length], activePhase, travel, curIntensity);
     }
     for (let i = 0; i < targets.caustics.length; i++) {
-      applyLayer(
-        targets.caustics[i],
-        CAUSTIC_PROFILES[i % CAUSTIC_PROFILES.length],
-        staticPhase * 1.1,
-        travel,
-        curIntensity
-      );
+      applyLayer(targets.caustics[i], CAUSTIC_PROFILE, activePhase * 1.1, travel, curIntensity);
     }
     for (let i = 0; i < flows.length; i++) {
-      applyLayer(flows[i], FLOW_PROFILES[i % FLOW_PROFILES.length], staticPhase * 1.15, travel, curIntensity);
+      applyLayer(flows[i], FLOW_PROFILE, activePhase * 1.15, travel, curIntensity);
     }
   };
 
-  const stopLoop = () => {
-    if (rafId !== null && typeof cancelAnimationFrame === 'function') {
-      cancelAnimationFrame(rafId);
-    }
-    rafId = null;
-    lastTs = null;
+  const instance: GlowInstance = {
+    step: renderStep,
+    isActive: () => !isDestroyed && !paused && isVisible && !isReducedActive(),
   };
 
-  const tick = (ts: number) => {
-    if (isDestroyed) return;
-    if (isReducedActive() || !isVisible || (typeof document !== 'undefined' && document.visibilityState === 'hidden')) {
-      stopLoop();
-      return;
-    }
-
-    const dt = lastTs === null ? 0.016 : clamp((ts - lastTs) / 1000, 0.001, 0.05);
-    lastTs = ts;
-    renderStaticOrStep(dt);
-
-    if (typeof requestAnimationFrame === 'function') {
-      rafId = requestAnimationFrame(tick);
-    }
-  };
-
-  const startLoopIfNeeded = () => {
-    if (isDestroyed) return;
-    if (isReducedActive() || !isVisible) {
-      renderStaticOrStep(0.016);
-      stopLoop();
-      return;
-    }
-    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
-      stopLoop();
-      return;
-    }
-    if (rafId === null && typeof requestAnimationFrame === 'function') {
-      lastTs = null;
-      rafId = requestAnimationFrame(tick);
-    }
-  };
-
-  const onVisibilityChange = () => {
-    if (document.visibilityState === 'visible') {
-      startLoopIfNeeded();
-    } else {
-      stopLoop();
-    }
-  };
-
-  if (typeof document !== 'undefined') {
-    document.addEventListener('visibilitychange', onVisibilityChange);
-  }
+  activeInstances.add(instance);
 
   let io: IntersectionObserver | null = null;
   if (typeof IntersectionObserver !== 'undefined' && targets.container) {
@@ -238,11 +292,7 @@ export function createOrganicGlowController(
         const entry = entries[0];
         if (!entry) return;
         isVisible = entry.isIntersecting;
-        if (isVisible) {
-          startLoopIfNeeded();
-        } else {
-          stopLoop();
-        }
+        ensureSharedLoop();
       },
       { threshold: 0.02 }
     );
@@ -250,38 +300,42 @@ export function createOrganicGlowController(
   }
 
   const onMqlChange = () => {
-    startLoopIfNeeded();
+    renderStep(0.016, isReducedActive());
+    ensureSharedLoop();
   };
   mql?.addEventListener?.('change', onMqlChange);
 
-  renderStaticOrStep(0.016);
-  startLoopIfNeeded();
+  renderStep(0.016, isReducedActive());
+  ensureSharedLoop();
 
   return {
     setState(next: LuminousState) {
       currentState = next;
-      if (isReducedActive()) {
-        renderStaticOrStep(0.016);
+      if (isReducedActive() || paused || getPerformanceTier() === 'lite') {
+        renderStep(0.016, true);
       }
     },
     setReducedMotion(next: boolean) {
       reducedMotion = next;
-      startLoopIfNeeded();
+      renderStep(0.016, isReducedActive());
+      ensureSharedLoop();
+    },
+    setPaused(nextPaused: boolean) {
+      paused = nextPaused;
+      ensureSharedLoop();
     },
     setFlows(nextFlows: Array<HTMLElement | null>) {
       flows = nextFlows;
       if (nextFlows.some(Boolean)) {
-        renderStaticOrStep(0.016);
+        renderStep(0.016, isReducedActive());
       }
     },
     destroy() {
       isDestroyed = true;
-      stopLoop();
+      activeInstances.delete(instance);
       io?.disconnect();
-      if (typeof document !== 'undefined') {
-        document.removeEventListener('visibilitychange', onVisibilityChange);
-      }
       mql?.removeEventListener?.('change', onMqlChange);
+      ensureSharedLoop();
     },
   };
 }

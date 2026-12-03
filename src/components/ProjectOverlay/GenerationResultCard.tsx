@@ -8,6 +8,7 @@ import { LuminousFrame } from '../LuminousFrame/LuminousFrame';
 
 interface GenerationResultCardProps {
   asset: GeneratedAsset;
+  paused?: boolean;
   onCancel: () => void;
   onRetry: () => void;
   onMediaLoad?: () => void;
@@ -15,6 +16,7 @@ interface GenerationResultCardProps {
 
 export const GenerationResultCard: React.FC<GenerationResultCardProps> = ({
   asset,
+  paused = false,
   onCancel,
   onRetry,
   onMediaLoad,
@@ -36,6 +38,7 @@ export const GenerationResultCard: React.FC<GenerationResultCardProps> = ({
         variant="result"
         className="gen-result-card"
         showProcessingSurface
+        paused={paused}
         testId={`generation-frame-${asset.state}`}
       >
         <div className="gen-result-inner">

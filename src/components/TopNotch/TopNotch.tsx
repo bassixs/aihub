@@ -44,6 +44,8 @@ const GLOW_OPTIONS: Array<{ id: GlowVariant; label: string }> = [
   { id: 'vivid', label: 'Насыщенный' },
 ];
 
+const COLLAPSED_WIDTH = 114;
+
 function calcExpandedNotchWidth(): number {
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
   const maxAllowed = vw <= 380 ? vw - 16 : vw - 44;
@@ -89,8 +91,10 @@ export const TopNotch: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [topBarOpen, setTopBarOpen]);
 
-  const targetWidth = topBarOpen ? expandedWidth : pillHovered ? 122 : 114;
-  const targetRadius = topBarOpen ? 20 : 15;
+  // Чистый GPU FLIP для TopNotch: фиксированный layout-контейнер + анимация ТОЛЬКО transform: scaleX и translateX галтелей
+  const activeCollapsedWidth = pillHovered && !topBarOpen ? COLLAPSED_WIDTH + 8 : COLLAPSED_WIDTH;
+  const morphScaleX = topBarOpen ? 1 : activeCollapsedWidth / expandedWidth;
+  const filletShift = topBarOpen ? 0 : (expandedWidth - activeCollapsedWidth) / 2;
 
   return (
     <>
@@ -106,7 +110,7 @@ export const TopNotch: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={macTransition(reducedMotion, { duration: 0.24, ease: MAC_EASE })}
+            transition={macTransition(reducedMotion, { duration: 0.22, ease: MAC_EASE })}
             onClick={() => setTopBarOpen(false)}
             aria-hidden="true"
           />
@@ -114,22 +118,34 @@ export const TopNotch: React.FC = () => {
       </AnimatePresence>
 
       <header className="top-notch-wrapper">
-        <div className={`notch-unified-shell ${topBarOpen ? 'notch-unified-shell--open' : ''}`}>
-          <svg className="notch-fillet notch-fillet--left" viewBox="0 0 14 14" aria-hidden="true">
-            <path d="M0 0 H14 V14 C14 6 8 0 0 0 Z" fill="currentColor" />
-          </svg>
-
-          <motion.div
-            className="top-notch-morph"
-            data-testid="top-notch-morph"
+        <div
+          className={`notch-unified-shell ${topBarOpen ? 'notch-unified-shell--open' : ''}`}
+          style={{ width: expandedWidth }}
+        >
+          <motion.svg
+            className="notch-fillet notch-fillet--left"
+            viewBox="0 0 14 14"
+            aria-hidden="true"
             initial={false}
-            animate={{
-              width: targetWidth,
-              borderBottomLeftRadius: targetRadius,
-              borderBottomRightRadius: targetRadius,
-            }}
+            animate={{ x: filletShift }}
             transition={macTransition(reducedMotion, MAC_SPRING_NOTCH)}
           >
+            <path d="M0 0 H14 V14 C14 6 8 0 0 0 Z" fill="currentColor" />
+          </motion.svg>
+
+          <div className="top-notch-stage" style={{ width: expandedWidth }}>
+            {/* Масштабируемая GPU-подложка без перерасчёта CSS width/height */}
+            <motion.div
+              className="top-notch-morph"
+              data-testid="top-notch-morph"
+              style={{ width: expandedWidth, transformOrigin: 'top center' }}
+              initial={false}
+              animate={{
+                scaleX: morphScaleX,
+              }}
+              transition={macTransition(reducedMotion, MAC_SPRING_NOTCH)}
+            />
+
             <AnimatePresence mode="wait" initial={false}>
               {!topBarOpen ? (
                 <motion.button
@@ -204,11 +220,7 @@ export const TopNotch: React.FC = () => {
                     </motion.button>
                   </nav>
 
-                  <motion.div
-                    className="notch-body"
-                    layout={!reducedMotion}
-                    transition={macTransition(reducedMotion, MAC_SPRING_NOTCH)}
-                  >
+                  <div className="notch-body">
                     <AnimatePresence mode="wait" initial={false}>
                       {topBarSection === 'modes' && (
                         <motion.div
@@ -219,7 +231,7 @@ export const TopNotch: React.FC = () => {
                           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                          transition={macTransition(reducedMotion, { duration: 0.15, ease: MAC_EASE })}
+                          transition={macTransition(reducedMotion, { duration: 0.14, ease: MAC_EASE })}
                         >
                           {MODES.map(mode => {
                             const isActive = activeMode === mode.id;
@@ -263,7 +275,7 @@ export const TopNotch: React.FC = () => {
                           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                          transition={macTransition(reducedMotion, { duration: 0.15, ease: MAC_EASE })}
+                          transition={macTransition(reducedMotion, { duration: 0.14, ease: MAC_EASE })}
                         >
                           <div className="notch-stat-row">
                             <span>Текущий баланс</span>
@@ -283,7 +295,7 @@ export const TopNotch: React.FC = () => {
                           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                          transition={macTransition(reducedMotion, { duration: 0.15, ease: MAC_EASE })}
+                          transition={macTransition(reducedMotion, { duration: 0.14, ease: MAC_EASE })}
                         >
                           <div className="notch-setting-row">
                             <div>
@@ -390,7 +402,7 @@ export const TopNotch: React.FC = () => {
                           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                          transition={macTransition(reducedMotion, { duration: 0.15, ease: MAC_EASE })}
+                          transition={macTransition(reducedMotion, { duration: 0.14, ease: MAC_EASE })}
                         >
                           <div className="notch-stat-row">
                             <span>Профиль</span>
@@ -402,15 +414,22 @@ export const TopNotch: React.FC = () => {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </motion.div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
 
-          <svg className="notch-fillet notch-fillet--right" viewBox="0 0 14 14" aria-hidden="true">
+          <motion.svg
+            className="notch-fillet notch-fillet--right"
+            viewBox="0 0 14 14"
+            aria-hidden="true"
+            initial={false}
+            animate={{ x: -filletShift }}
+            transition={macTransition(reducedMotion, MAC_SPRING_NOTCH)}
+          >
             <path d="M14 0 H0 V14 C0 6 6 0 14 0 Z" fill="currentColor" />
-          </svg>
+          </motion.svg>
         </div>
       </header>
     </>

@@ -55,16 +55,27 @@ function computeWindowRect(): SpatialRect {
   return { left, top, width, height };
 }
 
-type SpatialAnimationPose = {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  borderRadius: number;
-  opacity: number;
-  scale: number;
+type FlipTransformPose = {
+  x: number;
   y: number;
+  scaleX: number;
+  scaleY: number;
+  opacity: number;
 };
+
+function computeFlipDelta(fromRect: SpatialRect, toRect: SpatialRect, opacity = 1): FlipTransformPose {
+  const fromCx = fromRect.left + fromRect.width / 2;
+  const fromCy = fromRect.top + fromRect.height / 2;
+  const toCx = toRect.left + toRect.width / 2;
+  const toCy = toRect.top + toRect.height / 2;
+  return {
+    x: fromCx - toCx,
+    y: fromCy - toCy,
+    scaleX: Math.max(0.08, fromRect.width / Math.max(1, toRect.width)),
+    scaleY: Math.max(0.08, fromRect.height / Math.max(1, toRect.height)),
+    opacity,
+  };
+}
 
 export const ProjectOverlay: React.FC = () => {
   const activeProjectId = useAppStore(s => s.activeProjectId);
@@ -89,8 +100,9 @@ export const ProjectOverlay: React.FC = () => {
 
   const [renderedProjectId, setRenderedProjectId] = useState<string | null>(activeProjectId);
   const [isClosing, setIsClosing] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(Boolean(activeProjectId));
   const [windowRect, setWindowRect] = useState<SpatialRect>(() => computeWindowRect());
-  const [closePose, setClosePose] = useState<SpatialAnimationPose | null>(null);
+  const [closeTransform, setCloseTransform] = useState<FlipTransformPose | null>(null);
   const [closeUseCardVeil, setCloseUseCardVeil] = useState(false);
 
   const [popoverOpen, setPopoverOpen] = useState(false);
@@ -109,19 +121,24 @@ export const ProjectOverlay: React.FC = () => {
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const closeFallbackTimerRef = useRef<number | null>(null);
 
+  const renderedProjectExists = renderedProjectId
+    ? projects.some(p => p.id === renderedProjectId)
+    : false;
+
   const finishCloseTransition = useCallback(() => {
     if (closeFallbackTimerRef.current !== null) {
       window.clearTimeout(closeFallbackTimerRef.current);
       closeFallbackTimerRef.current = null;
     }
     setIsClosing(false);
-    setClosePose(null);
+    setIsTransitioning(false);
+    setCloseTransform(null);
     setCloseUseCardVeil(false);
     setRenderedProjectId(null);
     clearSpatialTransition();
   }, [clearSpatialTransition]);
 
-  // Управление жизненным циклом открытия/закрытия с сохранением скорости при прерывании
+  // Жизненный цикл открытия/закрытия без зависимости от обновлений сообщений внутри проекта
   useLayoutEffect(() => {
     if (activeProjectId) {
       if (closeFallbackTimerRef.current !== null) {
@@ -131,55 +148,39 @@ export const ProjectOverlay: React.FC = () => {
       setWindowRect(computeWindowRect());
       setRenderedProjectId(activeProjectId);
       setIsClosing(false);
-      setClosePose(null);
+      setIsTransitioning(!reducedMotion);
+      setCloseTransform(null);
       setCloseUseCardVeil(false);
       return;
     }
 
     if (!renderedProjectId) return;
 
-    const targetStillExists = projects.some(p => p.id === renderedProjectId);
-    if (!targetStillExists || reducedMotion) {
+    if (!renderedProjectExists || reducedMotion) {
       finishCloseTransition();
       return;
     }
 
+    const curWindowRect = computeWindowRect();
+    setWindowRect(curWindowRect);
     const cardRect = getSpatialRect(`project-card-${renderedProjectId}`);
     if (cardRect) {
-      setClosePose({
-        left: cardRect.left,
-        top: cardRect.top,
-        width: cardRect.width,
-        height: cardRect.height,
-        borderRadius: 20,
-        opacity: 0.92,
-        scale: 1,
-        y: 0,
-      });
+      setCloseTransform(computeFlipDelta(cardRect, curWindowRect, 0.94));
       setCloseUseCardVeil(true);
     } else {
-      const cur = computeWindowRect();
-      setClosePose({
-        left: cur.left,
-        top: cur.top,
-        width: cur.width,
-        height: cur.height,
-        borderRadius: 28,
-        opacity: 0,
-        scale: 0.88,
-        y: 34,
-      });
+      setCloseTransform({ x: 0, y: 34, scaleX: 0.88, scaleY: 0.88, opacity: 0 });
       setCloseUseCardVeil(false);
     }
 
     setPopoverOpen(false);
     setConfirmDeleteOpen(false);
     setIsClosing(true);
+    setIsTransitioning(true);
 
     closeFallbackTimerRef.current = window.setTimeout(() => {
       finishCloseTransition();
-    }, 760);
-  }, [activeProjectId, renderedProjectId, projects, reducedMotion, finishCloseTransition]);
+    }, 680);
+  }, [activeProjectId, renderedProjectId, renderedProjectExists, reducedMotion, finishCloseTransition]);
 
   useEffect(() => {
     const onResize = () => setWindowRect(computeWindowRect());
@@ -349,41 +350,27 @@ export const ProjectOverlay: React.FC = () => {
   const canSend = draft.text.trim().length > 0 || draft.attachments.length > 0;
   const originRect = overlayOrigin?.rect;
 
-  const initialPose: SpatialAnimationPose =
+  // Настоящий FLIP: анимируем ТОЛЬКО compositor transform (x, y, scaleX, scaleY) и opacity при постоянном width/height
+  const initialFlip: FlipTransformPose =
     reducedMotion || !originRect
       ? {
-          left: windowRect.left,
-          top: windowRect.top,
-          width: windowRect.width,
-          height: windowRect.height,
-          borderRadius: 28,
-          opacity: reducedMotion ? 1 : 0,
-          scale: reducedMotion ? 1 : 0.94,
+          x: 0,
           y: reducedMotion ? 0 : 14,
+          scaleX: reducedMotion ? 1 : 0.94,
+          scaleY: reducedMotion ? 1 : 0.94,
+          opacity: reducedMotion ? 1 : 0,
         }
-      : {
-          left: originRect.left,
-          top: originRect.top,
-          width: originRect.width,
-          height: originRect.height,
-          borderRadius: overlayOrigin.borderRadius,
-          opacity: 1,
-          scale: 1,
-          y: 0,
-        };
+      : computeFlipDelta(originRect, windowRect, 1);
 
-  const openPose: SpatialAnimationPose = {
-    left: windowRect.left,
-    top: windowRect.top,
-    width: windowRect.width,
-    height: windowRect.height,
-    borderRadius: 28,
-    opacity: 1,
-    scale: 1,
+  const openFlip: FlipTransformPose = {
+    x: 0,
     y: 0,
+    scaleX: 1,
+    scaleY: 1,
+    opacity: 1,
   };
 
-  const animatePose = isClosing && closePose ? closePose : openPose;
+  const animateFlip = isClosing && closeTransform ? closeTransform : openFlip;
   const cardCoverUrl = overlayOrigin?.coverUrl ?? project.coverUrl;
   const showCardVeil = isClosing ? closeUseCardVeil : overlayOrigin?.source === 'card' && Boolean(originRect);
 
@@ -396,7 +383,7 @@ export const ProjectOverlay: React.FC = () => {
         className="project-overlay-scrim"
         initial={{ opacity: 0 }}
         animate={{ opacity: isClosing ? 0 : 1 }}
-        transition={macTransition(reducedMotion, { duration: 0.34, ease: MAC_EASE })}
+        transition={macTransition(reducedMotion, { duration: 0.28, ease: MAC_EASE })}
         onClick={() => {
           if (!isClosing) closeProject();
         }}
@@ -405,15 +392,24 @@ export const ProjectOverlay: React.FC = () => {
       <motion.div
         key={project.id}
         ref={overlayRef}
-        className="project-overlay-motion"
+        className={`project-overlay-motion ${isTransitioning ? 'project-overlay-motion--animating' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={`Проект: ${project.title}`}
         tabIndex={-1}
-        initial={initialPose}
-        animate={animatePose}
+        style={{
+          left: windowRect.left,
+          top: windowRect.top,
+          width: windowRect.width,
+          height: windowRect.height,
+          borderRadius: 28,
+          transformOrigin: 'center center',
+        }}
+        initial={initialFlip}
+        animate={animateFlip}
         transition={macTransition(reducedMotion, MAC_SPRING_SPATIAL_WINDOW)}
         onAnimationComplete={() => {
+          setIsTransitioning(false);
           if (isClosing) {
             finishCloseTransition();
           }
@@ -421,9 +417,10 @@ export const ProjectOverlay: React.FC = () => {
       >
         <LuminousFrame
           state={overlayGlowState}
-          radius="inherit"
+          radius="28px"
           variant="overlay"
           className="project-overlay-frame"
+          paused={isTransitioning}
           testId="project-overlay-frame"
         >
           <div className="project-overlay-surface" data-testid="project-overlay">
@@ -431,11 +428,11 @@ export const ProjectOverlay: React.FC = () => {
               <motion.div
                 className="overlay-card-veil"
                 aria-hidden="true"
-                initial={{ opacity: isClosing ? 0 : 1 }}
+                initial={{ opacity: isClosing ? 0 : 0.96 }}
                 animate={{ opacity: isClosing ? 0.96 : 0 }}
                 transition={macTransition(reducedMotion, {
-                  duration: isClosing ? 0.24 : 0.22,
-                  delay: isClosing ? 0.1 : 0,
+                  duration: isClosing ? 0.22 : 0.2,
+                  delay: isClosing ? 0.08 : 0,
                   ease: MAC_EASE,
                 })}
               >
@@ -446,11 +443,11 @@ export const ProjectOverlay: React.FC = () => {
 
             <motion.div
               className="overlay-inner-chrome"
-              initial={reducedMotion ? false : { opacity: originRect ? 0.25 : 0 }}
+              initial={reducedMotion ? false : { opacity: originRect ? 0.3 : 0 }}
               animate={{ opacity: isClosing ? 0 : 1 }}
               transition={macTransition(reducedMotion, {
-                duration: isClosing ? 0.16 : 0.28,
-                delay: isClosing ? 0 : 0.08,
+                duration: isClosing ? 0.14 : 0.24,
+                delay: isClosing ? 0 : 0.06,
                 ease: MAC_EASE,
               })}
             >
@@ -614,6 +611,7 @@ export const ProjectOverlay: React.FC = () => {
                         {msg.generation && (
                           <GenerationResultCard
                             asset={msg.generation}
+                            paused={isTransitioning}
                             onCancel={() => cancelGeneration(project.id, msg.generation!.id)}
                             onRetry={() => retryGeneration(project.id, msg.generation!.id)}
                             onMediaLoad={scrollToBottom}

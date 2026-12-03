@@ -12,7 +12,9 @@
     "test:e2e": "playwright test",
     "record:stage01.2": "node scripts/record-stage01.2.mjs",
     "record:stage01.3:before": "node scripts/record-stage01.3.mjs --phase before",
-    "record:stage01.3:after": "node scripts/record-stage01.3.mjs --phase after"
+    "record:stage01.3:after": "node scripts/record-stage01.3.mjs --phase after",
+    "profile:stage01.4:before": "node scripts/profile-stage01.4.mjs --phase before",
+    "profile:stage01.4:after": "node scripts/profile-stage01.4.mjs --phase after"
   },
   "engines": {
     "node": ">=20"

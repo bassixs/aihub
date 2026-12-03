@@ -1,0 +1,154 @@
+{
+  "generatedAt": "2026-12-03T11:43:02.612Z",
+  "phase": "after",
+  "cpu1x": {
+    "phase": "after",
+    "cpuRate": 1,
+    "headedGpu": true,
+    "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "overall20Cycles": {
+      "frames": 2136,
+      "fpsAvg": 55.7,
+      "avgMs": 17.96,
+      "p95Ms": 33.3,
+      "maxMs": 66.6,
+      "dropped20": 161,
+      "dropped33": 47
+    },
+    "cycles1to5": {
+      "frames": 568,
+      "fpsAvg": 53.3,
+      "avgMs": 18.75,
+      "p95Ms": 33.4,
+      "maxMs": 50,
+      "dropped20": 68,
+      "dropped33": 17
+    },
+    "cycles16to20": {
+      "frames": 588,
+      "fpsAvg": 57.5,
+      "avgMs": 17.4,
+      "p95Ms": 17.1,
+      "maxMs": 33.5,
+      "dropped20": 26,
+      "dropped33": 10
+    },
+    "longTasksCount": 0,
+    "longTasksMaxMs": 0,
+    "maxConcurrentRafs": 22,
+    "cdpLayoutCount": 162,
+    "cdpLayoutDurationMs": 62.9,
+    "cdpRecalcStyleCount": 2566,
+    "cdpRecalcStyleDurationMs": 1771.9,
+    "jsHeapStartMB": 20.45,
+    "jsHeapEndMB": 18.7,
+    "finalPerfTier": "high",
+    "traceCycles1to5Events": {
+      "FunctionCall": {
+        "count": 6125,
+        "totalMs": 900,
+        "maxMs": 37.56
+      },
+      "UpdateLayoutTree": {
+        "count": 624,
+        "totalMs": 411.5,
+        "maxMs": 2.07
+      },
+      "Commit": {
+        "count": 511,
+        "totalMs": 112.5,
+        "maxMs": 0.93
+      },
+      "RasterTask": {
+        "count": 3016,
+        "totalMs": 190.4,
+        "maxMs": 6.05
+      },
+      "Layout": {
+        "count": 41,
+        "totalMs": 21.2,
+        "maxMs": 6.97
+      },
+      "Paint": {
+        "count": 702,
+        "totalMs": 201.1,
+        "maxMs": 1.09
+      }
+    }
+  },
+  "cpu4x": {
+    "phase": "after",
+    "cpuRate": 4,
+    "headedGpu": true,
+    "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "overall20Cycles": {
+      "frames": 2255,
+      "fpsAvg": 50.7,
+      "avgMs": 19.71,
+      "p95Ms": 33.3,
+      "maxMs": 200.1,
+      "dropped20": 125,
+      "dropped33": 70
+    },
+    "cycles1to5": {
+      "frames": 621,
+      "fpsAvg": 50.2,
+      "avgMs": 19.91,
+      "p95Ms": 33.3,
+      "maxMs": 200.1,
+      "dropped20": 35,
+      "dropped33": 16
+    },
+    "cycles16to20": {
+      "frames": 606,
+      "fpsAvg": 50.6,
+      "avgMs": 19.75,
+      "p95Ms": 33.3,
+      "maxMs": 183.3,
+      "dropped20": 38,
+      "dropped33": 23
+    },
+    "longTasksCount": 44,
+    "longTasksMaxMs": 196,
+    "maxConcurrentRafs": 22,
+    "cdpLayoutCount": 184,
+    "cdpLayoutDurationMs": 216.3,
+    "cdpRecalcStyleCount": 2665,
+    "cdpRecalcStyleDurationMs": 4315.6,
+    "jsHeapStartMB": 20.21,
+    "jsHeapEndMB": 19.38,
+    "finalPerfTier": "balanced",
+    "traceCycles1to5Events": {
+      "FunctionCall": {
+        "count": 6478,
+        "totalMs": 3083.4,
+        "maxMs": 175.72
+      },
+      "UpdateLayoutTree": {
+        "count": 683,
+        "totalMs": 1004.1,
+        "maxMs": 4.99
+      },
+      "Commit": {
+        "count": 571,
+        "totalMs": 298,
+        "maxMs": 1.62
+      },
+      "RasterTask": {
+        "count": 3090,
+        "totalMs": 186.3,
+        "maxMs": 4.68
+      },
+      "Layout": {
+        "count": 50,
+        "totalMs": 78.2,
+        "maxMs": 27.03
+      },
+      "Paint": {
+        "count": 766,
+        "totalMs": 610.2,
+        "maxMs": 3.86
+      }
+    }
+  }
+}

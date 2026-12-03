@@ -10,15 +10,16 @@ export interface LuminousFrameProps {
   className?: string;
   children: React.ReactNode;
   showProcessingSurface?: boolean;
+  paused?: boolean;
   onMouseEnter?: React.MouseEventHandler<HTMLDivElement>;
   onMouseLeave?: React.MouseEventHandler<HTMLDivElement>;
   testId?: string;
 }
 
 /**
- * LuminousFrame 2.0 (Stage 01.3 — Unified Liquid Glass).
- * Единая природа жидкого оптического стекла для главного поля и карточки генерации:
- * 3 сверхшироких поля внешней ауры + 2 вуали кромки + плавная внутренняя среда при processing.
+ * LuminousFrame 2.0 (Stage 01.4 — Zero-Blur Liquid Glass).
+ * Использует готовые многоступенчатые радиальные градиенты (без затратных CSS filter: blur),
+ * единый общий rAF-планировщик и авто-паузу при скрытии/перекрытии/анимации окна.
  */
 export const LuminousFrame: React.FC<LuminousFrameProps> = ({
   state = 'idle',
@@ -27,6 +28,7 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
   className = '',
   children,
   showProcessingSurface = false,
+  paused = false,
   onMouseEnter,
   onMouseLeave,
   testId,
@@ -48,7 +50,8 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
         flows: flowRefs.current,
       },
       state,
-      reducedMotion
+      reducedMotion,
+      paused
     );
     controllerRef.current = controller;
     return () => {
@@ -65,6 +68,10 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
   useEffect(() => {
     controllerRef.current?.setReducedMotion(reducedMotion);
   }, [reducedMotion]);
+
+  useEffect(() => {
+    controllerRef.current?.setPaused(paused);
+  }, [paused]);
 
   const showSurface = showProcessingSurface && state === 'processing';
 
@@ -91,7 +98,7 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
       onMouseLeave={onMouseLeave}
     >
       <div className="luminous-ambient" aria-hidden="true">
-        {[0, 1, 2].map(idx => (
+        {[0, 1].map(idx => (
           <span
             key={idx}
             ref={el => {
@@ -103,15 +110,12 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
       </div>
 
       <span className="luminous-sheen-mask" aria-hidden="true">
-        {[0, 1].map(idx => (
-          <span
-            key={idx}
-            ref={el => {
-              causticRefs.current[idx] = el;
-            }}
-            className={`luminous-caustic luminous-caustic--${idx + 1}`}
-          />
-        ))}
+        <span
+          ref={el => {
+            causticRefs.current[0] = el;
+          }}
+          className="luminous-caustic luminous-caustic--1"
+        />
       </span>
 
       <div className="luminous-content">
@@ -121,12 +125,6 @@ export const LuminousFrame: React.FC<LuminousFrameProps> = ({
             <span
               ref={el => {
                 flowRefs.current[0] = el;
-              }}
-              className="luminous-processing-halo"
-            />
-            <span
-              ref={el => {
-                flowRefs.current[1] = el;
               }}
               className="luminous-processing-wave"
             />

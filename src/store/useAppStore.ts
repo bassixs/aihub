@@ -130,13 +130,9 @@ export interface AppStoreState {
   retryGeneration: (projectId: string, assetId: string, forcedOutcome?: AdapterOutcomeMode) => void;
 }
 
-export const useAppStore = create<AppStoreState>()(
+const createPersistedAppState = (setStorageWarning: (message: string | null) => void) =>
   persist(
-    (set, get) => {
-      registerStorageErrorHandler(message => {
-        set({ storageWarning: message });
-      });
-
+    (set, get): AppStoreState => {
       return {
         projects: [],
         activeProjectId: null,
@@ -164,7 +160,7 @@ export const useAppStore = create<AppStoreState>()(
         setGlowVariant: glowVariant => set({ glowVariant }),
         setAdapterOutcomeMode: adapterOutcomeMode => set({ adapterOutcomeMode }),
         setStepDelayMs: stepDelayMs => set({ stepDelayMs }),
-        dismissStorageWarning: () => set({ storageWarning: null }),
+        dismissStorageWarning: () => setStorageWarning(null),
 
         setProjectDraft: (projectId, draft) =>
           set(state => ({
@@ -492,5 +488,25 @@ export const useAppStore = create<AppStoreState>()(
         state.projects = normalized;
       },
     }
-  )
-);
+  );
+
+const initializeAppStore: ReturnType<typeof createPersistedAppState> = (set, get, api) => {
+  let initialStorageWarning: string | null = null;
+
+  // Use the setter outside persist so reporting or dismissing an error performs no storage write.
+  const setStorageWarning = (storageWarning: string | null) => {
+    const state = get();
+    if (!state) {
+      // Initial synchronous hydration can report a read error before Zustand has set its state.
+      initialStorageWarning = storageWarning;
+    } else if (state.storageWarning !== storageWarning) {
+      set({ storageWarning });
+    }
+  };
+
+  registerStorageErrorHandler(setStorageWarning);
+  const state = createPersistedAppState(setStorageWarning)(set, get, api);
+  return initialStorageWarning === null ? state : { ...state, storageWarning: initialStorageWarning };
+};
+
+export const useAppStore = create<AppStoreState>()(initializeAppStore);

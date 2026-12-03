@@ -1,0 +1,361 @@
+{
+  "revision": "4cd67b6ff08de1435a520285de505ef16c626e09",
+  "url": "http://127.0.0.1:5416/aihub/",
+  "environment": {
+    "os": "win32 10.0.19045",
+    "node": "v24.22.3",
+    "playwright": "1.65.2",
+    "chromium": "158.0.8127.89",
+    "headless": true,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "results": [
+    {
+      "task": "101",
+      "scenario": "QuotaExceededError",
+      "observation": {
+        "faultName": "QuotaExceededError",
+        "renameAttemptCount": 2442,
+        "attempts": 5983,
+        "stackErrors": [
+          "RangeError: Maximum call stack size exceeded"
+        ],
+        "warnings": [
+          "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+        ],
+        "renameCommittedInUi": false,
+        "panelResponds": true,
+        "savedWhileBlocked": "QA сохранённый проект",
+        "savedAfterReload": "QA правка после восстановления"
+      },
+      "checks": [
+        {
+          "name": "failed write attempted and last saved snapshot intact",
+          "pass": true
+        },
+        {
+          "name": "no recursion and at most one failed attempt per action",
+          "pass": false
+        },
+        {
+          "name": "accessible storage warning",
+          "pass": true
+        },
+        {
+          "name": "blocked edit is reflected in the UI and navigation responds",
+          "pass": false
+        },
+        {
+          "name": "next successful write persists across reload",
+          "pass": true
+        }
+      ],
+      "errors": [
+        "RangeError: Maximum call stack size exceeded"
+      ],
+      "blockedOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "task": "101",
+      "scenario": "SecurityError",
+      "observation": {
+        "faultName": "SecurityError",
+        "renameAttemptCount": 2690,
+        "attempts": 6332,
+        "stackErrors": [
+          "RangeError: Maximum call stack size exceeded"
+        ],
+        "warnings": [
+          "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+        ],
+        "renameCommittedInUi": false,
+        "panelResponds": true,
+        "savedWhileBlocked": "QA сохранённый проект",
+        "savedAfterReload": "QA правка после восстановления"
+      },
+      "checks": [
+        {
+          "name": "failed write attempted and last saved snapshot intact",
+          "pass": true
+        },
+        {
+          "name": "no recursion and at most one failed attempt per action",
+          "pass": false
+        },
+        {
+          "name": "accessible storage warning",
+          "pass": true
+        },
+        {
+          "name": "blocked edit is reflected in the UI and navigation responds",
+          "pass": false
+        },
+        {
+          "name": "next successful write persists across reload",
+          "pass": true
+        }
+      ],
+      "errors": [
+        "RangeError: Maximum call stack size exceeded"
+      ],
+      "blockedOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "task": "102",
+      "scenario": "stale-tab",
+      "observation": {
+        "baseline": {
+          "tabs-base": "QA исходный проект"
+        },
+        "beforeClick": {
+          "prj_mx7vkpxb_trry9": "QA проект из вкладки A",
+          "tabs-base": "QA исходный проект"
+        },
+        "afterClick": {
+          "tabs-base": "QA исходный проект"
+        },
+        "afterReload": {
+          "a": false,
+          "b": false
+        },
+        "createdId": "prj_mx7vkpxb_trry9"
+      },
+      "checks": [
+        {
+          "name": "ephemeral UI preserves both project records",
+          "pass": false
+        },
+        {
+          "name": "new project visible in both reloaded tabs",
+          "pass": false
+        }
+      ],
+      "errors": [],
+      "blockedOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "task": "102",
+      "scenario": "concurrent-edits-and-delete",
+      "observation": {
+        "afterEdits": {
+          "tabs-left": "QA проект A",
+          "tabs-right": "QA правка B"
+        },
+        "afterDelete": {
+          "tabs-right": "QA проект B"
+        },
+        "afterNextWrite": {
+          "tabs-left": "QA проект A",
+          "tabs-right": "QA повторная правка B"
+        },
+        "deletedVisible": {
+          "a": true,
+          "b": true
+        }
+      },
+      "checks": [
+        {
+          "name": "both edits to different projects survive",
+          "pass": false
+        },
+        {
+          "name": "delete preserves the other project edit",
+          "pass": false
+        },
+        {
+          "name": "subsequent edit persists and does not resurrect deleted project",
+          "pass": false
+        }
+      ],
+      "errors": [],
+      "blockedOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "task": "103",
+      "scenario": "aihub-core-1/send",
+      "observation": {
+        "modelIdUnderTest": "aihub-core-1",
+        "action": "send",
+        "originalProjectModelId": "aihub-core-1",
+        "originalHistoryModelId": "aihub-core-1",
+        "projectIdAfter": "aihub-core-1",
+        "restoredModelId": "aihub-core-1",
+        "historicalNameVisible": true,
+        "generated": [
+          {
+            "modelId": "nova-core-1",
+            "prompt": "QA сохранённый черновик",
+            "attachments": [
+              "qa-p1-blob"
+            ],
+            "isDemoAdapter": true,
+            "state": "success"
+          }
+        ],
+        "warnings": [],
+        "submissions": []
+      },
+      "checks": [
+        {
+          "name": "historical project and messages survive reload",
+          "pass": true
+        },
+        {
+          "name": "legacy action routes to Nova Core with the original prompt and Blob reference",
+          "pass": true
+        },
+        {
+          "name": "no browser exceptions",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "blockedOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "task": "103",
+      "scenario": "aihub-core-1/retry",
+      "observation": {
+        "modelIdUnderTest": "aihub-core-1",
+        "action": "retry",
+        "originalProjectModelId": "aihub-core-1",
+        "originalHistoryModelId": "aihub-core-1",
+        "projectIdAfter": "aihub-core-1",
+        "restoredModelId": "aihub-core-1",
+        "historicalNameVisible": true,
+        "generated": [
+          {
+            "modelId": "nova-core-1",
+            "prompt": "QA исходный запрос",
+            "attachments": [
+              "qa-p1-blob"
+            ],
+            "isDemoAdapter": true,
+            "state": "success"
+          }
+        ],
+        "warnings": [],
+        "submissions": []
+      },
+      "checks": [
+        {
+          "name": "historical project and messages survive reload",
+          "pass": true
+        },
+        {
+          "name": "legacy action routes to Nova Core with the original prompt and Blob reference",
+          "pass": true
+        },
+        {
+          "name": "no browser exceptions",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "blockedOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "task": "103",
+      "scenario": "qa-unknown-model-401/send",
+      "observation": {
+        "modelIdUnderTest": "qa-unknown-model-401",
+        "action": "send",
+        "originalProjectModelId": "qa-unknown-model-401",
+        "originalHistoryModelId": "qa-unknown-model-401",
+        "projectIdAfter": "qa-unknown-model-401",
+        "restoredModelId": "qa-unknown-model-401",
+        "historicalNameVisible": true,
+        "generated": [
+          {
+            "modelId": "nova-core-1",
+            "prompt": "QA сохранённый черновик",
+            "attachments": [
+              "qa-p1-blob"
+            ],
+            "isDemoAdapter": true,
+            "state": "processing"
+          }
+        ],
+        "warnings": [],
+        "submissions": []
+      },
+      "checks": [
+        {
+          "name": "historical project and messages survive reload",
+          "pass": true
+        },
+        {
+          "name": "unknown ID is rejected explicitly without generation or request",
+          "pass": false
+        },
+        {
+          "name": "no browser exceptions",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "blockedOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "task": "103",
+      "scenario": "qa-unknown-model-401/retry",
+      "observation": {
+        "modelIdUnderTest": "qa-unknown-model-401",
+        "action": "retry",
+        "originalProjectModelId": "nova-core-1",
+        "originalHistoryModelId": "qa-unknown-model-401",
+        "projectIdAfter": "nova-core-1",
+        "restoredModelId": "nova-core-1",
+        "historicalNameVisible": true,
+        "generated": [
+          {
+            "modelId": "nova-core-1",
+            "prompt": "QA исходный запрос",
+            "attachments": [
+              "qa-p1-blob"
+            ],
+            "isDemoAdapter": true,
+            "state": "processing"
+          }
+        ],
+        "warnings": [],
+        "submissions": []
+      },
+      "checks": [
+        {
+          "name": "historical project and messages survive reload",
+          "pass": true
+        },
+        {
+          "name": "unknown ID is rejected explicitly without generation or request",
+          "pass": false
+        },
+        {
+          "name": "no browser exceptions",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "blockedOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ]
+}

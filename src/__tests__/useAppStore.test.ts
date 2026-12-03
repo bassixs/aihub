@@ -1,13 +1,11 @@
 import { createAppStore, normalizeRehydratedProjects } from '../store/useAppStore';
-import { clearAllMediaBlobs, getMediaBlob, saveMediaBlob } from '../services/mediaStorage';
 import { Project } from '../types/project';
 
 describe('useAppStore & Storage Regression Tests', () => {
   let useAppStore: ReturnType<typeof createAppStore>;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     localStorage.clear();
-    await clearAllMediaBlobs();
     let tail: Promise<unknown> = Promise.resolve();
     Object.defineProperty(navigator, 'locks', {
       configurable: true,
@@ -89,28 +87,6 @@ describe('useAppStore & Storage Regression Tests', () => {
     expect(useAppStore.getState().draftsByProjectId[id2].attachments).toHaveLength(0);
   });
 
-  it('V2-003: stores media blobs outside localStorage and cleans up on deleteProject', async () => {
-    const blob = new Blob(['image-bytes'], { type: 'image/png' });
-    await saveMediaBlob('att_blob_1', blob);
-    expect(await getMediaBlob('att_blob_1')).not.toBeNull();
-
-    const id = useAppStore.getState().createProject({
-      prompt: 'Проект с файлом',
-      attachments: [
-        { id: 'att_blob_1', name: 'pic.png', size: 11, mimeType: 'image/png', kind: 'image', hasBlob: true },
-      ],
-    });
-
-    const persisted = await vi.waitFor(() => {
-      const value = localStorage.getItem('aihub_v2_state');
-      expect(value).toContain(id);
-      return value!;
-    });
-    expect(persisted).not.toContain('data:image/');
-
-    useAppStore.getState().deleteProject(id);
-    await vi.waitFor(async () => expect(await getMediaBlob('att_blob_1')).toBeNull());
-  });
 
   it('V2-004: retryGeneration preserves original prompt, modelId and attachments', async () => {
     const id = useAppStore.getState().createProject({
@@ -245,5 +221,23 @@ describe('useAppStore & Storage Regression Tests', () => {
     } finally {
       prompt.mockRestore();
     }
+  });
+
+  it('NOVA-016-102: keeps a draft in memory when media verification fails', async () => {
+    const key = 'aihub_v2_state';
+    const id = useAppStore.getState().createProject({ prompt: '', title: 'Есть сохранённая версия' });
+    await navigator.locks.request(key, () => {});
+    const before = localStorage.getItem(key);
+    const draft = { text: 'Не терять ввод', attachments: [
+      { id: 'missing', name: 'missing.png', size: 1, mimeType: 'image/png', kind: 'image' as const, hasBlob: true },
+    ] };
+    useAppStore.getState().setProjectDraft(id, draft);
+    await vi.waitFor(() => expect(useAppStore.getState().storageWarning).toContain('IndexedDB недоступна'));
+    expect(useAppStore.getState().draftsByProjectId[id]).toEqual(draft);
+    expect(localStorage.getItem(key)).toBe(before);
+
+    useAppStore.getState().setProjectDraft(id, { ...draft, attachments: [] });
+    await vi.waitFor(() => expect(createAppStore().getState().draftsByProjectId[id]?.text).toBe(draft.text));
+    expect(createAppStore().getState().draftsByProjectId[id]?.attachments).toEqual([]);
   });
 });

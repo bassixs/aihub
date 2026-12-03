@@ -12,8 +12,8 @@ const BASE = import.meta.env.BASE_URL;
 
 export const AI_MODELS: ModelOption[] = [
   {
-    id: 'aihub-core-1',
-    name: 'AIHub Core 1.0',
+    id: 'nova-core-1',
+    name: 'Nova Core 1.0',
     category: 'orchestrator',
     description: 'Замысел, сценарий и оркестрация генераций',
     iconPath: `${BASE}assets/favicon.svg`,
@@ -72,7 +72,7 @@ export const AI_MODELS: ModelOption[] = [
 export const TIER_CAPABILITIES: TierCapability[] = [
   {
     id: 'core',
-    title: 'AIHub Core 1.0',
+    title: 'Nova Core 1.0',
     description: 'Замысел, сценарий и постановка сцен (в прототипе — тестовый адаптер)',
     availableIn: ['lite', 'ultra'],
     icon: 'brain',

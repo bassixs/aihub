@@ -25,7 +25,7 @@ export const QUICK_ACTIONS: QuickActionItem[] = [
     id: 'cartoon',
     label: 'Создать мультфильм',
     seedPrompt: 'Анимационная сцена: маленький робот находит светящийся кристалл',
-    defaultModelId: 'aihub-core-1',
+    defaultModelId: 'nova-core-1',
   },
   {
     id: 'image',

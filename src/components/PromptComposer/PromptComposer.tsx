@@ -93,7 +93,7 @@ export const PromptComposer: React.FC = () => {
     createProject({
       prompt: prompt.trim() || 'Работа с прикреплёнными материалами',
       attachments,
-      modelId: 'aihub-core-1',
+      modelId: 'nova-core-1',
     });
     setPrompt('');
     setAttachments([]);

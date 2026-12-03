@@ -1065,8 +1065,9 @@ button:focus-visible,
   pointer-events: auto;
 }
 
-.project-overlay-layer--closing {
-  pointer-events: none;
+.project-overlay-layer--closing,
+.project-overlay-layer--closing * {
+  pointer-events: none !important;
 }
 
 .project-overlay-scrim {

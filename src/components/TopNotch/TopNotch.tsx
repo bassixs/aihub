@@ -396,7 +396,7 @@ export const TopNotch: React.FC = () => {
               aria-label="Открыть верхнюю панель навигации"
               onClick={() => setTopBarOpen(true)}
             >
-              <span>AIHub One</span>
+              <span>Nova One</span>
             </button>
 
             {isPanelMounted && (
@@ -406,7 +406,7 @@ export const TopNotch: React.FC = () => {
                 style={{ width: expandedWidth }}
                 role="dialog"
                 aria-modal={topBarOpen}
-                aria-label="Верхняя панель AIHub One"
+                aria-label="Верхняя панель Nova One"
                 data-testid="top-notch-panel"
                 tabIndex={-1}
               >

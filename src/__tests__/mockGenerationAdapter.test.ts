@@ -7,7 +7,7 @@ describe('mockGenerationAdapter', () => {
 
     const result = await runMockGeneration({
       prompt: 'Фуджи на рассвете',
-      modelName: 'AIHub Core 1.0',
+      modelName: 'Nova Core 1.0',
       attachments: [
         { id: 'att_1', name: 'ref.png', size: 1024, mimeType: 'image/png', kind: 'image' },
       ],
@@ -29,7 +29,7 @@ describe('mockGenerationAdapter', () => {
     await expect(
       runMockGeneration({
         prompt: 'Тест ошибки',
-        modelName: 'AIHub Core 1.0',
+        modelName: 'Nova Core 1.0',
         outcomeMode: 'error',
         signal: controller.signal,
         stepDelayMs: 5,
@@ -45,7 +45,7 @@ describe('mockGenerationAdapter', () => {
     await expect(
       runMockGeneration({
         prompt: 'Тест отмены',
-        modelName: 'AIHub Core 1.0',
+        modelName: 'Nova Core 1.0',
         outcomeMode: 'success',
         signal: controller.signal,
         stepDelayMs: 40,

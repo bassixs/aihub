@@ -28,14 +28,14 @@ describe('TopNotch — Stage 01.5 Notch Polish & Motion Stability', () => {
     resetPerformanceGovernor();
   });
 
-  it('removes top horizontal hairline bar and renders compact rounded central pill with AIHub One', () => {
+  it('removes top horizontal hairline bar and renders compact rounded central pill with Nova One', () => {
     const { container } = render(<TopNotch />);
 
     expect(container.querySelector('.top-edge-hairline')).not.toBeInTheDocument();
 
     const trigger = screen.getByTestId('top-notch-trigger');
     expect(trigger).toBeInTheDocument();
-    expect(trigger).toHaveTextContent('AIHub One');
+    expect(trigger).toHaveTextContent('Nova One');
     expect(trigger).not.toHaveClass('top-notch-pill--hidden');
     expect(screen.queryByTestId('top-notch-panel')).not.toBeInTheDocument();
 
@@ -117,7 +117,7 @@ describe('TopNotch — Stage 01.5 Notch Polish & Motion Stability', () => {
     expect(screen.getByTestId('project-overlay')).toBeInTheDocument();
   });
 
-  it('maintains collapsed size and AIHub One label across high, balanced, lite tiers and reduced-motion', async () => {
+  it('maintains collapsed size and Nova One label across high, balanced, lite tiers and reduced-motion', async () => {
     const user = userEvent.setup();
     const { container } = render(<App />);
 
@@ -140,7 +140,7 @@ describe('TopNotch — Stage 01.5 Notch Polish & Motion Stability', () => {
       expect(stage?.style.width).toBe('134px');
       expect(stage?.style.height).toBe('28px');
       expect(screen.getByTestId('top-notch-trigger')).not.toHaveClass('top-notch-pill--hidden');
-      expect(screen.getByTestId('top-notch-trigger')).toHaveTextContent('AIHub One');
+      expect(screen.getByTestId('top-notch-trigger')).toHaveTextContent('Nova One');
 
       // Возвращаем обычный режим анимации для следующего цикла
       await user.click(screen.getByTestId('top-notch-trigger'));

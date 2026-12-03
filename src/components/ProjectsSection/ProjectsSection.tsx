@@ -191,7 +191,7 @@ export const ProjectsSection: React.FC = () => {
 
                     <div className="project-card-top">
                       <span />
-                      <span className="project-card-brand">AIHub</span>
+                      <span className="project-card-brand">Nova</span>
                     </div>
 
                     <div className="project-card-bottom">

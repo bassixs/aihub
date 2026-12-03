@@ -592,7 +592,7 @@ export const ProjectOverlay: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={macTransition(reducedMotion, MAC_SPRING_MICRO)}
                   >
-                    <span className="chat-author">{msg.role === 'user' ? 'Вы' : 'AIHub One'}</span>
+                    <span className="chat-author">{msg.role === 'user' ? 'Вы' : 'Nova One'}</span>
 
                     {msg.role === 'user' ? (
                       <div className="chat-bubble-user">

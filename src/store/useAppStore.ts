@@ -182,7 +182,7 @@ export const useAppStore = create<AppStoreState>()(
             return { draftsByProjectId: next };
           }),
 
-        createProject: ({ prompt, attachments = [], modelId = 'aihub-core-1', actionTag, title }) => {
+        createProject: ({ prompt, attachments = [], modelId = 'nova-core-1', actionTag, title }) => {
           const id = makeId('prj');
           const now = Date.now();
           const project: Project = {

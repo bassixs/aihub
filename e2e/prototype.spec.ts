@@ -284,7 +284,7 @@ async function assertCollapsedNotchSettled(page: Page) {
   await expect(page.getByTestId('top-notch-panel')).toHaveCount(0);
   const trigger = page.getByTestId('top-notch-trigger');
   await expect(trigger).toBeVisible();
-  await expect(trigger).toHaveText('AIHub One');
+  await expect(trigger).toHaveText('Nova One');
   const styles = await trigger.evaluate(el => {
     const cs = getComputedStyle(el);
     return { opacity: cs.opacity, visibility: cs.visibility };

@@ -30,7 +30,9 @@ export async function faultSnapshotWrite(page: Page, fault: 'QuotaExceededError'
   await page.evaluate(fault => {
     const original = IDBObjectStore.prototype.put;
     const counters = { attempts: 0, requestsSucceeded: 0, committed: 0, aborted: 0 };
+    let active = true;
     Reflect.set(window, 'snapshotFault', counters);
+    Reflect.set(window, 'resumeSnapshotWrite', () => { active = false; });
     Reflect.set(window, 'restoreSnapshotWrite', () => { IDBObjectStore.prototype.put = original; });
     IDBObjectStore.prototype.put = function (...args) {
       if (this.name !== 'projectSnapshots') return original.apply(this, args);
@@ -38,11 +40,12 @@ export async function faultSnapshotWrite(page: Page, fault: 'QuotaExceededError'
       const tx = this.transaction;
       tx.addEventListener('complete', () => counters.committed++);
       tx.addEventListener('abort', () => counters.aborted++);
-      if (fault !== 'after-success') throw new DOMException('Synthetic storage failure', fault);
+      const injectFault = active;
+      if (injectFault && fault !== 'after-success') throw new DOMException('Synthetic storage failure', fault);
       const put = original.apply(this, args);
       put.addEventListener('success', () => {
         counters.requestsSucceeded++;
-        tx.abort();
+        if (injectFault) tx.abort();
       });
       return put;
     };

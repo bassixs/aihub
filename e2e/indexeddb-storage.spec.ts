@@ -217,38 +217,87 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await page.setViewportSize(viewport);
       if (fault === 'damaged') {
         await seed(page, { damaged: true });
+        await page.addInitScript(() => {
+          const add = IDBObjectStore.prototype.add;
+          let attempts = 0;
+          Reflect.set(window, 'importAttempts', () => attempts);
+          IDBObjectStore.prototype.add = function (...args) {
+            if (this.name === 'projectSnapshots') attempts++;
+            return add.apply(this, args);
+          };
+        });
+        const importAttempts = () => page.evaluate(() => Reflect.get(window, 'importAttempts')() as number);
         await page.goto('./');
         await expect(warning(page)).toContainText('Не удалось прочитать прежние проекты');
+        expect(await importAttempts()).toBe(0);
         expect(await savedSnapshot(page)).toBeUndefined();
         expect(await raw(page)).toBe('{"state":');
         await warning(page).getByRole('button', { name: 'Скрыть предупреждение' }).click();
         await expect(warning(page)).toHaveCount(0);
+        expect(await importAttempts()).toBe(0);
         expect(await savedSnapshot(page)).toBeUndefined();
         expect(await raw(page)).toBe('{"state":');
+
+        await page.evaluate(({ key, legacy }) => localStorage.setItem(key, JSON.stringify(legacy)), { key, legacy });
+        await page.getByRole('button', { name: 'Повторить загрузку проектов' }).click();
+        await expect(card(page)).toContainText(legacy.state.projects[0].title);
+        expect(await importAttempts()).toBe(1);
+        expect(await savedSnapshot(page)).toEqual(legacy);
+        await expect(warning(page)).toHaveCount(0);
       } else {
         await seedWithoutAttachment(page);
         await load(page);
         await open(page);
         const original = await savedSnapshot(page);
         const originalRaw = await raw(page);
+        const faultMessage = fault === 'QuotaExceededError' ? 'Превышен лимит' : 'доступ к хранилищу ограничен';
+        const editedTitle = 'Правка при отказе';
+        const pendingDraft = 'Черновик, введённый при отказе';
         await faultSnapshotWrite(page, fault);
-        await rename(page, 'Правка при отказе');
-        await expect(warning(page)).toContainText(fault === 'QuotaExceededError' ? 'Превышен лимит' : 'доступ к хранилищу ограничен');
+        await rename(page, editedTitle);
+        await expect(warning(page)).toContainText(faultMessage);
         expect(await counters(page)).toEqual({ attempts: 1, requestsSucceeded: 0, committed: 0, aborted: 1 });
         expect(await savedSnapshot(page)).toEqual(original);
-        await expect(title(page)).toHaveText('Правка при отказе');
+        await expect(title(page)).toHaveText(editedTitle);
         await warning(page).getByRole('button', { name: 'Скрыть предупреждение' }).click();
         await expect(warning(page)).toHaveCount(0);
         expect((await counters(page)).attempts).toBe(1);
-        await page.evaluate(() => Reflect.get(window, 'restoreSnapshotWrite')());
-        await draft(page).fill('Черновик после восстановления');
-        await expect.poll(async () => (await savedSnapshot(page))?.state.draftsByProjectId[id]?.text)
-          .toBe('Черновик после восстановления');
+
+        await draft(page).fill(pendingDraft);
+        await expect(warning(page)).toContainText(faultMessage);
+        expect(await counters(page)).toEqual({ attempts: 2, requestsSucceeded: 0, committed: 0, aborted: 2 });
+        expect(await savedSnapshot(page)).toEqual(original);
+        await expect(title(page)).toHaveText(editedTitle);
+        await expect(draft(page)).toHaveValue(pendingDraft);
+        await warning(page).getByRole('button', { name: 'Скрыть предупреждение' }).click();
+        await expect(warning(page)).toHaveCount(0);
+        expect((await counters(page)).attempts).toBe(2);
+
+        // A separate persisted setting triggers the next save without re-entering either edit.
+        await page.evaluate(() => Reflect.get(window, 'resumeSnapshotWrite')());
+        await page.getByTestId('top-notch-trigger').press('Enter');
+        await page.getByTestId('notch-tab-settings').press('Enter');
+        await page.getByTestId('glow-variant-soft').press('Enter');
+        await expect.poll(() => counters(page)).toEqual({ attempts: 3, requestsSucceeded: 1, committed: 1, aborted: 2 });
+        const recovered = await savedSnapshot(page);
+        expect(recovered).toMatchObject({
+          revision: 8,
+          state: {
+            projects: [{ id, title: editedTitle }],
+            draftsByProjectId: { [id]: { text: pendingDraft, attachments: [] } },
+            glowVariant: 'soft',
+          },
+        });
+        expect(recovered).not.toHaveProperty('storageWarning');
+        expect(recovered?.state).not.toHaveProperty('storageWarning');
         expect(await raw(page)).toBe(originalRaw);
-        await load(page);
-        await open(page);
-        await expect(title(page)).toHaveText('Правка при отказе');
-        await expect(draft(page)).toHaveValue('Черновик после восстановления');
+        const fresh = await page.context().newPage();
+        await fresh.setViewportSize(viewport);
+        await load(fresh);
+        await open(fresh);
+        await expect(title(fresh)).toHaveText(editedTitle);
+        await expect(draft(fresh)).toHaveValue(pendingDraft);
+        await expect(warning(fresh)).toHaveCount(0);
       }
       expect(errors).toEqual([]);
     });

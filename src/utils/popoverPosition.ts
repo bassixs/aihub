@@ -3,6 +3,8 @@ export interface PopoverLayout {
   left: number;
   maxHeight: number;
   width: number;
+  placement: 'bottom' | 'top';
+  transformOrigin: string;
 }
 
 export interface CalcPopoverOptions {
@@ -15,8 +17,8 @@ export interface CalcPopoverOptions {
 }
 
 /**
- * Рассчитывает безопасную позицию портальной всплывающей панели с учётом границ экрана,
- * автоматически переворачивая вверх/вниз и ограничивая maxHeight.
+ * Рассчитывает безопасную позицию портальной всплывающей панели с учётом границ экрана
+ * и точку раскрытия (transformOrigin), чтобы панель визуально «вырастала» из триггера.
  */
 export function calcPopoverPosition({
   anchorRect,
@@ -39,8 +41,10 @@ export function calcPopoverPosition({
 
   let top = anchorRect.bottom + gap;
   let maxHeight = Math.max(180, spaceBelow);
+  let placement: 'bottom' | 'top' = 'bottom';
 
   if (spaceBelow < Math.min(estimatedHeight, 280) && spaceAbove > spaceBelow) {
+    placement = 'top';
     maxHeight = Math.max(180, spaceAbove);
     const usedHeight = Math.min(estimatedHeight, maxHeight);
     top = Math.max(margin, anchorRect.top - gap - usedHeight);
@@ -49,5 +53,16 @@ export function calcPopoverPosition({
     top = Math.max(margin, top);
   }
 
-  return { top, left, maxHeight, width };
+  const anchorCenterX = anchorRect.left + anchorRect.width / 2 - left;
+  const clampedOriginX = Math.round(Math.max(18, Math.min(anchorCenterX, width - 18)));
+  const originY = placement === 'bottom' ? '0px' : '100%';
+
+  return {
+    top,
+    left,
+    maxHeight,
+    width,
+    placement,
+    transformOrigin: `${clampedOriginX}px ${originY}`,
+  };
 }

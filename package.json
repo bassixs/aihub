@@ -9,7 +9,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "record:stage01.2": "node scripts/record-stage01.2.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -1,7 +1,10 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { Clapperboard, FileAudio, Image as ImageIcon, X } from 'lucide-react';
 import { useMediaPreviewUrl } from '../../hooks/useMediaPreviewUrl';
+import { useAppStore } from '../../store/useAppStore';
 import { MediaAttachment } from '../../types/project';
+import { MAC_SPRING_MICRO, MAC_SPRING_PRESS, macTransition } from '../../utils/motion';
 
 interface AttachmentChipProps {
   attachment: MediaAttachment;
@@ -10,9 +13,18 @@ interface AttachmentChipProps {
 
 export const AttachmentChip: React.FC<AttachmentChipProps> = ({ attachment, onRemove }) => {
   const previewUrl = useMediaPreviewUrl(attachment);
+  const reducedMotion = useAppStore(s => s.reducedMotion);
 
   return (
-    <span className="attachment-chip" data-testid={`attachment-chip-${attachment.id}`}>
+    <motion.span
+      layout={!reducedMotion}
+      className="attachment-chip"
+      data-testid={`attachment-chip-${attachment.id}`}
+      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88, y: 4 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.86 }}
+      transition={macTransition(reducedMotion, MAC_SPRING_MICRO)}
+    >
       {previewUrl ? (
         <img src={previewUrl} alt={attachment.name} className="attachment-thumb" />
       ) : (
@@ -30,15 +42,18 @@ export const AttachmentChip: React.FC<AttachmentChipProps> = ({ attachment, onRe
         {attachment.name}
       </span>
       {onRemove && (
-        <button
+        <motion.button
           type="button"
           className="attachment-remove"
           aria-label={`Удалить ${attachment.name}`}
+          whileHover={reducedMotion ? undefined : { scale: 1.08 }}
+          whileTap={reducedMotion ? undefined : { scale: 0.9 }}
+          transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
           onClick={onRemove}
         >
           <X size={12} />
-        </button>
+        </motion.button>
       )}
-    </span>
+    </motion.span>
   );
 };

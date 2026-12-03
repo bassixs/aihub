@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle } from 'lucide-react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAppStore } from '../../store/useAppStore';
+import { MAC_EASE, MAC_SPRING_POPOVER, macTransition } from '../../utils/motion';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -52,7 +53,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reducedMotion ? 0.05 : 0.16 }}
+          transition={macTransition(reducedMotion, { duration: 0.18, ease: MAC_EASE })}
           onClick={e => {
             if (e.target === e.currentTarget) onCancel();
           }}
@@ -65,10 +66,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             aria-labelledby="confirm-dialog-title"
             data-testid="confirm-dialog"
             tabIndex={-1}
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.93, y: 6 }}
             animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: reducedMotion ? 0.05 : 0.18, ease: [0.22, 1, 0.36, 1] }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 4 }}
+            transition={macTransition(reducedMotion, MAC_SPRING_POPOVER)}
           >
             <div className="confirm-head">
               <span className="confirm-icon" aria-hidden="true">

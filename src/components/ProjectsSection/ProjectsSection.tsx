@@ -1,14 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, MoreHorizontal, Pencil, Search, Trash2 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { Project } from '../../types/project';
+import {
+  MAC_EASE,
+  MAC_SPRING_MICRO,
+  MAC_SPRING_POPOVER,
+  MAC_SPRING_PRESS,
+  macTransition,
+} from '../../utils/motion';
 import { calcPopoverPosition, PopoverLayout } from '../../utils/popoverPosition';
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog';
 
 export const ProjectsSection: React.FC = () => {
   const projects = useAppStore(s => s.projects);
   const searchQuery = useAppStore(s => s.searchQuery);
+  const reducedMotion = useAppStore(s => s.reducedMotion);
   const setSearchQuery = useAppStore(s => s.setSearchQuery);
   const openProject = useAppStore(s => s.openProject);
   const renameProject = useAppStore(s => s.renameProject);
@@ -39,7 +48,10 @@ export const ProjectsSection: React.FC = () => {
     };
     const onPointerDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      if (!target?.closest('[data-project-menu-portal]') && !target?.closest('[data-testid="project-menu-btn"]')) {
+      if (
+        !target?.closest('[data-project-menu-portal]') &&
+        !target?.closest('[data-testid="project-menu-btn"]')
+      ) {
         setMenuState(null);
       }
     };
@@ -92,7 +104,14 @@ export const ProjectsSection: React.FC = () => {
   };
 
   return (
-    <section className="projects-section" aria-label="Мои проекты" data-testid="projects-section">
+    <motion.section
+      className="projects-section"
+      aria-label="Мои проекты"
+      data-testid="projects-section"
+      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={macTransition(reducedMotion, { duration: 0.28, ease: MAC_EASE })}
+    >
       <div className="projects-header">
         <h2>Мои проекты</h2>
         <span className="projects-count" data-testid="projects-count">
@@ -123,147 +142,186 @@ export const ProjectsSection: React.FC = () => {
         </p>
       ) : (
         <div className="projects-grid">
-          {filtered.map(project => {
-            const isRenaming = renamingId === project.id;
-            const isMenuOpen = menuState?.project.id === project.id;
+          <AnimatePresence mode="popLayout" initial={false}>
+            {filtered.map((project, index) => {
+              const isRenaming = renamingId === project.id;
+              const isMenuOpen = menuState?.project.id === project.id;
 
-            return (
-              <article
-                key={project.id}
-                className="project-card"
-                data-testid={`project-card-${project.id}`}
-              >
-                {project.coverUrl && (
-                  <img src={project.coverUrl} alt="" className="project-card-bg" />
-                )}
-
-                <div
-                  className="project-card-hit-area"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Открыть проект ${project.title}`}
-                  onClick={() => {
-                    if (!isRenaming && !isMenuOpen) openProject(project.id);
-                  }}
-                  onKeyDown={e => {
-                    if ((e.key === 'Enter' || e.key === ' ') && !isRenaming) {
-                      e.preventDefault();
-                      openProject(project.id);
-                    }
-                  }}
-                />
-
-                <div className="project-card-top">
-                  <span />
-                  <span className="project-card-brand">AIHub</span>
-                </div>
-
-                <div className="project-card-bottom">
-                  {isRenaming ? (
-                    <input
-                      type="text"
-                      className="project-card-rename-input"
-                      aria-label="Новое название проекта"
-                      data-testid="project-rename-input"
-                      value={renameDraft}
-                      autoFocus
-                      onChange={e => setRenameDraft(e.target.value)}
-                      onBlur={() => commitRename(project.id)}
-                      onKeyDown={e => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          commitRename(project.id);
-                        } else if (e.key === 'Escape') {
-                          e.stopPropagation();
-                          setRenamingId(null);
-                        }
-                      }}
-                    />
-                  ) : (
-                    <h3
-                      className="project-card-title"
-                      title={project.title}
-                      data-testid="project-card-title"
-                    >
-                      {project.title}
-                    </h3>
+              return (
+                <motion.article
+                  key={project.id}
+                  layout={!reducedMotion}
+                  className="project-card"
+                  data-testid={`project-card-${project.id}`}
+                  initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+                  transition={macTransition(reducedMotion, {
+                    ...MAC_SPRING_MICRO,
+                    delay: reducedMotion ? 0 : Math.min(index, 6) * 0.03,
+                  })}
+                >
+                  {project.coverUrl && (
+                    <img src={project.coverUrl} alt="" className="project-card-bg" />
                   )}
 
-                  <div className="project-card-actions">
-                    <button
-                      type="button"
-                      className="project-open-btn"
-                      data-testid="project-open-btn"
-                      onClick={() => openProject(project.id)}
-                    >
-                      <ArrowUpRight size={14} />
-                      <span>Открыть</span>
-                    </button>
+                  <div
+                    className="project-card-hit-area"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Открыть проект ${project.title}`}
+                    onClick={() => {
+                      if (!isRenaming && !isMenuOpen) openProject(project.id);
+                    }}
+                    onKeyDown={e => {
+                      if ((e.key === 'Enter' || e.key === ' ') && !isRenaming) {
+                        e.preventDefault();
+                        openProject(project.id);
+                      }
+                    }}
+                  />
 
-                    <button
-                      type="button"
-                      className="project-menu-btn"
-                      aria-label={`Действия для проекта ${project.title}`}
-                      aria-haspopup="menu"
-                      aria-expanded={isMenuOpen}
-                      data-testid="project-menu-btn"
-                      onClick={e => toggleMenu(project, e.currentTarget)}
-                    >
-                      <MoreHorizontal size={16} />
-                    </button>
+                  <div className="project-card-top">
+                    <span />
+                    <span className="project-card-brand">AIHub</span>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+
+                  <div className="project-card-bottom">
+                    {isRenaming ? (
+                      <input
+                        type="text"
+                        className="project-card-rename-input"
+                        aria-label="Новое название проекта"
+                        data-testid="project-rename-input"
+                        value={renameDraft}
+                        autoFocus
+                        onChange={e => setRenameDraft(e.target.value)}
+                        onBlur={() => commitRename(project.id)}
+                        onKeyDown={e => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            commitRename(project.id);
+                          } else if (e.key === 'Escape') {
+                            e.stopPropagation();
+                            setRenamingId(null);
+                          }
+                        }}
+                      />
+                    ) : (
+                      <h3
+                        className="project-card-title"
+                        title={project.title}
+                        data-testid="project-card-title"
+                      >
+                        {project.title}
+                      </h3>
+                    )}
+
+                    <div className="project-card-actions">
+                      <motion.button
+                        type="button"
+                        className="project-open-btn"
+                        data-testid="project-open-btn"
+                        whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+                        transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                        onClick={() => openProject(project.id)}
+                      >
+                        <ArrowUpRight size={14} />
+                        <span>Открыть</span>
+                      </motion.button>
+
+                      <motion.button
+                        type="button"
+                        className="project-menu-btn"
+                        aria-label={`Действия для проекта ${project.title}`}
+                        aria-haspopup="menu"
+                        aria-expanded={isMenuOpen}
+                        data-testid="project-menu-btn"
+                        whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                        transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+                        onClick={e => toggleMenu(project, e.currentTarget)}
+                      >
+                        <MoreHorizontal size={16} />
+                      </motion.button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
         </div>
       )}
 
-      {menuState &&
-        createPortal(
-          <div
-            className="floating-menu floating-menu--portal"
-            role="menu"
-            data-project-menu-portal="true"
-            data-testid="project-card-menu"
-            style={{
-              top: `${menuState.layout.top}px`,
-              left: `${menuState.layout.left}px`,
-              width: `${menuState.layout.width}px`,
-            }}
-          >
-            <button
-              type="button"
-              className="floating-menu-item"
-              role="menuitem"
-              data-testid="project-rename-action"
-              onClick={() => {
-                const target = menuState.project;
-                setMenuState(null);
-                setRenameDraft(target.title);
-                setRenamingId(target.id);
+      {createPortal(
+        <AnimatePresence>
+          {menuState && (
+            <motion.div
+              key={menuState.project.id}
+              className="floating-menu floating-menu--portal"
+              role="menu"
+              data-project-menu-portal="true"
+              data-testid="project-card-menu"
+              style={{
+                top: `${menuState.layout.top}px`,
+                left: `${menuState.layout.left}px`,
+                width: `${menuState.layout.width}px`,
+                transformOrigin: menuState.layout.transformOrigin,
               }}
+              initial={
+                reducedMotion
+                  ? { opacity: 0 }
+                  : {
+                      opacity: 0,
+                      scale: 0.9,
+                      y: menuState.layout.placement === 'bottom' ? -5 : 5,
+                    }
+              }
+              animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+              exit={
+                reducedMotion
+                  ? { opacity: 0 }
+                  : {
+                      opacity: 0,
+                      scale: 0.92,
+                      y: menuState.layout.placement === 'bottom' ? -4 : 4,
+                    }
+              }
+              transition={macTransition(reducedMotion, MAC_SPRING_POPOVER)}
             >
-              <Pencil size={14} />
-              <span>Переименовать</span>
-            </button>
-            <button
-              type="button"
-              className="floating-menu-item floating-menu-item--danger"
-              role="menuitem"
-              data-testid="project-delete-action"
-              onClick={() => {
-                const target = menuState.project;
-                setMenuState(null);
-                setPendingDelete(target);
-              }}
-            >
-              <Trash2 size={14} />
-              <span>Удалить</span>
-            </button>
-          </div>,
-          document.body
-        )}
+              <button
+                type="button"
+                className="floating-menu-item"
+                role="menuitem"
+                data-testid="project-rename-action"
+                onClick={() => {
+                  const target = menuState.project;
+                  setMenuState(null);
+                  setRenameDraft(target.title);
+                  setRenamingId(target.id);
+                }}
+              >
+                <Pencil size={14} />
+                <span>Переименовать</span>
+              </button>
+              <button
+                type="button"
+                className="floating-menu-item floating-menu-item--danger"
+                role="menuitem"
+                data-testid="project-delete-action"
+                onClick={() => {
+                  const target = menuState.project;
+                  setMenuState(null);
+                  setPendingDelete(target);
+                }}
+              >
+                <Trash2 size={14} />
+                <span>Удалить</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       <ConfirmDialog
         open={pendingDelete !== null}
@@ -283,6 +341,6 @@ export const ProjectsSection: React.FC = () => {
           setPendingDelete(null);
         }}
       />
-    </section>
+    </motion.section>
   );
 };

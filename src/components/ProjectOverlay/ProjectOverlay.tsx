@@ -21,6 +21,13 @@ import {
   getSpeechRecognitionCtor,
   SpeechRecognitionLike,
 } from '../../utils/fileAttachments';
+import {
+  MAC_EASE,
+  MAC_SPRING_MICRO,
+  MAC_SPRING_PRESS,
+  MAC_SPRING_WINDOW,
+  macTransition,
+} from '../../utils/motion';
 import { AttachmentChip } from '../AttachmentChip/AttachmentChip';
 import { CapabilitiesPopover } from '../CapabilitiesPopover/CapabilitiesPopover';
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog';
@@ -214,6 +221,8 @@ export const ProjectOverlay: React.FC = () => {
     }
   };
 
+  const canSend = draft.text.trim().length > 0 || draft.attachments.length > 0;
+
   return (
     <AnimatePresence>
       {project && (
@@ -224,7 +233,7 @@ export const ProjectOverlay: React.FC = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reducedMotion ? 0.05 : 0.22 }}
+          transition={macTransition(reducedMotion, { duration: 0.24, ease: MAC_EASE })}
           onClick={e => {
             if (e.target === e.currentTarget) closeProject();
           }}
@@ -236,10 +245,10 @@ export const ProjectOverlay: React.FC = () => {
             aria-modal="true"
             aria-label={`Проект: ${project.title}`}
             tabIndex={-1}
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.972 }}
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.955 }}
             animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.972 }}
-            transition={{ duration: reducedMotion ? 0.05 : 0.26, ease: [0.22, 1, 0.36, 1] }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+            transition={macTransition(reducedMotion, MAC_SPRING_WINDOW)}
           >
             <LuminousFrame
               state={overlayGlowState}
@@ -267,15 +276,17 @@ export const ProjectOverlay: React.FC = () => {
 
                 <header className="overlay-header">
                   <div className="overlay-header-left">
-                    <button
+                    <motion.button
                       type="button"
                       className="overlay-close-btn"
                       aria-label="Закрыть окно проекта"
                       data-testid="overlay-close-btn"
+                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
                       onClick={closeProject}
                     >
                       <X size={16} />
-                    </button>
+                    </motion.button>
 
                     {isEditingTitle ? (
                       <input
@@ -310,39 +321,42 @@ export const ProjectOverlay: React.FC = () => {
                       </button>
                     )}
 
-                    <button
+                    <motion.button
                       ref={modelBtnRef}
                       type="button"
-                      className="model-pill-btn"
+                      className={`model-pill-btn ${popoverOpen ? 'model-pill-btn--open' : ''}`}
                       aria-expanded={popoverOpen}
                       data-testid="model-selector-btn"
+                      whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
                       onClick={() => setPopoverOpen(prev => !prev)}
                     >
                       <Brain size={15} />
                       <span>{currentModel.name}</span>
                       <span className="model-status-dot" aria-hidden="true" />
-                      <ChevronDown size={13} opacity={0.6} />
-                    </button>
+                      <ChevronDown size={13} className="model-pill-chevron" />
+                    </motion.button>
 
-                    {popoverOpen && (
-                      <CapabilitiesPopover
-                        anchorRef={modelBtnRef}
-                        tier={project.tier}
-                        selectedModelId={project.modelId}
-                        onSelectTier={tier => setProjectTier(project.id, tier)}
-                        onSelectModel={modelId => setProjectModel(project.id, modelId)}
-                        onClose={() => setPopoverOpen(false)}
-                      />
-                    )}
+                    <CapabilitiesPopover
+                      open={popoverOpen}
+                      anchorRef={modelBtnRef}
+                      tier={project.tier}
+                      selectedModelId={project.modelId}
+                      onSelectTier={tier => setProjectTier(project.id, tier)}
+                      onSelectModel={modelId => setProjectModel(project.id, modelId)}
+                      onClose={() => setPopoverOpen(false)}
+                    />
                   </div>
 
                   <div className="overlay-header-right">
-                    <button
+                    <motion.button
                       type="button"
                       className="overlay-tool-btn"
                       data-testid="toggle-adapter-outcome-btn"
                       title={`Тестовый адаптер: «${adapterOutcomeMode === 'success' ? 'Успех' : 'Ошибка'}»`}
                       aria-label="Переключить сценарий тестового адаптера"
+                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
                       onClick={() =>
                         setAdapterOutcomeMode(
                           adapterOutcomeMode === 'success' ? 'error' : 'success'
@@ -353,18 +367,20 @@ export const ProjectOverlay: React.FC = () => {
                         size={15}
                         color={adapterOutcomeMode === 'error' ? '#e11d48' : undefined}
                       />
-                    </button>
+                    </motion.button>
 
-                    <button
+                    <motion.button
                       type="button"
                       className="overlay-tool-btn"
                       aria-label="Удалить проект"
                       title="Удалить проект"
                       data-testid="overlay-delete-btn"
+                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
                       onClick={() => setConfirmDeleteOpen(true)}
                     >
                       <Trash2 size={15} />
-                    </button>
+                    </motion.button>
 
                     <span className="overlay-balance-pill" title="Демо-баланс">
                       0 фр
@@ -378,9 +394,12 @@ export const ProjectOverlay: React.FC = () => {
                   data-testid="overlay-workspace"
                 >
                   {project.messages.map(msg => (
-                    <div
+                    <motion.div
                       key={msg.id}
                       className={`chat-row ${msg.role === 'user' ? 'chat-row--user' : 'chat-row--assistant'}`}
+                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={macTransition(reducedMotion, MAC_SPRING_MICRO)}
                     >
                       <span className="chat-author">
                         {msg.role === 'user' ? 'Вы' : 'AIHub One'}
@@ -410,27 +429,38 @@ export const ProjectOverlay: React.FC = () => {
                           )}
                         </>
                       )}
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
 
                 <footer className="overlay-footer">
-                  {draft.attachments.length > 0 && (
-                    <div className="attachments-strip overlay-attachments-strip" data-testid="overlay-attachments">
-                      {draft.attachments.map(att => (
-                        <AttachmentChip
-                          key={att.id}
-                          attachment={att}
-                          onRemove={() =>
-                            setProjectDraft(project.id, {
-                              text: draft.text,
-                              attachments: draft.attachments.filter(x => x.id !== att.id),
-                            })
-                          }
-                        />
-                      ))}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {draft.attachments.length > 0 && (
+                      <motion.div
+                        className="attachments-strip overlay-attachments-strip"
+                        data-testid="overlay-attachments"
+                        initial={reducedMotion ? false : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
+                        transition={macTransition(reducedMotion, { duration: 0.18, ease: MAC_EASE })}
+                      >
+                        <AnimatePresence mode="popLayout" initial={false}>
+                          {draft.attachments.map(att => (
+                            <AttachmentChip
+                              key={att.id}
+                              attachment={att}
+                              onRemove={() =>
+                                setProjectDraft(project.id, {
+                                  text: draft.text,
+                                  attachments: draft.attachments.filter(x => x.id !== att.id),
+                                })
+                              }
+                            />
+                          ))}
+                        </AnimatePresence>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <form className="overlay-composer-row" onSubmit={handleSend}>
                     <input
@@ -446,15 +476,17 @@ export const ProjectOverlay: React.FC = () => {
                       }}
                     />
 
-                    <button
+                    <motion.button
                       type="button"
                       className="icon-circle-btn"
                       aria-label="Прикрепить файл"
                       data-testid="overlay-attach-btn"
+                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
                       onClick={() => fileInputRef.current?.click()}
                     >
                       <Plus size={18} />
-                    </button>
+                    </motion.button>
 
                     <textarea
                       ref={textareaRef}
@@ -480,28 +512,29 @@ export const ProjectOverlay: React.FC = () => {
                       }}
                     />
 
-                    <button
+                    <motion.button
                       type="button"
                       className={`icon-circle-btn ${isListening ? 'icon-circle-btn--active' : ''}`}
                       aria-label="Голосовой ввод"
+                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
                       onClick={handleVoiceToggle}
                     >
                       {isListening ? <MicOff size={17} /> : <Mic size={17} />}
-                    </button>
+                    </motion.button>
 
-                    <button
+                    <motion.button
                       type="submit"
-                      className={`send-circle-btn ${
-                        draft.text.trim() || draft.attachments.length > 0
-                          ? 'send-circle-btn--ready'
-                          : ''
-                      }`}
+                      className={`send-circle-btn ${canSend ? 'send-circle-btn--ready' : ''}`}
                       aria-label="Отправить запрос"
                       data-testid="overlay-send-btn"
-                      disabled={!draft.text.trim() && draft.attachments.length === 0}
+                      disabled={!canSend}
+                      whileHover={canSend && !reducedMotion ? { scale: 1.05 } : undefined}
+                      whileTap={canSend && !reducedMotion ? { scale: 0.93 } : undefined}
+                      transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
                     >
                       <ArrowUp size={17} />
-                    </button>
+                    </motion.button>
                   </form>
 
                   <div className="demo-adapter-pill">

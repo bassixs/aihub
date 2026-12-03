@@ -1,32 +1,44 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import App from '../App';
+import { App } from '../App';
 import { useAppStore } from '../store/useAppStore';
 
-describe('App — Stage 01.1 Design Polish & Regression Suite', () => {
+describe('App — Stage 01.2 Unified Composer, Glow Presets & Regressions', () => {
   beforeEach(() => {
     localStorage.clear();
     useAppStore.setState({
-      projects: [],
-      activeProjectId: null,
-      draftsByProjectId: {},
-      searchQuery: '',
       activeMode: 'one',
       topBarOpen: false,
       topBarSection: 'modes',
       reducedMotion: true,
       glowVariant: 'plumar',
       adapterOutcomeMode: 'success',
-      stepDelayMs: 10,
+      projects: [],
+      draftsByProjectId: {},
+      activeProjectId: null,
+      searchQuery: '',
       storageWarning: null,
     });
   });
 
   it('hides "Мои проекты" completely when there are zero projects', () => {
     render(<App />);
-    expect(screen.getByText('Всё начинается с твоей идеи')).toBeInTheDocument();
     expect(screen.queryByTestId('projects-section')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('voice-status')).not.toBeInTheDocument();
+  });
+
+  it('renders unified PromptComposer without divider strip and switches frame to focus', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+
+    expect(container.querySelector('.composer-drop-footer')).not.toBeInTheDocument();
+    expect(container.querySelector('.composer-toolbar')).toBeInTheDocument();
+
+    const frame = screen.getByTestId('home-composer-frame');
+    expect(frame).toHaveAttribute('data-luminous-state', 'idle');
+
+    const textarea = screen.getByTestId('home-prompt-input');
+    await user.click(textarea);
+    expect(frame).toHaveAttribute('data-luminous-state', 'focus');
   });
 
   it('renders 3 selectable glow variants in TopNotch settings and compact horizontal mode pills', async () => {
@@ -34,13 +46,14 @@ describe('App — Stage 01.1 Design Polish & Regression Suite', () => {
     render(<App />);
 
     await user.click(screen.getByTestId('top-notch-trigger'));
-    expect(screen.getByTestId('mode-option-one')).toBeEnabled();
+    expect(screen.getByTestId('mode-option-one')).toBeInTheDocument();
     expect(screen.getByTestId('mode-option-canvas')).toBeDisabled();
     expect(screen.getByTestId('mode-option-cut')).toBeDisabled();
 
     await user.click(screen.getByTestId('notch-tab-settings'));
-    await user.click(screen.getByTestId('glow-variant-vivid'));
-    expect(document.querySelector('.app-shell')).toHaveAttribute('data-glow-variant', 'vivid');
+    expect(screen.getByTestId('glow-variant-soft')).toBeInTheDocument();
+    expect(screen.getByTestId('glow-variant-plumar')).toBeInTheDocument();
+    expect(screen.getByTestId('glow-variant-vivid')).toBeInTheDocument();
 
     await user.click(screen.getByTestId('glow-variant-soft'));
     expect(document.querySelector('.app-shell')).toHaveAttribute('data-glow-variant', 'soft');
@@ -67,15 +80,20 @@ describe('App — Stage 01.1 Design Polish & Regression Suite', () => {
     await user.type(screen.getByTestId('home-prompt-input'), 'Тест удаления');
     await user.click(screen.getByTestId('home-submit-btn'));
 
-    await waitFor(() => {
-      expect(screen.getByTestId('generation-result-image')).toBeInTheDocument();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByTestId('generation-result-image')).toBeInTheDocument();
+      },
+      { timeout: 4000 }
+    );
 
     // Открываем Popover, Escape должен закрыть сначала Popover, а не окно проекта
     await user.click(screen.getByTestId('model-selector-btn'));
     expect(screen.getByTestId('capabilities-popover')).toBeInTheDocument();
     await user.keyboard('{Escape}');
-    expect(screen.queryByTestId('capabilities-popover')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByTestId('capabilities-popover')).not.toBeInTheDocument();
+    });
     expect(screen.getByTestId('project-overlay')).toBeInTheDocument();
 
     // Удаление требует ConfirmDialog

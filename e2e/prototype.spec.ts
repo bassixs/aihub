@@ -77,7 +77,29 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   expect(composerBox!.width).toBeGreaterThanOrEqual(650);
   expect(composerBox!.width).toBeLessThanOrEqual(695);
 
-  await page.waitForTimeout(450);
+  // Stage 01.2: единый PromptComposer + органическое движение + фокус без синего прямоугольника
+  await expect(page.locator('.composer-drop-footer')).toHaveCount(0);
+  await expect(page.locator('.composer-toolbar')).toBeVisible();
+
+  const orbTransform1 = await page.locator('.luminous-orb--1').first().evaluate(el => el.style.transform);
+  await page.waitForTimeout(550);
+  const orbTransform2 = await page.locator('.luminous-orb--1').first().evaluate(el => el.style.transform);
+  expect(orbTransform1).not.toBe('');
+  expect(orbTransform2).not.toBe(orbTransform1);
+
+  await page.evaluate(() => document.fonts.ready);
+  const heightBeforeFocus = (await page.getByTestId('home-composer-frame').boundingBox())!.height;
+  await page.getByTestId('home-prompt-input').click();
+  await expect(page.getByTestId('home-composer-frame')).toHaveAttribute('data-luminous-state', 'focus');
+  const outlineStyle = await page
+    .getByTestId('home-prompt-input')
+    .evaluate(el => getComputedStyle(el).outlineStyle);
+  expect(outlineStyle).toBe('none');
+  const heightAfterFocus = (await page.getByTestId('home-composer-frame').boundingBox())!.height;
+  expect(Math.round(heightAfterFocus)).toBe(Math.round(heightBeforeFocus));
+  await page.mouse.click(20, 20);
+  await page.waitForTimeout(250);
+
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, 'glow-02-plumar.png') });
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '01-home-empty.png') });
 
@@ -135,9 +157,15 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   await expect(page.getByTestId('project-overlay').getByText('fuji-pagoda.webp').first()).toBeVisible();
   await expect(page.getByTestId('project-overlay').getByText('sakura-lake.webp').first()).toBeVisible();
 
-  // 4. V2-008 + V2-010: Popover без обрезания + порядок Escape + изоляция фокуса
+  // 4. V2-008 + V2-010: Popover без обрезания + точка раскрытия + порядок Escape
   await page.getByTestId('model-selector-btn').click();
+  await expect(page.getByTestId('capabilities-popover')).toBeVisible();
+  await page.waitForTimeout(260);
   const popoverBox = await page.getByTestId('capabilities-popover').boundingBox();
+  const popoverOrigin = await page
+    .getByTestId('capabilities-popover')
+    .evaluate(el => el.style.transformOrigin);
+  expect(popoverOrigin).toContain('px');
   expect(popoverBox!.x).toBeGreaterThanOrEqual(8);
   expect(popoverBox!.x + popoverBox!.width).toBeLessThanOrEqual(1440 - 8);
   expect(popoverBox!.y + popoverBox!.height).toBeLessThanOrEqual(900 - 8);

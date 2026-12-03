@@ -32,11 +32,28 @@ button {
 }
 
 button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
+[role='button']:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid rgba(59, 130, 246, 0.72);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow:
+    0 0 0 2.5px rgba(96, 165, 250, 0.44),
+    0 0 0 1px rgba(37, 99, 235, 0.36);
+}
+
+.top-notch-panel button:focus-visible,
+.top-notch-panel [tabindex]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.65);
+}
+
+.composer-textarea:focus,
+.composer-textarea:focus-visible,
+.overlay-composer-textarea:focus,
+.overlay-composer-textarea:focus-visible,
+.projects-search-input:focus,
+.projects-search-input:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 /* ---------- Многослойный точечный фон с глубиной ---------- */
@@ -175,25 +192,40 @@ textarea:focus-visible,
 }
 
 .notch-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   padding: 5px 11px;
   border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 600;
   color: var(--text-inverse-muted);
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: color 0.16s ease;
 }
 
 .notch-tab:hover {
   color: #fff;
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .notch-tab--active {
-  background: rgba(255, 255, 255, 0.15);
   color: #fff;
+}
+
+.notch-tab-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.notch-tab-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .notch-close-btn {
@@ -323,16 +355,35 @@ textarea:focus-visible,
 }
 
 .notch-segmented button {
+  position: relative;
   padding: 4px 9px;
   border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 600;
   color: var(--text-inverse-muted);
+  transition: color 0.16s ease;
+}
+
+.notch-segmented button:hover {
+  color: #fff;
 }
 
 .notch-segmented button.active {
-  background: #fff;
   color: #08090c;
+}
+
+.notch-seg-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.notch-seg-label {
+  position: relative;
+  z-index: 1;
 }
 
 /* ---------- Уведомление об ошибках localStorage ---------- */
@@ -377,39 +428,89 @@ textarea:focus-visible,
   width: min(672px, 100%);
 }
 
+/* Единая цельная поверхность PromptComposer (без разделителя и отдельной заливки) */
 .composer-card {
   position: relative;
   display: flex;
   flex-direction: column;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.94);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.985) 0%,
+    rgba(248, 251, 255, 0.965) 100%
+  );
+  transition: background 0.25s var(--ease-mac);
+}
+
+.composer-card--dragging {
+  background: linear-gradient(
+    180deg,
+    rgba(239, 246, 255, 0.98) 0%,
+    rgba(224, 240, 255, 0.96) 100%
+  );
 }
 
 .composer-input-wrap {
   position: relative;
-  padding: 18px 18px 14px 22px;
-  background: rgba(255, 255, 255, 0.98);
-  border-radius: 22px 22px 18px 18px;
+  padding: 20px 22px 6px;
   display: flex;
-  align-items: flex-end;
-  gap: 10px;
+  flex-direction: column;
+}
+
+.composer-textarea-shell {
+  position: relative;
+  width: 100%;
+}
+
+.composer-placeholder-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+}
+
+.composer-placeholder-text {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #9aa3b2;
+  will-change: transform, opacity, filter;
 }
 
 .composer-textarea {
-  flex: 1;
-  min-width: 0;
-  min-height: 48px;
-  max-height: 150px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 54px;
+  max-height: 168px;
   resize: none;
   outline: none;
   font-size: 15.5px;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--text-primary);
   background: transparent;
 }
 
+/* Скрываем нативный placeholder, оставляя его доступным для screen-reader и тестов; визуально плавно анимируем overlay */
 .composer-textarea::placeholder {
-  color: #9aa3b2;
+  color: transparent;
+}
+
+.composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px 12px 18px;
+}
+
+.composer-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .composer-actions-right {
@@ -420,14 +521,14 @@ textarea:focus-visible,
 }
 
 .icon-circle-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--text-secondary);
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.16s var(--ease-mac);
 }
 
 .icon-circle-btn:hover {
@@ -441,15 +542,19 @@ textarea:focus-visible,
 }
 
 .send-circle-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #eceff5;
-  color: var(--text-primary);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+  background: #eef1f6;
+  color: #8b95a5;
+  transition:
+    background 0.22s var(--ease-mac),
+    color 0.22s var(--ease-mac),
+    box-shadow 0.24s var(--ease-mac),
+    transform 0.18s var(--ease-mac);
 }
 
 .send-circle-btn--ready {
@@ -458,27 +563,12 @@ textarea:focus-visible,
   box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35);
 }
 
-.send-circle-btn--ready:hover {
-  transform: translateY(-1px);
+.send-circle-btn--ready:hover .send-wand-icon {
+  transform: rotate(-8deg) scale(1.06);
 }
 
-.composer-drop-footer {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 20px 12px;
-  border-radius: 0 0 22px 22px;
-  font-size: 13px;
-  color: #3f4857;
-  background: linear-gradient(
-    114deg,
-    rgba(219, 234, 254, 0.62) 0%,
-    rgba(247, 250, 255, 0.78) 46%,
-    rgba(191, 219, 254, 0.68) 100%
-  );
-  border-top: 1px solid rgba(147, 197, 253, 0.3);
+.send-wand-icon {
+  transition: transform 0.22s var(--ease-mac);
 }
 
 .composer-drop-footer--dragging {
@@ -489,31 +579,48 @@ textarea:focus-visible,
 .attach-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  margin-left: -4px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
   font-weight: 500;
-  color: #374151;
-  padding: 4px 8px;
-  margin-left: -8px;
-  border-radius: 10px;
+  color: #4b5565;
+  background: rgba(241, 245, 251, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.045);
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .attach-trigger:hover {
-  background: rgba(255, 255, 255, 0.7);
+  background: #edf3fc;
+  border-color: rgba(96, 165, 250, 0.28);
   color: var(--text-primary);
 }
 
+.attach-trigger-icon {
+  transition: transform 0.2s var(--ease-mac);
+}
+
+.attach-trigger:hover .attach-trigger-icon {
+  transform: rotate(-12deg);
+}
+
 .drop-hint {
-  font-size: 12.5px;
-  color: #6b778a;
-  text-align: right;
+  font-size: 12px;
+  color: #8d97a8;
+  white-space: nowrap;
 }
 
 .attachments-strip {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 10px 18px 4px;
-  background: rgba(255, 255, 255, 0.88);
+  padding: 4px 20px 8px;
+  overflow: hidden;
 }
 
 .overlay-attachments-strip {
@@ -610,6 +717,17 @@ textarea:focus-visible,
 .quick-pill svg {
   color: #6b7280;
   flex-shrink: 0;
+  transition: color 0.18s ease, transform 0.2s var(--ease-mac);
+}
+
+.quick-pill:hover svg {
+  color: var(--accent-blue);
+  transform: scale(1.08);
+}
+
+.quick-pill-icon {
+  display: inline-flex;
+  align-items: center;
 }
 
 /* ---------- Блок «Мои проекты» (строго условный) ---------- */
@@ -645,6 +763,11 @@ textarea:focus-visible,
   border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 22px;
   color: var(--text-secondary);
+  transition: border-color 0.2s var(--ease-mac);
+}
+
+.projects-search-bar:focus-within {
+  border-bottom-color: rgba(96, 165, 250, 0.68);
 }
 
 .projects-search-input {
@@ -713,6 +836,12 @@ textarea:focus-visible,
   object-fit: cover;
   opacity: 0.56;
   pointer-events: none;
+  transition: transform 0.45s var(--ease-mac), opacity 0.35s ease;
+}
+
+.project-card:hover .project-card-bg {
+  transform: scale(1.035);
+  opacity: 0.66;
 }
 
 .project-card::after {
@@ -1015,9 +1144,19 @@ textarea:focus-visible,
   box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
 }
 
-.model-pill-btn:hover {
-  border-color: rgba(96, 165, 250, 0.55);
+.model-pill-btn:hover,
+.model-pill-btn--open {
+  border-color: rgba(96, 165, 250, 0.58);
   background: #f8fbff;
+}
+
+.model-pill-chevron {
+  opacity: 0.6;
+  transition: transform 0.24s var(--ease-mac);
+}
+
+.model-pill-btn--open .model-pill-chevron {
+  transform: rotate(180deg);
 }
 
 .model-status-dot {
@@ -1092,16 +1231,30 @@ textarea:focus-visible,
 }
 
 .tier-switch button {
+  position: relative;
   height: 30px;
   border-radius: 9px;
   font-size: 12.5px;
   font-weight: 700;
   color: var(--text-secondary);
+  transition: color 0.16s ease;
 }
 
 .tier-switch button.active {
-  background: #14171f;
   color: #fff;
+}
+
+.tier-switch-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  background: #14171f;
+  pointer-events: none;
+}
+
+.tier-switch-label {
+  position: relative;
+  z-index: 1;
 }
 
 .cap-list {
@@ -1302,19 +1455,32 @@ textarea:focus-visible,
   color: var(--text-secondary);
 }
 
+.gen-result-img-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+}
+
 .gen-result-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   opacity: 0;
-  transform: scale(1.018);
-  transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+  transform: scale(1.022);
+  filter: blur(8px);
+  transition:
+    opacity 0.52s var(--ease-mac),
+    transform 0.62s var(--ease-mac),
+    filter 0.62s var(--ease-mac);
 }
 
 .gen-result-img--loaded {
   opacity: 1;
   transform: scale(1);
+  filter: blur(0px);
 }
 
 .gen-result-meta {
@@ -1379,6 +1545,14 @@ textarea:focus-visible,
   background: #fff;
   border: 1px solid var(--border-subtle);
   box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.14);
+  transition: border-color 0.22s var(--ease-mac), box-shadow 0.24s var(--ease-mac);
+}
+
+.overlay-composer-row:focus-within {
+  border-color: rgba(96, 165, 250, 0.56);
+  box-shadow:
+    0 8px 24px -10px rgba(37, 99, 235, 0.16),
+    0 0 0 3px rgba(147, 197, 253, 0.24);
 }
 
 .overlay-composer-textarea {
@@ -1500,20 +1674,20 @@ textarea:focus-visible,
     margin-bottom: 26px;
   }
 
-  .composer-textarea {
-    min-height: 62px;
+  .composer-input-wrap {
+    padding: 16px 16px 6px;
   }
 
-  .composer-drop-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 10px 14px;
+  .composer-textarea {
+    min-height: 58px;
+  }
+
+  .composer-toolbar {
+    padding: 6px 12px 10px 14px;
   }
 
   .drop-hint {
-    text-align: left;
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .quick-actions {
@@ -1570,6 +1744,12 @@ textarea:focus-visible,
 
   .overlay-footer {
     padding: 8px 10px 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .drop-hint {
+    display: none;
   }
 }
 

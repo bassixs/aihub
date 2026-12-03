@@ -1,0 +1,5131 @@
+{
+  "assignment": "60af9c87a4996a98f8257e29258fa6253e0c0177",
+  "base": "3226fe20043000d28bc457f49bcaa0bf3cc3a0d4",
+  "rejected": "c2b23d83b38afff532752bdca2810a57fcfa45c3",
+  "candidate": "3fa4029bbcbb87718cd8f3e09c2e235da622cee2",
+  "previousQaCommits": [
+    "a0d30cde68a506433973db47ab423a903ed9ef30",
+    "34bdc4001916529fce4cd51dde5f46a166690c80"
+  ],
+  "verdict": "FAIL",
+  "criterionVerdicts": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS",
+    "4": "PASS",
+    "5": "PASS",
+    "6": "PASS",
+    "7": "PASS",
+    "8": "PASS",
+    "9": "PASS",
+    "10": "FAIL"
+  },
+  "coverageGaps": [
+    "second consecutive denied put after dismissing warning",
+    "retry persists draft typed before restoration",
+    "transient storage warning omitted from snapshot and absent after recovered reload"
+  ],
+  "independentChromium": "158.0.8127.89",
+  "cases": [
+    {
+      "group": "authority",
+      "scenario": "separated-nonempty",
+      "empty": false,
+      "error": "Не удалось прочитать сохранённые проекты из IndexedDB. Повторите загрузку после восстановления доступа.",
+      "idbRevision": 10,
+      "legacyRevision": 201,
+      "restored": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "authority",
+      "scenario": "separated-empty",
+      "empty": true,
+      "error": "Не удалось прочитать сохранённые проекты из IndexedDB. Повторите загрузку после восстановления доступа.",
+      "idbRevision": 10,
+      "legacyRevision": 201,
+      "restored": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "atomic",
+      "scenario": "A-then-B",
+      "order": [
+        "A",
+        "B"
+      ],
+      "twoPending": true,
+      "events": [
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "transaction",
+          "ms": 0,
+          "scope": [
+            "blobs",
+            "projectSnapshots"
+          ],
+          "mode": "readwrite"
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "get",
+          "ms": 1.6,
+          "store": "projectSnapshots"
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "get-success",
+          "ms": 2.3,
+          "store": "projectSnapshots",
+          "revision": 7
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "get",
+          "ms": 3,
+          "store": "blobs"
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "get-success",
+          "ms": 3.4,
+          "store": "blobs"
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "put",
+          "ms": 3.9,
+          "store": "projectSnapshots",
+          "revision": 8
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "put-success",
+          "ms": 4.4,
+          "store": "projectSnapshots",
+          "revision": 8
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "complete",
+          "ms": 4.7
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "transaction",
+          "ms": 8.3,
+          "scope": [
+            "blobs",
+            "projectSnapshots"
+          ],
+          "mode": "readwrite"
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "get",
+          "ms": 10.1,
+          "store": "projectSnapshots"
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "get-success",
+          "ms": 11,
+          "store": "projectSnapshots",
+          "revision": 8
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "get",
+          "ms": 11.7,
+          "store": "blobs"
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "get-success",
+          "ms": 14.3,
+          "store": "blobs"
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "put",
+          "ms": 14.9,
+          "store": "projectSnapshots",
+          "revision": 9
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "put-success",
+          "ms": 15.5,
+          "store": "projectSnapshots",
+          "revision": 9
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "complete",
+          "ms": 16
+        }
+      ],
+      "diskRevision": 9,
+      "versions": {
+        "qa-A": 8,
+        "qa-B": 9
+      },
+      "blobBytes": 68,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "atomic",
+      "scenario": "B-then-A",
+      "order": [
+        "B",
+        "A"
+      ],
+      "twoPending": true,
+      "events": [
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "transaction",
+          "ms": 0,
+          "scope": [
+            "blobs",
+            "projectSnapshots"
+          ],
+          "mode": "readwrite"
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "get",
+          "ms": 1.5,
+          "store": "projectSnapshots"
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "get-success",
+          "ms": 2.4,
+          "store": "projectSnapshots",
+          "revision": 7
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "get",
+          "ms": 3.2,
+          "store": "blobs"
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "get-success",
+          "ms": 3.8,
+          "store": "blobs"
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "put",
+          "ms": 4.3,
+          "store": "projectSnapshots",
+          "revision": 8
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "put-success",
+          "ms": 5,
+          "store": "projectSnapshots",
+          "revision": 8
+        },
+        {
+          "tab": "B",
+          "tx": 1,
+          "event": "complete",
+          "ms": 5.3
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "transaction",
+          "ms": 10.8,
+          "scope": [
+            "blobs",
+            "projectSnapshots"
+          ],
+          "mode": "readwrite"
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "get",
+          "ms": 12.6,
+          "store": "projectSnapshots"
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "get-success",
+          "ms": 13.8,
+          "store": "projectSnapshots",
+          "revision": 8
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "get",
+          "ms": 14.6,
+          "store": "blobs"
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "get-success",
+          "ms": 15.1,
+          "store": "blobs"
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "put",
+          "ms": 15.4,
+          "store": "projectSnapshots",
+          "revision": 9
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "put-success",
+          "ms": 15.8,
+          "store": "projectSnapshots",
+          "revision": 9
+        },
+        {
+          "tab": "A",
+          "tx": 1,
+          "event": "complete",
+          "ms": 16.3
+        }
+      ],
+      "diskRevision": 9,
+      "versions": {
+        "qa-A": 9,
+        "qa-B": 8
+      },
+      "blobBytes": 68,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "atomic",
+      "scenario": "put-success-abort",
+      "mode": "after-success",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "first": {
+        "attempts": 1,
+        "success": 1,
+        "abort": 1,
+        "complete": 0
+      },
+      "second": {
+        "attempts": 2,
+        "success": 2,
+        "abort": 2,
+        "complete": 0
+      },
+      "finalCounts": {
+        "attempts": 3,
+        "complete": 1,
+        "abort": 2
+      },
+      "unload": "beforeunload",
+      "cleanReload": true,
+      "previousSnapshotPreserved": true,
+      "finalRevision": 8,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "101",
+      "scenario": "1440-QuotaExceededError",
+      "mode": "QuotaExceededError",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "first": {
+        "attempts": 1,
+        "success": 0,
+        "abort": 1,
+        "complete": 0
+      },
+      "second": {
+        "attempts": 2,
+        "success": 0,
+        "abort": 2,
+        "complete": 0
+      },
+      "finalCounts": {
+        "attempts": 3,
+        "complete": 1,
+        "abort": 2
+      },
+      "unload": null,
+      "cleanReload": true,
+      "previousSnapshotPreserved": true,
+      "finalRevision": 8,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "101",
+      "scenario": "1440-SecurityError",
+      "mode": "SecurityError",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "first": {
+        "attempts": 1,
+        "success": 0,
+        "abort": 1,
+        "complete": 0
+      },
+      "second": {
+        "attempts": 2,
+        "success": 0,
+        "abort": 2,
+        "complete": 0
+      },
+      "finalCounts": {
+        "attempts": 3,
+        "complete": 1,
+        "abort": 2
+      },
+      "unload": null,
+      "cleanReload": true,
+      "previousSnapshotPreserved": true,
+      "finalRevision": 8,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "101",
+      "scenario": "1440-damaged",
+      "mode": "damaged",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "warning": "Не удалось прочитать прежние проекты из localStorage. Исходные данные сохранены. Повторите загрузку после восстановления доступа или данных.",
+      "writes": 0,
+      "originalPreserved": true,
+      "retryLoaded": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "101",
+      "scenario": "390-QuotaExceededError",
+      "mode": "QuotaExceededError",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "first": {
+        "attempts": 1,
+        "success": 0,
+        "abort": 1,
+        "complete": 0
+      },
+      "second": {
+        "attempts": 2,
+        "success": 0,
+        "abort": 2,
+        "complete": 0
+      },
+      "finalCounts": {
+        "attempts": 3,
+        "complete": 1,
+        "abort": 2
+      },
+      "unload": null,
+      "cleanReload": true,
+      "previousSnapshotPreserved": true,
+      "finalRevision": 8,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "101",
+      "scenario": "390-SecurityError",
+      "mode": "SecurityError",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "first": {
+        "attempts": 1,
+        "success": 0,
+        "abort": 1,
+        "complete": 0
+      },
+      "second": {
+        "attempts": 2,
+        "success": 0,
+        "abort": 2,
+        "complete": 0
+      },
+      "finalCounts": {
+        "attempts": 3,
+        "complete": 1,
+        "abort": 2
+      },
+      "unload": null,
+      "cleanReload": true,
+      "previousSnapshotPreserved": true,
+      "finalRevision": 8,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "101",
+      "scenario": "390-damaged",
+      "mode": "damaged",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "warning": "Не удалось прочитать прежние проекты из localStorage. Исходные данные сохранены. Повторите загрузку после восстановления доступа или данных.",
+      "writes": 0,
+      "originalPreserved": true,
+      "retryLoaded": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "migration",
+      "scenario": "dual-import-locks",
+      "noLocks": false,
+      "imported": {
+        "version": 0,
+        "revision": 7,
+        "projectRevisions": {
+          "qa-A": 5,
+          "qa-B": 7
+        },
+        "state": {
+          "projects": [
+            {
+              "id": "qa-A",
+              "title": "qa-A",
+              "initialPrompt": "qa-A",
+              "tier": "lite",
+              "modelId": "nova-core-1",
+              "createdAt": 1,
+              "updatedAt": 1,
+              "messages": [
+                {
+                  "id": "qa-A-history",
+                  "role": "user",
+                  "text": "QA история qa-A",
+                  "createdAt": 1,
+                  "attachments": [
+                    {
+                      "id": "qa-png",
+                      "name": "qa.png",
+                      "size": 68,
+                      "mimeType": "image/png",
+                      "kind": "image",
+                      "hasBlob": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "qa-B",
+              "title": "qa-B",
+              "initialPrompt": "qa-B",
+              "tier": "lite",
+              "modelId": "nova-core-1",
+              "createdAt": 1,
+              "updatedAt": 1,
+              "messages": [
+                {
+                  "id": "qa-B-history",
+                  "role": "user",
+                  "text": "QA история qa-B",
+                  "createdAt": 1,
+                  "attachments": [
+                    {
+                      "id": "qa-png",
+                      "name": "qa.png",
+                      "size": 68,
+                      "mimeType": "image/png",
+                      "kind": "image",
+                      "hasBlob": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "draftsByProjectId": {
+            "qa-A": {
+              "text": "QA черновик qa-A",
+              "attachments": [
+                {
+                  "id": "qa-png",
+                  "name": "qa.png",
+                  "size": 68,
+                  "mimeType": "image/png",
+                  "kind": "image",
+                  "hasBlob": true
+                }
+              ]
+            },
+            "qa-B": {
+              "text": "QA черновик qa-B",
+              "attachments": [
+                {
+                  "id": "qa-png",
+                  "name": "qa.png",
+                  "size": 68,
+                  "mimeType": "image/png",
+                  "kind": "image",
+                  "hasBlob": true
+                }
+              ]
+            }
+          },
+          "reducedMotion": true
+        }
+      },
+      "bytes": 68,
+      "preview": "1×1 both",
+      "empty": {
+        "state": {
+          "projects": [],
+          "draftsByProjectId": {},
+          "reducedMotion": true
+        },
+        "version": 0,
+        "revision": 10,
+        "projectRevisions": {
+          "qa-A": -10,
+          "qa-B": -9
+        }
+      },
+      "legacyWrites": 0,
+      "unchangedLegacyRevision": 700,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "migration",
+      "scenario": "dual-import-no-locks",
+      "noLocks": true,
+      "imported": {
+        "version": 0,
+        "revision": 7,
+        "projectRevisions": {
+          "qa-A": 5,
+          "qa-B": 7
+        },
+        "state": {
+          "projects": [
+            {
+              "id": "qa-A",
+              "title": "qa-A",
+              "initialPrompt": "qa-A",
+              "tier": "lite",
+              "modelId": "nova-core-1",
+              "createdAt": 1,
+              "updatedAt": 1,
+              "messages": [
+                {
+                  "id": "qa-A-history",
+                  "role": "user",
+                  "text": "QA история qa-A",
+                  "createdAt": 1,
+                  "attachments": [
+                    {
+                      "id": "qa-png",
+                      "name": "qa.png",
+                      "size": 68,
+                      "mimeType": "image/png",
+                      "kind": "image",
+                      "hasBlob": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "qa-B",
+              "title": "qa-B",
+              "initialPrompt": "qa-B",
+              "tier": "lite",
+              "modelId": "nova-core-1",
+              "createdAt": 1,
+              "updatedAt": 1,
+              "messages": [
+                {
+                  "id": "qa-B-history",
+                  "role": "user",
+                  "text": "QA история qa-B",
+                  "createdAt": 1,
+                  "attachments": [
+                    {
+                      "id": "qa-png",
+                      "name": "qa.png",
+                      "size": 68,
+                      "mimeType": "image/png",
+                      "kind": "image",
+                      "hasBlob": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "draftsByProjectId": {
+            "qa-A": {
+              "text": "QA черновик qa-A",
+              "attachments": [
+                {
+                  "id": "qa-png",
+                  "name": "qa.png",
+                  "size": 68,
+                  "mimeType": "image/png",
+                  "kind": "image",
+                  "hasBlob": true
+                }
+              ]
+            },
+            "qa-B": {
+              "text": "QA черновик qa-B",
+              "attachments": [
+                {
+                  "id": "qa-png",
+                  "name": "qa.png",
+                  "size": 68,
+                  "mimeType": "image/png",
+                  "kind": "image",
+                  "hasBlob": true
+                }
+              ]
+            }
+          },
+          "reducedMotion": true
+        }
+      },
+      "bytes": 68,
+      "preview": "1×1 both",
+      "empty": {
+        "state": {
+          "projects": [],
+          "draftsByProjectId": {},
+          "reducedMotion": true
+        },
+        "version": 0,
+        "revision": 10,
+        "projectRevisions": {
+          "qa-A": -10,
+          "qa-B": -9
+        }
+      },
+      "legacyWrites": 0,
+      "unchangedLegacyRevision": 700,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "migration",
+      "scenario": "migration-abort",
+      "type": "abort",
+      "warning": "Не удалось прочитать сохранённые проекты из IndexedDB. Повторите загрузку после восстановления доступа.",
+      "counters": {
+        "success": 1,
+        "abort": 1,
+        "complete": 0,
+        "sourceReads": 0
+      },
+      "beforeMarker": null,
+      "importedRevision": 7,
+      "originalPreserved": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "migration",
+      "scenario": "migration-read-denied",
+      "type": "read-denied",
+      "warning": "Не удалось прочитать прежние проекты из localStorage. Исходные данные сохранены. Повторите загрузку после восстановления доступа или данных.",
+      "counters": {
+        "success": 0,
+        "abort": 0,
+        "complete": 0,
+        "sourceReads": 1
+      },
+      "beforeMarker": null,
+      "importedRevision": 7,
+      "originalPreserved": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "migration",
+      "scenario": "migration-blocked",
+      "type": "blocked",
+      "warning": "Не удалось прочитать сохранённые проекты из IndexedDB. Повторите загрузку после восстановления доступа.",
+      "counters": null,
+      "beforeMarker": null,
+      "importedRevision": 7,
+      "originalPreserved": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "media",
+      "scenario": "media-AB-1",
+      "order": "A,B",
+      "choice": "1",
+      "pending": 2,
+      "bytesAfterCancel": 68,
+      "beforeChoiceRevision": 9,
+      "finalRevision": 11,
+      "cleanupMs": 4,
+      "bytesAfterCleanup": 0,
+      "cleanReload": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "media",
+      "scenario": "media-AB-2",
+      "order": "A,B",
+      "choice": "2",
+      "pending": 2,
+      "bytesAfterCancel": 68,
+      "beforeChoiceRevision": 9,
+      "finalRevision": 9,
+      "cleanupMs": 4,
+      "bytesAfterCleanup": 0,
+      "cleanReload": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "media",
+      "scenario": "media-BA-1",
+      "order": "B,A",
+      "choice": "1",
+      "pending": 2,
+      "bytesAfterCancel": 68,
+      "beforeChoiceRevision": 9,
+      "finalRevision": 11,
+      "cleanupMs": 3,
+      "bytesAfterCleanup": 0,
+      "cleanReload": true,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "group": "media",
+      "scenario": "media-BA-2",
+      "order": "B,A",
+      "choice": "2",
+      "pending": 2,
+      "bytesAfterCancel": 68,
+      "beforeChoiceRevision": 9,
+      "finalRevision": 9,
+      "cleanupMs": 3,
+      "bytesAfterCleanup": 0,
+      "cleanReload": true,
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "native": {
+    "revision": "3fa4029bbcbb87718cd8f3e09c2e235da622cee2",
+    "url": "http://127.0.0.1:5545/aihub/",
+    "environment": {
+      "chromium": "158.0.8127.89",
+      "headless": true,
+      "node": "v24.22.3",
+      "playwright": "1.65.2",
+      "lanes": 3,
+      "perLane": 36
+    },
+    "started": 108,
+    "completed": 108,
+    "aborted": 0,
+    "lost": 0,
+    "errors": 0,
+    "results": [
+      {
+        "lane": 1,
+        "index": 1,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R1 A",
+          "QA L1 R1 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R1 A",
+          "qa-dec009-b": "QA L1 R1 B"
+        },
+        "ui": [
+          [
+            "QA L1 R1 A",
+            "QA L1 R1 B"
+          ],
+          [
+            "QA L1 R1 A",
+            "QA L1 R1 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 4749
+      },
+      {
+        "lane": 1,
+        "index": 2,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R2 A",
+          "QA L1 R2 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R2 A",
+          "qa-dec009-b": "QA L1 R2 B"
+        },
+        "ui": [
+          [
+            "QA L1 R2 A",
+            "QA L1 R2 B"
+          ],
+          [
+            "QA L1 R2 A",
+            "QA L1 R2 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2617
+      },
+      {
+        "lane": 1,
+        "index": 3,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R3 A",
+          "QA L1 R3 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R3 A",
+          "qa-dec009-b": "QA L1 R3 B"
+        },
+        "ui": [
+          [
+            "QA L1 R3 A",
+            "QA L1 R3 B"
+          ],
+          [
+            "QA L1 R3 A",
+            "QA L1 R3 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2789
+      },
+      {
+        "lane": 1,
+        "index": 4,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R4 A",
+          "QA L1 R4 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R4 A",
+          "qa-dec009-b": "QA L1 R4 B"
+        },
+        "ui": [
+          [
+            "QA L1 R4 A",
+            "QA L1 R4 B"
+          ],
+          [
+            "QA L1 R4 A",
+            "QA L1 R4 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2605
+      },
+      {
+        "lane": 1,
+        "index": 5,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R5 A",
+          "QA L1 R5 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R5 A",
+          "qa-dec009-b": "QA L1 R5 B"
+        },
+        "ui": [
+          [
+            "QA L1 R5 A",
+            "QA L1 R5 B"
+          ],
+          [
+            "QA L1 R5 A",
+            "QA L1 R5 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1517
+      },
+      {
+        "lane": 1,
+        "index": 6,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R6 A",
+          "QA L1 R6 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R6 A",
+          "qa-dec009-b": "QA L1 R6 B"
+        },
+        "ui": [
+          [
+            "QA L1 R6 A",
+            "QA L1 R6 B"
+          ],
+          [
+            "QA L1 R6 A",
+            "QA L1 R6 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2383
+      },
+      {
+        "lane": 1,
+        "index": 7,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R7 A",
+          "QA L1 R7 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R7 A",
+          "qa-dec009-b": "QA L1 R7 B"
+        },
+        "ui": [
+          [
+            "QA L1 R7 A",
+            "QA L1 R7 B"
+          ],
+          [
+            "QA L1 R7 A",
+            "QA L1 R7 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2312
+      },
+      {
+        "lane": 1,
+        "index": 8,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R8 A",
+          "QA L1 R8 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R8 A",
+          "qa-dec009-b": "QA L1 R8 B"
+        },
+        "ui": [
+          [
+            "QA L1 R8 A",
+            "QA L1 R8 B"
+          ],
+          [
+            "QA L1 R8 A",
+            "QA L1 R8 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2501
+      },
+      {
+        "lane": 1,
+        "index": 9,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R9 A",
+          "QA L1 R9 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R9 A",
+          "qa-dec009-b": "QA L1 R9 B"
+        },
+        "ui": [
+          [
+            "QA L1 R9 A",
+            "QA L1 R9 B"
+          ],
+          [
+            "QA L1 R9 A",
+            "QA L1 R9 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2596
+      },
+      {
+        "lane": 1,
+        "index": 10,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R10 A",
+          "QA L1 R10 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R10 A",
+          "qa-dec009-b": "QA L1 R10 B"
+        },
+        "ui": [
+          [
+            "QA L1 R10 A",
+            "QA L1 R10 B"
+          ],
+          [
+            "QA L1 R10 A",
+            "QA L1 R10 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2629
+      },
+      {
+        "lane": 1,
+        "index": 11,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R11 A",
+          "QA L1 R11 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R11 A",
+          "qa-dec009-b": "QA L1 R11 B"
+        },
+        "ui": [
+          [
+            "QA L1 R11 A",
+            "QA L1 R11 B"
+          ],
+          [
+            "QA L1 R11 A",
+            "QA L1 R11 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2539
+      },
+      {
+        "lane": 1,
+        "index": 12,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R12 A",
+          "QA L1 R12 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R12 A",
+          "qa-dec009-b": "QA L1 R12 B"
+        },
+        "ui": [
+          [
+            "QA L1 R12 A",
+            "QA L1 R12 B"
+          ],
+          [
+            "QA L1 R12 A",
+            "QA L1 R12 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2552
+      },
+      {
+        "lane": 1,
+        "index": 13,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R13 A",
+          "QA L1 R13 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R13 A",
+          "qa-dec009-b": "QA L1 R13 B"
+        },
+        "ui": [
+          [
+            "QA L1 R13 A",
+            "QA L1 R13 B"
+          ],
+          [
+            "QA L1 R13 A",
+            "QA L1 R13 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1474
+      },
+      {
+        "lane": 1,
+        "index": 14,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R14 A",
+          "QA L1 R14 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R14 A",
+          "qa-dec009-b": "QA L1 R14 B"
+        },
+        "ui": [
+          [
+            "QA L1 R14 A",
+            "QA L1 R14 B"
+          ],
+          [
+            "QA L1 R14 A",
+            "QA L1 R14 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2468
+      },
+      {
+        "lane": 1,
+        "index": 15,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R15 A",
+          "QA L1 R15 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R15 A",
+          "qa-dec009-b": "QA L1 R15 B"
+        },
+        "ui": [
+          [
+            "QA L1 R15 A",
+            "QA L1 R15 B"
+          ],
+          [
+            "QA L1 R15 A",
+            "QA L1 R15 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2574
+      },
+      {
+        "lane": 1,
+        "index": 16,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R16 A",
+          "QA L1 R16 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R16 A",
+          "qa-dec009-b": "QA L1 R16 B"
+        },
+        "ui": [
+          [
+            "QA L1 R16 A",
+            "QA L1 R16 B"
+          ],
+          [
+            "QA L1 R16 A",
+            "QA L1 R16 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1383
+      },
+      {
+        "lane": 1,
+        "index": 17,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R17 A",
+          "QA L1 R17 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R17 A",
+          "qa-dec009-b": "QA L1 R17 B"
+        },
+        "ui": [
+          [
+            "QA L1 R17 A",
+            "QA L1 R17 B"
+          ],
+          [
+            "QA L1 R17 A",
+            "QA L1 R17 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2630
+      },
+      {
+        "lane": 1,
+        "index": 18,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R18 A",
+          "QA L1 R18 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R18 A",
+          "qa-dec009-b": "QA L1 R18 B"
+        },
+        "ui": [
+          [
+            "QA L1 R18 A",
+            "QA L1 R18 B"
+          ],
+          [
+            "QA L1 R18 A",
+            "QA L1 R18 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2456
+      },
+      {
+        "lane": 1,
+        "index": 19,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R19 A",
+          "QA L1 R19 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R19 A",
+          "qa-dec009-b": "QA L1 R19 B"
+        },
+        "ui": [
+          [
+            "QA L1 R19 A",
+            "QA L1 R19 B"
+          ],
+          [
+            "QA L1 R19 A",
+            "QA L1 R19 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2573
+      },
+      {
+        "lane": 1,
+        "index": 20,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R20 A",
+          "QA L1 R20 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R20 A",
+          "qa-dec009-b": "QA L1 R20 B"
+        },
+        "ui": [
+          [
+            "QA L1 R20 A",
+            "QA L1 R20 B"
+          ],
+          [
+            "QA L1 R20 A",
+            "QA L1 R20 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2587
+      },
+      {
+        "lane": 1,
+        "index": 21,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R21 A",
+          "QA L1 R21 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R21 A",
+          "qa-dec009-b": "QA L1 R21 B"
+        },
+        "ui": [
+          [
+            "QA L1 R21 A",
+            "QA L1 R21 B"
+          ],
+          [
+            "QA L1 R21 A",
+            "QA L1 R21 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2674
+      },
+      {
+        "lane": 1,
+        "index": 22,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R22 A",
+          "QA L1 R22 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R22 A",
+          "qa-dec009-b": "QA L1 R22 B"
+        },
+        "ui": [
+          [
+            "QA L1 R22 A",
+            "QA L1 R22 B"
+          ],
+          [
+            "QA L1 R22 A",
+            "QA L1 R22 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2713
+      },
+      {
+        "lane": 1,
+        "index": 23,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R23 A",
+          "QA L1 R23 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R23 A",
+          "qa-dec009-b": "QA L1 R23 B"
+        },
+        "ui": [
+          [
+            "QA L1 R23 A",
+            "QA L1 R23 B"
+          ],
+          [
+            "QA L1 R23 A",
+            "QA L1 R23 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2582
+      },
+      {
+        "lane": 1,
+        "index": 24,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R24 A",
+          "QA L1 R24 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R24 A",
+          "qa-dec009-b": "QA L1 R24 B"
+        },
+        "ui": [
+          [
+            "QA L1 R24 A",
+            "QA L1 R24 B"
+          ],
+          [
+            "QA L1 R24 A",
+            "QA L1 R24 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1837
+      },
+      {
+        "lane": 1,
+        "index": 25,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R25 A",
+          "QA L1 R25 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R25 A",
+          "qa-dec009-b": "QA L1 R25 B"
+        },
+        "ui": [
+          [
+            "QA L1 R25 A",
+            "QA L1 R25 B"
+          ],
+          [
+            "QA L1 R25 A",
+            "QA L1 R25 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1467
+      },
+      {
+        "lane": 1,
+        "index": 26,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R26 A",
+          "QA L1 R26 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R26 A",
+          "qa-dec009-b": "QA L1 R26 B"
+        },
+        "ui": [
+          [
+            "QA L1 R26 A",
+            "QA L1 R26 B"
+          ],
+          [
+            "QA L1 R26 A",
+            "QA L1 R26 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2693
+      },
+      {
+        "lane": 1,
+        "index": 27,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R27 A",
+          "QA L1 R27 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R27 A",
+          "qa-dec009-b": "QA L1 R27 B"
+        },
+        "ui": [
+          [
+            "QA L1 R27 A",
+            "QA L1 R27 B"
+          ],
+          [
+            "QA L1 R27 A",
+            "QA L1 R27 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2604
+      },
+      {
+        "lane": 1,
+        "index": 28,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R28 A",
+          "QA L1 R28 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R28 A",
+          "qa-dec009-b": "QA L1 R28 B"
+        },
+        "ui": [
+          [
+            "QA L1 R28 A",
+            "QA L1 R28 B"
+          ],
+          [
+            "QA L1 R28 A",
+            "QA L1 R28 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2587
+      },
+      {
+        "lane": 1,
+        "index": 29,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R29 A",
+          "QA L1 R29 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R29 A",
+          "qa-dec009-b": "QA L1 R29 B"
+        },
+        "ui": [
+          [
+            "QA L1 R29 A",
+            "QA L1 R29 B"
+          ],
+          [
+            "QA L1 R29 A",
+            "QA L1 R29 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2408
+      },
+      {
+        "lane": 1,
+        "index": 30,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R30 A",
+          "QA L1 R30 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R30 A",
+          "qa-dec009-b": "QA L1 R30 B"
+        },
+        "ui": [
+          [
+            "QA L1 R30 A",
+            "QA L1 R30 B"
+          ],
+          [
+            "QA L1 R30 A",
+            "QA L1 R30 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2666
+      },
+      {
+        "lane": 1,
+        "index": 31,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R31 A",
+          "QA L1 R31 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R31 A",
+          "qa-dec009-b": "QA L1 R31 B"
+        },
+        "ui": [
+          [
+            "QA L1 R31 A",
+            "QA L1 R31 B"
+          ],
+          [
+            "QA L1 R31 A",
+            "QA L1 R31 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2462
+      },
+      {
+        "lane": 1,
+        "index": 32,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R32 A",
+          "QA L1 R32 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R32 A",
+          "qa-dec009-b": "QA L1 R32 B"
+        },
+        "ui": [
+          [
+            "QA L1 R32 A",
+            "QA L1 R32 B"
+          ],
+          [
+            "QA L1 R32 A",
+            "QA L1 R32 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2640
+      },
+      {
+        "lane": 1,
+        "index": 33,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R33 A",
+          "QA L1 R33 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R33 A",
+          "qa-dec009-b": "QA L1 R33 B"
+        },
+        "ui": [
+          [
+            "QA L1 R33 A",
+            "QA L1 R33 B"
+          ],
+          [
+            "QA L1 R33 A",
+            "QA L1 R33 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2626
+      },
+      {
+        "lane": 1,
+        "index": 34,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R34 A",
+          "QA L1 R34 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R34 A",
+          "qa-dec009-b": "QA L1 R34 B"
+        },
+        "ui": [
+          [
+            "QA L1 R34 A",
+            "QA L1 R34 B"
+          ],
+          [
+            "QA L1 R34 A",
+            "QA L1 R34 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2355
+      },
+      {
+        "lane": 1,
+        "index": 35,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R35 A",
+          "QA L1 R35 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R35 A",
+          "qa-dec009-b": "QA L1 R35 B"
+        },
+        "ui": [
+          [
+            "QA L1 R35 A",
+            "QA L1 R35 B"
+          ],
+          [
+            "QA L1 R35 A",
+            "QA L1 R35 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1376
+      },
+      {
+        "lane": 1,
+        "index": 36,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L1 R36 A",
+          "QA L1 R36 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L1 R36 A",
+          "qa-dec009-b": "QA L1 R36 B"
+        },
+        "ui": [
+          [
+            "QA L1 R36 A",
+            "QA L1 R36 B"
+          ],
+          [
+            "QA L1 R36 A",
+            "QA L1 R36 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2327
+      },
+      {
+        "lane": 2,
+        "index": 1,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R1 A",
+          "QA L2 R1 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R1 A",
+          "qa-dec009-b": "QA L2 R1 B"
+        },
+        "ui": [
+          [
+            "QA L2 R1 A",
+            "QA L2 R1 B"
+          ],
+          [
+            "QA L2 R1 A",
+            "QA L2 R1 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 4879
+      },
+      {
+        "lane": 2,
+        "index": 2,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R2 A",
+          "QA L2 R2 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R2 A",
+          "qa-dec009-b": "QA L2 R2 B"
+        },
+        "ui": [
+          [
+            "QA L2 R2 A",
+            "QA L2 R2 B"
+          ],
+          [
+            "QA L2 R2 A",
+            "QA L2 R2 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2784
+      },
+      {
+        "lane": 2,
+        "index": 3,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R3 A",
+          "QA L2 R3 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R3 A",
+          "qa-dec009-b": "QA L2 R3 B"
+        },
+        "ui": [
+          [
+            "QA L2 R3 A",
+            "QA L2 R3 B"
+          ],
+          [
+            "QA L2 R3 A",
+            "QA L2 R3 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2578
+      },
+      {
+        "lane": 2,
+        "index": 4,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R4 A",
+          "QA L2 R4 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R4 A",
+          "qa-dec009-b": "QA L2 R4 B"
+        },
+        "ui": [
+          [
+            "QA L2 R4 A",
+            "QA L2 R4 B"
+          ],
+          [
+            "QA L2 R4 A",
+            "QA L2 R4 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2639
+      },
+      {
+        "lane": 2,
+        "index": 5,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R5 A",
+          "QA L2 R5 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R5 A",
+          "qa-dec009-b": "QA L2 R5 B"
+        },
+        "ui": [
+          [
+            "QA L2 R5 A",
+            "QA L2 R5 B"
+          ],
+          [
+            "QA L2 R5 A",
+            "QA L2 R5 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2670
+      },
+      {
+        "lane": 2,
+        "index": 6,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R6 A",
+          "QA L2 R6 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R6 A",
+          "qa-dec009-b": "QA L2 R6 B"
+        },
+        "ui": [
+          [
+            "QA L2 R6 A",
+            "QA L2 R6 B"
+          ],
+          [
+            "QA L2 R6 A",
+            "QA L2 R6 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2419
+      },
+      {
+        "lane": 2,
+        "index": 7,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R7 A",
+          "QA L2 R7 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R7 A",
+          "qa-dec009-b": "QA L2 R7 B"
+        },
+        "ui": [
+          [
+            "QA L2 R7 A",
+            "QA L2 R7 B"
+          ],
+          [
+            "QA L2 R7 A",
+            "QA L2 R7 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1364
+      },
+      {
+        "lane": 2,
+        "index": 8,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R8 A",
+          "QA L2 R8 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R8 A",
+          "qa-dec009-b": "QA L2 R8 B"
+        },
+        "ui": [
+          [
+            "QA L2 R8 A",
+            "QA L2 R8 B"
+          ],
+          [
+            "QA L2 R8 A",
+            "QA L2 R8 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2539
+      },
+      {
+        "lane": 2,
+        "index": 9,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R9 A",
+          "QA L2 R9 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R9 A",
+          "qa-dec009-b": "QA L2 R9 B"
+        },
+        "ui": [
+          [
+            "QA L2 R9 A",
+            "QA L2 R9 B"
+          ],
+          [
+            "QA L2 R9 A",
+            "QA L2 R9 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1609
+      },
+      {
+        "lane": 2,
+        "index": 10,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R10 A",
+          "QA L2 R10 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R10 A",
+          "qa-dec009-b": "QA L2 R10 B"
+        },
+        "ui": [
+          [
+            "QA L2 R10 A",
+            "QA L2 R10 B"
+          ],
+          [
+            "QA L2 R10 A",
+            "QA L2 R10 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2527
+      },
+      {
+        "lane": 2,
+        "index": 11,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R11 A",
+          "QA L2 R11 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R11 A",
+          "qa-dec009-b": "QA L2 R11 B"
+        },
+        "ui": [
+          [
+            "QA L2 R11 A",
+            "QA L2 R11 B"
+          ],
+          [
+            "QA L2 R11 A",
+            "QA L2 R11 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2445
+      },
+      {
+        "lane": 2,
+        "index": 12,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R12 A",
+          "QA L2 R12 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R12 A",
+          "qa-dec009-b": "QA L2 R12 B"
+        },
+        "ui": [
+          [
+            "QA L2 R12 A",
+            "QA L2 R12 B"
+          ],
+          [
+            "QA L2 R12 A",
+            "QA L2 R12 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2455
+      },
+      {
+        "lane": 2,
+        "index": 13,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R13 A",
+          "QA L2 R13 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R13 A",
+          "qa-dec009-b": "QA L2 R13 B"
+        },
+        "ui": [
+          [
+            "QA L2 R13 A",
+            "QA L2 R13 B"
+          ],
+          [
+            "QA L2 R13 A",
+            "QA L2 R13 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2385
+      },
+      {
+        "lane": 2,
+        "index": 14,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R14 A",
+          "QA L2 R14 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R14 A",
+          "qa-dec009-b": "QA L2 R14 B"
+        },
+        "ui": [
+          [
+            "QA L2 R14 A",
+            "QA L2 R14 B"
+          ],
+          [
+            "QA L2 R14 A",
+            "QA L2 R14 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2632
+      },
+      {
+        "lane": 2,
+        "index": 15,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R15 A",
+          "QA L2 R15 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R15 A",
+          "qa-dec009-b": "QA L2 R15 B"
+        },
+        "ui": [
+          [
+            "QA L2 R15 A",
+            "QA L2 R15 B"
+          ],
+          [
+            "QA L2 R15 A",
+            "QA L2 R15 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1410
+      },
+      {
+        "lane": 2,
+        "index": 16,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R16 A",
+          "QA L2 R16 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R16 A",
+          "qa-dec009-b": "QA L2 R16 B"
+        },
+        "ui": [
+          [
+            "QA L2 R16 A",
+            "QA L2 R16 B"
+          ],
+          [
+            "QA L2 R16 A",
+            "QA L2 R16 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2531
+      },
+      {
+        "lane": 2,
+        "index": 17,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R17 A",
+          "QA L2 R17 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R17 A",
+          "qa-dec009-b": "QA L2 R17 B"
+        },
+        "ui": [
+          [
+            "QA L2 R17 A",
+            "QA L2 R17 B"
+          ],
+          [
+            "QA L2 R17 A",
+            "QA L2 R17 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2699
+      },
+      {
+        "lane": 2,
+        "index": 18,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R18 A",
+          "QA L2 R18 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R18 A",
+          "qa-dec009-b": "QA L2 R18 B"
+        },
+        "ui": [
+          [
+            "QA L2 R18 A",
+            "QA L2 R18 B"
+          ],
+          [
+            "QA L2 R18 A",
+            "QA L2 R18 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2540
+      },
+      {
+        "lane": 2,
+        "index": 19,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R19 A",
+          "QA L2 R19 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R19 A",
+          "qa-dec009-b": "QA L2 R19 B"
+        },
+        "ui": [
+          [
+            "QA L2 R19 A",
+            "QA L2 R19 B"
+          ],
+          [
+            "QA L2 R19 A",
+            "QA L2 R19 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2672
+      },
+      {
+        "lane": 2,
+        "index": 20,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R20 A",
+          "QA L2 R20 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R20 A",
+          "qa-dec009-b": "QA L2 R20 B"
+        },
+        "ui": [
+          [
+            "QA L2 R20 A",
+            "QA L2 R20 B"
+          ],
+          [
+            "QA L2 R20 A",
+            "QA L2 R20 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2780
+      },
+      {
+        "lane": 2,
+        "index": 21,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R21 A",
+          "QA L2 R21 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R21 A",
+          "qa-dec009-b": "QA L2 R21 B"
+        },
+        "ui": [
+          [
+            "QA L2 R21 A",
+            "QA L2 R21 B"
+          ],
+          [
+            "QA L2 R21 A",
+            "QA L2 R21 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2609
+      },
+      {
+        "lane": 2,
+        "index": 22,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R22 A",
+          "QA L2 R22 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R22 A",
+          "qa-dec009-b": "QA L2 R22 B"
+        },
+        "ui": [
+          [
+            "QA L2 R22 A",
+            "QA L2 R22 B"
+          ],
+          [
+            "QA L2 R22 A",
+            "QA L2 R22 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1594
+      },
+      {
+        "lane": 2,
+        "index": 23,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R23 A",
+          "QA L2 R23 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R23 A",
+          "qa-dec009-b": "QA L2 R23 B"
+        },
+        "ui": [
+          [
+            "QA L2 R23 A",
+            "QA L2 R23 B"
+          ],
+          [
+            "QA L2 R23 A",
+            "QA L2 R23 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2585
+      },
+      {
+        "lane": 2,
+        "index": 24,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R24 A",
+          "QA L2 R24 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R24 A",
+          "qa-dec009-b": "QA L2 R24 B"
+        },
+        "ui": [
+          [
+            "QA L2 R24 A",
+            "QA L2 R24 B"
+          ],
+          [
+            "QA L2 R24 A",
+            "QA L2 R24 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1580
+      },
+      {
+        "lane": 2,
+        "index": 25,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R25 A",
+          "QA L2 R25 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R25 A",
+          "qa-dec009-b": "QA L2 R25 B"
+        },
+        "ui": [
+          [
+            "QA L2 R25 A",
+            "QA L2 R25 B"
+          ],
+          [
+            "QA L2 R25 A",
+            "QA L2 R25 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2900
+      },
+      {
+        "lane": 2,
+        "index": 26,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R26 A",
+          "QA L2 R26 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R26 A",
+          "qa-dec009-b": "QA L2 R26 B"
+        },
+        "ui": [
+          [
+            "QA L2 R26 A",
+            "QA L2 R26 B"
+          ],
+          [
+            "QA L2 R26 A",
+            "QA L2 R26 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2608
+      },
+      {
+        "lane": 2,
+        "index": 27,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R27 A",
+          "QA L2 R27 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R27 A",
+          "qa-dec009-b": "QA L2 R27 B"
+        },
+        "ui": [
+          [
+            "QA L2 R27 A",
+            "QA L2 R27 B"
+          ],
+          [
+            "QA L2 R27 A",
+            "QA L2 R27 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2570
+      },
+      {
+        "lane": 2,
+        "index": 28,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R28 A",
+          "QA L2 R28 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R28 A",
+          "qa-dec009-b": "QA L2 R28 B"
+        },
+        "ui": [
+          [
+            "QA L2 R28 A",
+            "QA L2 R28 B"
+          ],
+          [
+            "QA L2 R28 A",
+            "QA L2 R28 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2583
+      },
+      {
+        "lane": 2,
+        "index": 29,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R29 A",
+          "QA L2 R29 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R29 A",
+          "qa-dec009-b": "QA L2 R29 B"
+        },
+        "ui": [
+          [
+            "QA L2 R29 A",
+            "QA L2 R29 B"
+          ],
+          [
+            "QA L2 R29 A",
+            "QA L2 R29 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2429
+      },
+      {
+        "lane": 2,
+        "index": 30,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R30 A",
+          "QA L2 R30 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R30 A",
+          "qa-dec009-b": "QA L2 R30 B"
+        },
+        "ui": [
+          [
+            "QA L2 R30 A",
+            "QA L2 R30 B"
+          ],
+          [
+            "QA L2 R30 A",
+            "QA L2 R30 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2579
+      },
+      {
+        "lane": 2,
+        "index": 31,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R31 A",
+          "QA L2 R31 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R31 A",
+          "qa-dec009-b": "QA L2 R31 B"
+        },
+        "ui": [
+          [
+            "QA L2 R31 A",
+            "QA L2 R31 B"
+          ],
+          [
+            "QA L2 R31 A",
+            "QA L2 R31 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2532
+      },
+      {
+        "lane": 2,
+        "index": 32,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R32 A",
+          "QA L2 R32 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R32 A",
+          "qa-dec009-b": "QA L2 R32 B"
+        },
+        "ui": [
+          [
+            "QA L2 R32 A",
+            "QA L2 R32 B"
+          ],
+          [
+            "QA L2 R32 A",
+            "QA L2 R32 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2468
+      },
+      {
+        "lane": 2,
+        "index": 33,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R33 A",
+          "QA L2 R33 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R33 A",
+          "qa-dec009-b": "QA L2 R33 B"
+        },
+        "ui": [
+          [
+            "QA L2 R33 A",
+            "QA L2 R33 B"
+          ],
+          [
+            "QA L2 R33 A",
+            "QA L2 R33 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1443
+      },
+      {
+        "lane": 2,
+        "index": 34,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R34 A",
+          "QA L2 R34 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R34 A",
+          "qa-dec009-b": "QA L2 R34 B"
+        },
+        "ui": [
+          [
+            "QA L2 R34 A",
+            "QA L2 R34 B"
+          ],
+          [
+            "QA L2 R34 A",
+            "QA L2 R34 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2552
+      },
+      {
+        "lane": 2,
+        "index": 35,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R35 A",
+          "QA L2 R35 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R35 A",
+          "qa-dec009-b": "QA L2 R35 B"
+        },
+        "ui": [
+          [
+            "QA L2 R35 A",
+            "QA L2 R35 B"
+          ],
+          [
+            "QA L2 R35 A",
+            "QA L2 R35 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2549
+      },
+      {
+        "lane": 2,
+        "index": 36,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L2 R36 A",
+          "QA L2 R36 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L2 R36 A",
+          "qa-dec009-b": "QA L2 R36 B"
+        },
+        "ui": [
+          [
+            "QA L2 R36 A",
+            "QA L2 R36 B"
+          ],
+          [
+            "QA L2 R36 A",
+            "QA L2 R36 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2302
+      },
+      {
+        "lane": 3,
+        "index": 1,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R1 A",
+          "QA L3 R1 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R1 A",
+          "qa-dec009-b": "QA L3 R1 B"
+        },
+        "ui": [
+          [
+            "QA L3 R1 A",
+            "QA L3 R1 B"
+          ],
+          [
+            "QA L3 R1 A",
+            "QA L3 R1 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 4303
+      },
+      {
+        "lane": 3,
+        "index": 2,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R2 A",
+          "QA L3 R2 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R2 A",
+          "qa-dec009-b": "QA L3 R2 B"
+        },
+        "ui": [
+          [
+            "QA L3 R2 A",
+            "QA L3 R2 B"
+          ],
+          [
+            "QA L3 R2 A",
+            "QA L3 R2 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2695
+      },
+      {
+        "lane": 3,
+        "index": 3,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R3 A",
+          "QA L3 R3 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R3 A",
+          "qa-dec009-b": "QA L3 R3 B"
+        },
+        "ui": [
+          [
+            "QA L3 R3 A",
+            "QA L3 R3 B"
+          ],
+          [
+            "QA L3 R3 A",
+            "QA L3 R3 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2718
+      },
+      {
+        "lane": 3,
+        "index": 4,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R4 A",
+          "QA L3 R4 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R4 A",
+          "qa-dec009-b": "QA L3 R4 B"
+        },
+        "ui": [
+          [
+            "QA L3 R4 A",
+            "QA L3 R4 B"
+          ],
+          [
+            "QA L3 R4 A",
+            "QA L3 R4 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2469
+      },
+      {
+        "lane": 3,
+        "index": 5,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R5 A",
+          "QA L3 R5 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R5 A",
+          "qa-dec009-b": "QA L3 R5 B"
+        },
+        "ui": [
+          [
+            "QA L3 R5 A",
+            "QA L3 R5 B"
+          ],
+          [
+            "QA L3 R5 A",
+            "QA L3 R5 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1469
+      },
+      {
+        "lane": 3,
+        "index": 6,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R6 A",
+          "QA L3 R6 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R6 A",
+          "qa-dec009-b": "QA L3 R6 B"
+        },
+        "ui": [
+          [
+            "QA L3 R6 A",
+            "QA L3 R6 B"
+          ],
+          [
+            "QA L3 R6 A",
+            "QA L3 R6 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1406
+      },
+      {
+        "lane": 3,
+        "index": 7,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R7 A",
+          "QA L3 R7 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R7 A",
+          "qa-dec009-b": "QA L3 R7 B"
+        },
+        "ui": [
+          [
+            "QA L3 R7 A",
+            "QA L3 R7 B"
+          ],
+          [
+            "QA L3 R7 A",
+            "QA L3 R7 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2494
+      },
+      {
+        "lane": 3,
+        "index": 8,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R8 A",
+          "QA L3 R8 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R8 A",
+          "qa-dec009-b": "QA L3 R8 B"
+        },
+        "ui": [
+          [
+            "QA L3 R8 A",
+            "QA L3 R8 B"
+          ],
+          [
+            "QA L3 R8 A",
+            "QA L3 R8 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2391
+      },
+      {
+        "lane": 3,
+        "index": 9,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R9 A",
+          "QA L3 R9 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R9 A",
+          "qa-dec009-b": "QA L3 R9 B"
+        },
+        "ui": [
+          [
+            "QA L3 R9 A",
+            "QA L3 R9 B"
+          ],
+          [
+            "QA L3 R9 A",
+            "QA L3 R9 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2391
+      },
+      {
+        "lane": 3,
+        "index": 10,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R10 A",
+          "QA L3 R10 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R10 A",
+          "qa-dec009-b": "QA L3 R10 B"
+        },
+        "ui": [
+          [
+            "QA L3 R10 A",
+            "QA L3 R10 B"
+          ],
+          [
+            "QA L3 R10 A",
+            "QA L3 R10 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2588
+      },
+      {
+        "lane": 3,
+        "index": 11,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R11 A",
+          "QA L3 R11 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R11 A",
+          "qa-dec009-b": "QA L3 R11 B"
+        },
+        "ui": [
+          [
+            "QA L3 R11 A",
+            "QA L3 R11 B"
+          ],
+          [
+            "QA L3 R11 A",
+            "QA L3 R11 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2628
+      },
+      {
+        "lane": 3,
+        "index": 12,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R12 A",
+          "QA L3 R12 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R12 A",
+          "qa-dec009-b": "QA L3 R12 B"
+        },
+        "ui": [
+          [
+            "QA L3 R12 A",
+            "QA L3 R12 B"
+          ],
+          [
+            "QA L3 R12 A",
+            "QA L3 R12 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2513
+      },
+      {
+        "lane": 3,
+        "index": 13,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R13 A",
+          "QA L3 R13 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R13 A",
+          "qa-dec009-b": "QA L3 R13 B"
+        },
+        "ui": [
+          [
+            "QA L3 R13 A",
+            "QA L3 R13 B"
+          ],
+          [
+            "QA L3 R13 A",
+            "QA L3 R13 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2487
+      },
+      {
+        "lane": 3,
+        "index": 14,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R14 A",
+          "QA L3 R14 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R14 A",
+          "qa-dec009-b": "QA L3 R14 B"
+        },
+        "ui": [
+          [
+            "QA L3 R14 A",
+            "QA L3 R14 B"
+          ],
+          [
+            "QA L3 R14 A",
+            "QA L3 R14 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2553
+      },
+      {
+        "lane": 3,
+        "index": 15,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R15 A",
+          "QA L3 R15 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R15 A",
+          "qa-dec009-b": "QA L3 R15 B"
+        },
+        "ui": [
+          [
+            "QA L3 R15 A",
+            "QA L3 R15 B"
+          ],
+          [
+            "QA L3 R15 A",
+            "QA L3 R15 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2502
+      },
+      {
+        "lane": 3,
+        "index": 16,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R16 A",
+          "QA L3 R16 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R16 A",
+          "qa-dec009-b": "QA L3 R16 B"
+        },
+        "ui": [
+          [
+            "QA L3 R16 A",
+            "QA L3 R16 B"
+          ],
+          [
+            "QA L3 R16 A",
+            "QA L3 R16 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2522
+      },
+      {
+        "lane": 3,
+        "index": 17,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R17 A",
+          "QA L3 R17 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R17 A",
+          "qa-dec009-b": "QA L3 R17 B"
+        },
+        "ui": [
+          [
+            "QA L3 R17 A",
+            "QA L3 R17 B"
+          ],
+          [
+            "QA L3 R17 A",
+            "QA L3 R17 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1402
+      },
+      {
+        "lane": 3,
+        "index": 18,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R18 A",
+          "QA L3 R18 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R18 A",
+          "qa-dec009-b": "QA L3 R18 B"
+        },
+        "ui": [
+          [
+            "QA L3 R18 A",
+            "QA L3 R18 B"
+          ],
+          [
+            "QA L3 R18 A",
+            "QA L3 R18 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2591
+      },
+      {
+        "lane": 3,
+        "index": 19,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R19 A",
+          "QA L3 R19 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R19 A",
+          "qa-dec009-b": "QA L3 R19 B"
+        },
+        "ui": [
+          [
+            "QA L3 R19 A",
+            "QA L3 R19 B"
+          ],
+          [
+            "QA L3 R19 A",
+            "QA L3 R19 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1455
+      },
+      {
+        "lane": 3,
+        "index": 20,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R20 A",
+          "QA L3 R20 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R20 A",
+          "qa-dec009-b": "QA L3 R20 B"
+        },
+        "ui": [
+          [
+            "QA L3 R20 A",
+            "QA L3 R20 B"
+          ],
+          [
+            "QA L3 R20 A",
+            "QA L3 R20 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2689
+      },
+      {
+        "lane": 3,
+        "index": 21,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R21 A",
+          "QA L3 R21 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R21 A",
+          "qa-dec009-b": "QA L3 R21 B"
+        },
+        "ui": [
+          [
+            "QA L3 R21 A",
+            "QA L3 R21 B"
+          ],
+          [
+            "QA L3 R21 A",
+            "QA L3 R21 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2802
+      },
+      {
+        "lane": 3,
+        "index": 22,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R22 A",
+          "QA L3 R22 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R22 A",
+          "qa-dec009-b": "QA L3 R22 B"
+        },
+        "ui": [
+          [
+            "QA L3 R22 A",
+            "QA L3 R22 B"
+          ],
+          [
+            "QA L3 R22 A",
+            "QA L3 R22 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2554
+      },
+      {
+        "lane": 3,
+        "index": 23,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R23 A",
+          "QA L3 R23 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R23 A",
+          "qa-dec009-b": "QA L3 R23 B"
+        },
+        "ui": [
+          [
+            "QA L3 R23 A",
+            "QA L3 R23 B"
+          ],
+          [
+            "QA L3 R23 A",
+            "QA L3 R23 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2460
+      },
+      {
+        "lane": 3,
+        "index": 24,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R24 A",
+          "QA L3 R24 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R24 A",
+          "qa-dec009-b": "QA L3 R24 B"
+        },
+        "ui": [
+          [
+            "QA L3 R24 A",
+            "QA L3 R24 B"
+          ],
+          [
+            "QA L3 R24 A",
+            "QA L3 R24 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2707
+      },
+      {
+        "lane": 3,
+        "index": 25,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R25 A",
+          "QA L3 R25 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R25 A",
+          "qa-dec009-b": "QA L3 R25 B"
+        },
+        "ui": [
+          [
+            "QA L3 R25 A",
+            "QA L3 R25 B"
+          ],
+          [
+            "QA L3 R25 A",
+            "QA L3 R25 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2868
+      },
+      {
+        "lane": 3,
+        "index": 26,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R26 A",
+          "QA L3 R26 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R26 A",
+          "qa-dec009-b": "QA L3 R26 B"
+        },
+        "ui": [
+          [
+            "QA L3 R26 A",
+            "QA L3 R26 B"
+          ],
+          [
+            "QA L3 R26 A",
+            "QA L3 R26 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2652
+      },
+      {
+        "lane": 3,
+        "index": 27,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R27 A",
+          "QA L3 R27 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R27 A",
+          "qa-dec009-b": "QA L3 R27 B"
+        },
+        "ui": [
+          [
+            "QA L3 R27 A",
+            "QA L3 R27 B"
+          ],
+          [
+            "QA L3 R27 A",
+            "QA L3 R27 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2616
+      },
+      {
+        "lane": 3,
+        "index": 28,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R28 A",
+          "QA L3 R28 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R28 A",
+          "qa-dec009-b": "QA L3 R28 B"
+        },
+        "ui": [
+          [
+            "QA L3 R28 A",
+            "QA L3 R28 B"
+          ],
+          [
+            "QA L3 R28 A",
+            "QA L3 R28 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1405
+      },
+      {
+        "lane": 3,
+        "index": 29,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R29 A",
+          "QA L3 R29 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R29 A",
+          "qa-dec009-b": "QA L3 R29 B"
+        },
+        "ui": [
+          [
+            "QA L3 R29 A",
+            "QA L3 R29 B"
+          ],
+          [
+            "QA L3 R29 A",
+            "QA L3 R29 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2461
+      },
+      {
+        "lane": 3,
+        "index": 30,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R30 A",
+          "QA L3 R30 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R30 A",
+          "qa-dec009-b": "QA L3 R30 B"
+        },
+        "ui": [
+          [
+            "QA L3 R30 A",
+            "QA L3 R30 B"
+          ],
+          [
+            "QA L3 R30 A",
+            "QA L3 R30 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1467
+      },
+      {
+        "lane": 3,
+        "index": 31,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R31 A",
+          "QA L3 R31 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R31 A",
+          "qa-dec009-b": "QA L3 R31 B"
+        },
+        "ui": [
+          [
+            "QA L3 R31 A",
+            "QA L3 R31 B"
+          ],
+          [
+            "QA L3 R31 A",
+            "QA L3 R31 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2511
+      },
+      {
+        "lane": 3,
+        "index": 32,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R32 A",
+          "QA L3 R32 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R32 A",
+          "qa-dec009-b": "QA L3 R32 B"
+        },
+        "ui": [
+          [
+            "QA L3 R32 A",
+            "QA L3 R32 B"
+          ],
+          [
+            "QA L3 R32 A",
+            "QA L3 R32 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2397
+      },
+      {
+        "lane": 3,
+        "index": 33,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R33 A",
+          "QA L3 R33 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R33 A",
+          "qa-dec009-b": "QA L3 R33 B"
+        },
+        "ui": [
+          [
+            "QA L3 R33 A",
+            "QA L3 R33 B"
+          ],
+          [
+            "QA L3 R33 A",
+            "QA L3 R33 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2591
+      },
+      {
+        "lane": 3,
+        "index": 34,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R34 A",
+          "QA L3 R34 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R34 A",
+          "qa-dec009-b": "QA L3 R34 B"
+        },
+        "ui": [
+          [
+            "QA L3 R34 A",
+            "QA L3 R34 B"
+          ],
+          [
+            "QA L3 R34 A",
+            "QA L3 R34 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1403
+      },
+      {
+        "lane": 3,
+        "index": 35,
+        "order": [
+          "B",
+          "A"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R35 A",
+          "QA L3 R35 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R35 A",
+          "qa-dec009-b": "QA L3 R35 B"
+        },
+        "ui": [
+          [
+            "QA L3 R35 A",
+            "QA L3 R35 B"
+          ],
+          [
+            "QA L3 R35 A",
+            "QA L3 R35 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 2,
+          "qa-dec009-b": 1
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 2583
+      },
+      {
+        "lane": 3,
+        "index": 36,
+        "order": [
+          "A",
+          "B"
+        ],
+        "errors": [],
+        "wanted": [
+          "QA L3 R36 A",
+          "QA L3 R36 B"
+        ],
+        "diskTitles": {
+          "qa-dec009-a": "QA L3 R36 A",
+          "qa-dec009-b": "QA L3 R36 B"
+        },
+        "ui": [
+          [
+            "QA L3 R36 A",
+            "QA L3 R36 B"
+          ],
+          [
+            "QA L3 R36 A",
+            "QA L3 R36 B"
+          ]
+        ],
+        "retained": true,
+        "revision": 2,
+        "projectRevisions": {
+          "qa-dec009-a": 1,
+          "qa-dec009-b": 2
+        },
+        "complete": true,
+        "pass": true,
+        "durationMs": 1431
+      }
+    ]
+  },
+  "nativeFirstCommit": {
+    "A": 51,
+    "B": 57
+  },
+  "nonScoringCalibration": {
+    "note": "Observer polled IndexedDB directly after action dispatch; replaced by non-acquiring lock query in scored run.",
+    "completed": 108,
+    "lost": 0
+  },
+  "staleReadInjectionControl": {
+    "revision": "c2b23d83b38afff532752bdca2810a57fcfa45c3",
+    "mode": "stale-control",
+    "node": "v24.22.3",
+    "lanes": 1,
+    "count": 1,
+    "started": 1,
+    "completed": 1,
+    "aborted": 0,
+    "lost": 1,
+    "wrongRevision": 1,
+    "results": [
+      {
+        "browser": "158.0.8127.89",
+        "lane": 1,
+        "iteration": 1,
+        "order": [
+          "A",
+          "B"
+        ],
+        "revision": 1,
+        "diskTitles": {
+          "diag-a": "Проект A",
+          "diag-b": "Независимая правка B"
+        },
+        "visible": [
+          [
+            "Независимая правка B",
+            "Проект A"
+          ],
+          [
+            "Независимая правка B",
+            "Проект A"
+          ]
+        ],
+        "both": false,
+        "errors": [],
+        "trace": [
+          {
+            "tab": "A",
+            "event": "request",
+            "ms": 3920.60009765625
+          },
+          {
+            "tab": "A",
+            "event": "acquired",
+            "ms": 3992.300048828125
+          },
+          {
+            "tab": "A",
+            "event": "read",
+            "ms": 3993.39990234375,
+            "native": {
+              "revision": 0,
+              "titles": [
+                "Проект A",
+                "Проект B"
+              ]
+            },
+            "returned": {
+              "revision": 0,
+              "titles": [
+                "Проект A",
+                "Проект B"
+              ]
+            },
+            "simulated": false
+          },
+          {
+            "tab": "A",
+            "event": "write",
+            "ms": 3994.39990234375,
+            "revision": 1,
+            "titles": [
+              "Независимая правка A",
+              "Проект B"
+            ]
+          },
+          {
+            "tab": "A",
+            "event": "write-returned",
+            "ms": 3994.699951171875,
+            "revision": 1,
+            "titles": [
+              "Независимая правка A",
+              "Проект B"
+            ]
+          },
+          {
+            "tab": "A",
+            "event": "callback-settled",
+            "ms": 3995
+          },
+          {
+            "tab": "A",
+            "event": "released",
+            "ms": 3995.300048828125
+          },
+          {
+            "tab": "B",
+            "event": "request",
+            "ms": 4079.60009765625
+          },
+          {
+            "tab": "B",
+            "event": "acquired",
+            "ms": 4148.699951171875
+          },
+          {
+            "tab": "B",
+            "event": "read",
+            "ms": 4149.60009765625,
+            "native": {
+              "revision": 1,
+              "titles": [
+                "Независимая правка A",
+                "Проект B"
+              ]
+            },
+            "returned": {
+              "revision": 0,
+              "titles": [
+                "Проект A",
+                "Проект B"
+              ]
+            },
+            "simulated": true
+          },
+          {
+            "tab": "B",
+            "event": "write",
+            "ms": 4150.300048828125,
+            "revision": 1,
+            "titles": [
+              "Проект A",
+              "Независимая правка B"
+            ]
+          },
+          {
+            "tab": "B",
+            "event": "write-returned",
+            "ms": 4150.5,
+            "revision": 1,
+            "titles": [
+              "Проект A",
+              "Независимая правка B"
+            ]
+          },
+          {
+            "tab": "B",
+            "event": "callback-settled",
+            "ms": 4150.800048828125
+          },
+          {
+            "tab": "B",
+            "event": "released",
+            "ms": 4151
+          }
+        ]
+      }
+    ]
+  },
+  "typecheck": "passed",
+  "build": "passed",
+  "vitestCandidate": "28/28",
+  "vitestRejected": "31/31",
+  "e2e": {
+    "chromium": "159.0.8154.6",
+    "headless": true,
+    "workers": 1,
+    "retries": 0,
+    "passed": 33,
+    "failed": 0,
+    "durationMs": 198053.0,
+    "results": [
+      {
+        "test": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+        "status": "passed",
+        "durationMs": 7409
+      },
+      {
+        "test": "DEC-009 import request success followed by abort leaves the migration retryable",
+        "status": "passed",
+        "durationMs": 1158
+      },
+      {
+        "test": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+        "status": "passed",
+        "durationMs": 1706
+      },
+      {
+        "test": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+        "status": "passed",
+        "durationMs": 2034
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+        "status": "passed",
+        "durationMs": 2117
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+        "status": "passed",
+        "durationMs": 2150
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+        "status": "passed",
+        "durationMs": 775
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+        "status": "passed",
+        "durationMs": 1967
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+        "status": "passed",
+        "durationMs": 1987
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+        "status": "passed",
+        "durationMs": 748
+      },
+      {
+        "test": "DEC-009 preserves the Web Locks failure contract: absent",
+        "status": "passed",
+        "durationMs": 1686
+      },
+      {
+        "test": "DEC-009 preserves the Web Locks failure contract: rejected",
+        "status": "passed",
+        "durationMs": 1859
+      },
+      {
+        "test": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+        "status": "passed",
+        "durationMs": 1008
+      },
+      {
+        "test": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+        "status": "passed",
+        "durationMs": 4662
+      },
+      {
+        "test": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+        "status": "passed",
+        "durationMs": 4691
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+        "status": "passed",
+        "durationMs": 7646
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+        "status": "passed",
+        "durationMs": 7033
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+        "status": "passed",
+        "durationMs": 16967
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: missing",
+        "status": "passed",
+        "durationMs": 2492
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+        "status": "passed",
+        "durationMs": 2534
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+        "status": "passed",
+        "durationMs": 2760
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+        "status": "passed",
+        "durationMs": 5432
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+        "status": "passed",
+        "durationMs": 6229
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+        "status": "passed",
+        "durationMs": 5232
+      },
+      {
+        "test": "NOVA-016-102 preserves independent queued edits A then B",
+        "status": "passed",
+        "durationMs": 5544
+      },
+      {
+        "test": "NOVA-016-102 preserves independent queued edits B then A",
+        "status": "passed",
+        "durationMs": 4245
+      },
+      {
+        "test": "NOVA-016-102 same project retains input until explicit choice 1",
+        "status": "passed",
+        "durationMs": 2887
+      },
+      {
+        "test": "NOVA-016-102 same project retains input until explicit choice 2",
+        "status": "passed",
+        "durationMs": 6121
+      },
+      {
+        "test": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+        "status": "passed",
+        "durationMs": 6281
+      },
+      {
+        "test": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+        "status": "passed",
+        "durationMs": 3618
+      },
+      {
+        "test": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+        "status": "passed",
+        "durationMs": 3531
+      },
+      {
+        "test": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+        "status": "passed",
+        "durationMs": 27749
+      },
+      {
+        "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+        "status": "passed",
+        "durationMs": 38676
+      }
+    ]
+  }
+}

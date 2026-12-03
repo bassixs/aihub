@@ -1,0 +1,491 @@
+{
+  "test": "NOVA-016-101",
+  "base": {
+    "revision": "57532da1d6487294908815c4a4145281d382c21f",
+    "url": "http://127.0.0.1:5508/aihub/",
+    "environment": {
+      "node": "v24.22.3",
+      "playwright": "1.65.2",
+      "chromium": "158.0.8127.89",
+      "headless": true
+    },
+    "results": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scenario": "QuotaExceededError",
+        "openingWrites": 1628,
+        "dismissWrites": 1628,
+        "totalDeniedWrites": 8150,
+        "recoveryWrites": 4,
+        "warning": [
+          "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+        ],
+        "warningDismissed": false,
+        "originalTitleVisible": true,
+        "renamedVisible": false,
+        "warningReappeared": true,
+        "storedSnapshotIntact": true,
+        "restoredTitle": "QA правка при отказе",
+        "restoredDraft": "QA следующее сохранение",
+        "cardAfterReload": true,
+        "warningAfterReload": 0,
+        "checks": {
+          "exactlyOneOpeningWrite": false,
+          "accessibleRelevantWarning": true,
+          "dismissalDoesNotWrite": false,
+          "projectAndEditAvailable": false,
+          "savedSnapshotIntact": true,
+          "recoveryPersistsPendingState": true,
+          "noBrowserErrors": false
+        },
+        "errors": {
+          "page": [
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded"
+          ],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scenario": "SecurityError",
+        "openingWrites": 2735,
+        "dismissWrites": 2216,
+        "totalDeniedWrites": 10418,
+        "recoveryWrites": 4,
+        "warning": [
+          "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+        ],
+        "warningDismissed": false,
+        "originalTitleVisible": true,
+        "renamedVisible": false,
+        "warningReappeared": true,
+        "storedSnapshotIntact": true,
+        "restoredTitle": "QA правка при отказе",
+        "restoredDraft": "QA следующее сохранение",
+        "cardAfterReload": true,
+        "warningAfterReload": 0,
+        "checks": {
+          "exactlyOneOpeningWrite": false,
+          "accessibleRelevantWarning": true,
+          "dismissalDoesNotWrite": false,
+          "projectAndEditAvailable": false,
+          "savedSnapshotIntact": true,
+          "recoveryPersistsPendingState": true,
+          "noBrowserErrors": false
+        },
+        "errors": {
+          "page": [
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded"
+          ],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scenario": "damaged-json",
+        "warning": [],
+        "writes": 1,
+        "storedValue": "{\"state\":{},\"version\":0}",
+        "applicationMounted": false,
+        "checks": {
+          "applicationMounted": false,
+          "accessibleReadWarning": false,
+          "originalBytesPreserved": false,
+          "noBrowserErrors": false
+        },
+        "errors": {
+          "page": [
+            "TypeError: Cannot read properties of undefined (reading 'length')"
+          ],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scenario": "QuotaExceededError",
+        "openingWrites": 2735,
+        "dismissWrites": 2475,
+        "totalDeniedWrites": 10681,
+        "recoveryWrites": 4,
+        "warning": [
+          "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+        ],
+        "warningDismissed": false,
+        "originalTitleVisible": true,
+        "renamedVisible": false,
+        "warningReappeared": true,
+        "storedSnapshotIntact": true,
+        "restoredTitle": "QA правка при отказе",
+        "restoredDraft": "QA следующее сохранение",
+        "cardAfterReload": true,
+        "warningAfterReload": 0,
+        "checks": {
+          "exactlyOneOpeningWrite": false,
+          "accessibleRelevantWarning": true,
+          "dismissalDoesNotWrite": false,
+          "projectAndEditAvailable": false,
+          "savedSnapshotIntact": true,
+          "recoveryPersistsPendingState": true,
+          "noBrowserErrors": false
+        },
+        "errors": {
+          "page": [
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded"
+          ],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scenario": "SecurityError",
+        "openingWrites": 2732,
+        "dismissWrites": 2476,
+        "totalDeniedWrites": 10674,
+        "recoveryWrites": 4,
+        "warning": [
+          "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+        ],
+        "warningDismissed": false,
+        "originalTitleVisible": true,
+        "renamedVisible": false,
+        "warningReappeared": true,
+        "storedSnapshotIntact": true,
+        "restoredTitle": "QA правка при отказе",
+        "restoredDraft": "QA следующее сохранение",
+        "cardAfterReload": true,
+        "warningAfterReload": 0,
+        "checks": {
+          "exactlyOneOpeningWrite": false,
+          "accessibleRelevantWarning": true,
+          "dismissalDoesNotWrite": false,
+          "projectAndEditAvailable": false,
+          "savedSnapshotIntact": true,
+          "recoveryPersistsPendingState": true,
+          "noBrowserErrors": false
+        },
+        "errors": {
+          "page": [
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded",
+            "RangeError: Maximum call stack size exceeded"
+          ],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scenario": "damaged-json",
+        "warning": [],
+        "writes": 1,
+        "storedValue": "{\"state\":{},\"version\":0}",
+        "applicationMounted": false,
+        "checks": {
+          "applicationMounted": false,
+          "accessibleReadWarning": false,
+          "originalBytesPreserved": false,
+          "noBrowserErrors": false
+        },
+        "errors": {
+          "page": [
+            "TypeError: Cannot read properties of undefined (reading 'length')"
+          ],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "revision": "a2855f8bb24463b2dcb2769db86508ca1e74acae",
+    "url": "http://127.0.0.1:5509/aihub/",
+    "environment": {
+      "node": "v24.22.3",
+      "playwright": "1.65.2",
+      "chromium": "158.0.8127.89",
+      "headless": true
+    },
+    "results": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scenario": "QuotaExceededError",
+        "openingWrites": 1,
+        "dismissWrites": 0,
+        "totalDeniedWrites": 4,
+        "recoveryWrites": 3,
+        "warning": [
+          "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+        ],
+        "warningDismissed": true,
+        "originalTitleVisible": true,
+        "renamedVisible": true,
+        "warningReappeared": true,
+        "storedSnapshotIntact": true,
+        "restoredTitle": "QA правка при отказе",
+        "restoredDraft": "QA следующее сохранение",
+        "cardAfterReload": true,
+        "warningAfterReload": 0,
+        "checks": {
+          "exactlyOneOpeningWrite": true,
+          "accessibleRelevantWarning": true,
+          "dismissalDoesNotWrite": true,
+          "projectAndEditAvailable": true,
+          "savedSnapshotIntact": true,
+          "recoveryPersistsPendingState": true,
+          "noBrowserErrors": true
+        },
+        "errors": {
+          "page": [],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scenario": "SecurityError",
+        "openingWrites": 1,
+        "dismissWrites": 0,
+        "totalDeniedWrites": 4,
+        "recoveryWrites": 3,
+        "warning": [
+          "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+        ],
+        "warningDismissed": true,
+        "originalTitleVisible": true,
+        "renamedVisible": true,
+        "warningReappeared": true,
+        "storedSnapshotIntact": true,
+        "restoredTitle": "QA правка при отказе",
+        "restoredDraft": "QA следующее сохранение",
+        "cardAfterReload": true,
+        "warningAfterReload": 0,
+        "checks": {
+          "exactlyOneOpeningWrite": true,
+          "accessibleRelevantWarning": true,
+          "dismissalDoesNotWrite": true,
+          "projectAndEditAvailable": true,
+          "savedSnapshotIntact": true,
+          "recoveryPersistsPendingState": true,
+          "noBrowserErrors": true
+        },
+        "errors": {
+          "page": [],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scenario": "damaged-json",
+        "warning": [
+          "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+        ],
+        "writes": 0,
+        "storedValue": "{\"state\":",
+        "applicationMounted": true,
+        "checks": {
+          "applicationMounted": true,
+          "accessibleReadWarning": true,
+          "originalBytesPreserved": true,
+          "noBrowserErrors": true
+        },
+        "errors": {
+          "page": [],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scenario": "QuotaExceededError",
+        "openingWrites": 1,
+        "dismissWrites": 0,
+        "totalDeniedWrites": 4,
+        "recoveryWrites": 3,
+        "warning": [
+          "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+        ],
+        "warningDismissed": true,
+        "originalTitleVisible": true,
+        "renamedVisible": true,
+        "warningReappeared": true,
+        "storedSnapshotIntact": true,
+        "restoredTitle": "QA правка при отказе",
+        "restoredDraft": "QA следующее сохранение",
+        "cardAfterReload": true,
+        "warningAfterReload": 0,
+        "checks": {
+          "exactlyOneOpeningWrite": true,
+          "accessibleRelevantWarning": true,
+          "dismissalDoesNotWrite": true,
+          "projectAndEditAvailable": true,
+          "savedSnapshotIntact": true,
+          "recoveryPersistsPendingState": true,
+          "noBrowserErrors": true
+        },
+        "errors": {
+          "page": [],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scenario": "SecurityError",
+        "openingWrites": 1,
+        "dismissWrites": 0,
+        "totalDeniedWrites": 4,
+        "recoveryWrites": 3,
+        "warning": [
+          "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+        ],
+        "warningDismissed": true,
+        "originalTitleVisible": true,
+        "renamedVisible": true,
+        "warningReappeared": true,
+        "storedSnapshotIntact": true,
+        "restoredTitle": "QA правка при отказе",
+        "restoredDraft": "QA следующее сохранение",
+        "cardAfterReload": true,
+        "warningAfterReload": 0,
+        "checks": {
+          "exactlyOneOpeningWrite": true,
+          "accessibleRelevantWarning": true,
+          "dismissalDoesNotWrite": true,
+          "projectAndEditAvailable": true,
+          "savedSnapshotIntact": true,
+          "recoveryPersistsPendingState": true,
+          "noBrowserErrors": true
+        },
+        "errors": {
+          "page": [],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scenario": "damaged-json",
+        "warning": [
+          "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+        ],
+        "writes": 0,
+        "storedValue": "{\"state\":",
+        "applicationMounted": true,
+        "checks": {
+          "applicationMounted": true,
+          "accessibleReadWarning": true,
+          "originalBytesPreserved": true,
+          "noBrowserErrors": true
+        },
+        "errors": {
+          "page": [],
+          "console": [],
+          "http": [],
+          "network": []
+        },
+        "externalOriginsBlocked": [
+          "https://fonts.googleapis.com"
+        ]
+      }
+    ]
+  }
+}

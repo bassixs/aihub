@@ -1,0 +1,178 @@
+{
+  "issue": "NOVA-ISS-009",
+  "environment": {
+    "os": "Windows 10 (19045)",
+    "node": "24.22.3",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "headless": true,
+    "workers": 1,
+    "retries": 0,
+    "trace": "retain-on-failure"
+  },
+  "specGitBlob": "ae8f3b6ad3c00a3c8ccf05a914baff09f509ef4f",
+  "focus": "Stage 01.5 TopNotch",
+  "runs": [
+    {
+      "revision": "57532da1d6487294908815c4a4145281d382c21f",
+      "label": "base",
+      "mode": "full",
+      "exitCode": 1,
+      "tests": [
+        {
+          "test": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 28900,
+          "repeat": 1
+        },
+        {
+          "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "failed",
+          "durationMs": 32680,
+          "repeat": 1,
+          "opacity": {
+            "expected": "1",
+            "actual": "1.64368e-05",
+            "source": "Playwright assertion"
+          },
+          "callSites": [
+            "prototype.spec.ts:292:26",
+            "prototype.spec.ts:361:3"
+          ],
+          "traceExcerpt": {
+            "archiveSha256": "d2c08b096d4a5f727f5386ae8d6fb7823106672e67b225175dd9a58a4022bad2",
+            "archiveBytes": 14511131,
+            "operationsNearFailure": [
+              "top-notch-panel to.be.visible",
+              "keyboard.press(Escape)",
+              "waitForTimeout(440)",
+              "top-notch-panel to.have.count",
+              "top-notch-trigger to.be.visible",
+              "top-notch-trigger to.have.text",
+              "top-notch-trigger evaluate target attached"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "revision": "a2855f8bb24463b2dcb2769db86508ca1e74acae",
+      "label": "candidate",
+      "mode": "full",
+      "exitCode": 1,
+      "tests": [
+        {
+          "test": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 27899,
+          "repeat": 1
+        },
+        {
+          "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "failed",
+          "durationMs": 33263,
+          "repeat": 1,
+          "opacity": {
+            "expected": "1",
+            "actual": "1.64368e-05",
+            "source": "Playwright assertion"
+          },
+          "callSites": [
+            "prototype.spec.ts:292:26",
+            "prototype.spec.ts:361:3"
+          ],
+          "traceExcerpt": {
+            "archiveSha256": "761ec85aefee755deabbc6c6daf3be1f4e82c57550d257289abed681581e096d",
+            "archiveBytes": 14199201,
+            "operationsNearFailure": [
+              "top-notch-panel to.be.visible",
+              "keyboard.press(Escape)",
+              "waitForTimeout(440)",
+              "top-notch-panel to.have.count",
+              "top-notch-trigger to.be.visible",
+              "top-notch-trigger to.have.text",
+              "top-notch-trigger evaluate target attached"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "revision": "57532da1d6487294908815c4a4145281d382c21f",
+      "label": "base",
+      "mode": "focused",
+      "exitCode": 1,
+      "tests": [
+        {
+          "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "failed",
+          "durationMs": 33088,
+          "repeat": 1,
+          "opacity": {
+            "expected": "1",
+            "actual": "0.000810256",
+            "source": "Playwright assertion"
+          },
+          "callSites": [
+            "prototype.spec.ts:292:26",
+            "prototype.spec.ts:361:3"
+          ],
+          "traceExcerpt": {
+            "archiveSha256": "e9865d1e93e70b69db73ced69888fd20b04b95961088dc284044829a37e893d9",
+            "archiveBytes": 14885004,
+            "operationsNearFailure": [
+              "top-notch-panel to.be.visible",
+              "keyboard.press(Escape)",
+              "waitForTimeout(440)",
+              "top-notch-panel to.have.count",
+              "top-notch-trigger to.be.visible",
+              "top-notch-trigger to.have.text",
+              "top-notch-trigger evaluate target attached"
+            ]
+          }
+        },
+        {
+          "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 33432,
+          "repeat": 2,
+          "opacity": {
+            "expected": "1",
+            "actual": "1",
+            "source": "All exact opacity assertions passed"
+          }
+        }
+      ]
+    },
+    {
+      "revision": "a2855f8bb24463b2dcb2769db86508ca1e74acae",
+      "label": "candidate",
+      "mode": "focused",
+      "exitCode": 0,
+      "tests": [
+        {
+          "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 33005,
+          "repeat": 1,
+          "opacity": {
+            "expected": "1",
+            "actual": "1",
+            "source": "All exact opacity assertions passed"
+          }
+        },
+        {
+          "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 30858,
+          "repeat": 2,
+          "opacity": {
+            "expected": "1",
+            "actual": "1",
+            "source": "All exact opacity assertions passed"
+          }
+        }
+      ]
+    }
+  ]
+}

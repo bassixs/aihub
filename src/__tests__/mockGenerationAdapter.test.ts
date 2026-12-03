@@ -1,22 +1,26 @@
 import { runMockGeneration } from '../services/mockGenerationAdapter';
 
 describe('mockGenerationAdapter', () => {
-  it('progresses through stages and resolves with local gallery preview on success', async () => {
+  it('progresses through honest stages without fake percentages and resolves with gallery preview', async () => {
     const controller = new AbortController();
-    const progresses: number[] = [];
+    const stages: string[] = [];
 
     const result = await runMockGeneration({
       prompt: 'Фуджи на рассвете',
       modelName: 'AIHub Core 1.0',
+      attachments: [
+        { id: 'att_1', name: 'ref.png', size: 1024, mimeType: 'image/png', kind: 'image' },
+      ],
       outcomeMode: 'success',
       signal: controller.signal,
       stepDelayMs: 5,
-      onProgress: p => progresses.push(p.progress),
+      onProgress: p => stages.push(p.stageLabel),
     });
 
-    expect(progresses.length).toBeGreaterThanOrEqual(3);
+    expect(stages.length).toBeGreaterThanOrEqual(3);
+    expect(stages.every(s => !s.includes('%'))).toBe(true);
     expect(result.imageUrl).toContain('/assets/gallery/');
-    expect(result.assistantSummary).toContain('тестовый адаптер');
+    expect(result.assistantSummary).toContain('Учтено вложений: 1');
   });
 
   it('throws controlled error when outcomeMode is error', async () => {

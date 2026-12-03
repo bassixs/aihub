@@ -1,71 +1,108 @@
 /* ============================================================
-   AIHub One — Дизайн-система: светлая минималистичная среда
-   с холодными голубыми и серебристыми переливами (Plumar One).
+   AIHub One — Дизайн-система v2 (Этап 01.1)
+   Холодный светлый минимализм, объёмное оптическое стекло.
    ============================================================ */
 
 :root {
   /* Поверхности */
   --bg-canvas: #f5f7fb;
-  --bg-dot: rgba(132, 148, 174, 0.34);
-  --bg-surface: rgba(255, 255, 255, 0.92);
-  --bg-surface-muted: #f0f3f8;
-  --bg-glass: rgba(255, 255, 255, 0.76);
-  --bg-overlay: rgba(255, 255, 255, 0.96);
+  --bg-surface: rgba(255, 255, 255, 0.94);
+  --bg-surface-solid: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-overlay: #ffffff;
   --bg-pill: #f1f4f9;
-  --bg-pill-hover: #e7ecf5;
-  --bg-notch: #0c0e13;
-  --bg-notch-panel: rgba(14, 17, 24, 0.94);
-  --bg-project-card: #0e1015;
+  --bg-pill-hover: #e8eef7;
+  --bg-notch: #08090c;
+  --bg-notch-panel: rgba(11, 13, 18, 0.96);
+  --bg-project-card: #0c0e13;
 
   /* Текст */
-  --text-primary: #151922;
+  --text-primary: #1a1e27;
+  --text-heading: #232833;
   --text-secondary: #687385;
   --text-muted: #98a2b3;
   --text-inverse: #f8fafc;
   --text-inverse-muted: rgba(226, 232, 240, 0.68);
 
-  /* Границы и линии */
+  /* Границы */
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-medium: rgba(15, 23, 42, 0.14);
-  --border-glass: rgba(255, 255, 255, 0.72);
   --border-notch: rgba(255, 255, 255, 0.11);
 
-  /* Холодное свечение и переливы (голубой + ледяной + серебро) */
-  --glow-blue: rgba(74, 158, 255, 0.44);
-  --glow-blue-strong: rgba(59, 130, 246, 0.62);
-  --glow-ice: rgba(147, 197, 253, 0.48);
-  --glow-silver: rgba(226, 232, 240, 0.85);
+  /* Свечение и акценты */
   --accent-blue: #2563eb;
   --accent-sky: #60a5fa;
+  --accent-ice: #93c5fd;
   --accent-green: #22c55e;
 
   /* Семантика состояний */
   --status-success: #16a34a;
   --status-error: #e11d48;
   --status-error-glow: rgba(225, 29, 72, 0.24);
-  --status-error-bg: rgba(254, 242, 244, 0.94);
+  --status-error-bg: #fff1f3;
 
   /* Тени */
-  --shadow-composer:
-    0 18px 48px -20px rgba(37, 99, 235, 0.28),
-    0 10px 28px -12px rgba(15, 23, 42, 0.09);
-  --shadow-pill: 0 4px 14px -6px rgba(15, 23, 42, 0.12);
-  --shadow-overlay:
-    0 32px 90px -24px rgba(15, 23, 42, 0.24),
-    0 0 60px -10px rgba(96, 165, 250, 0.34);
+  --shadow-pill: 0 4px 14px -6px rgba(15, 23, 42, 0.11);
   --shadow-popover:
-    0 24px 64px -18px rgba(15, 23, 42, 0.2),
+    0 24px 64px -16px rgba(15, 23, 42, 0.22),
+    0 4px 16px -4px rgba(15, 23, 42, 0.08),
     0 0 0 1px rgba(15, 23, 42, 0.06);
 
   /* Типографика */
   --font-sans: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Радиусы и тайминги */
+  /* Радиусы и кривые */
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-xl: 28px;
   --radius-pill: 999px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Значения по умолчанию для LuminousFrame 2.0 (вариант plumar) */
+  --lum-ambient-opacity: 0.78;
+  --lum-ambient-hover: 0.95;
+  --lum-ambient-focus: 1;
+  --lum-sheen-opacity: 0.48;
+  --lum-rim-alpha: 0.52;
+  --lum-blue-a: rgba(66, 153, 255, 0.44);
+  --lum-blue-b: rgba(125, 211, 252, 0.38);
+  --lum-silver: rgba(236, 242, 252, 0.92);
+}
+
+/* Вариант 1: Воздушный (деликатное серебристо-голубое свечение) */
+[data-glow-variant='soft'] {
+  --lum-ambient-opacity: 0.48;
+  --lum-ambient-hover: 0.68;
+  --lum-ambient-focus: 0.78;
+  --lum-sheen-opacity: 0.28;
+  --lum-rim-alpha: 0.34;
+  --lum-blue-a: rgba(110, 175, 255, 0.28);
+  --lum-blue-b: rgba(186, 218, 255, 0.32);
+  --lum-silver: rgba(241, 245, 249, 0.92);
+}
+
+/* Вариант 2: Стекло (эталонный баланс Plumar One) */
+[data-glow-variant='plumar'] {
+  --lum-ambient-opacity: 0.78;
+  --lum-ambient-hover: 0.95;
+  --lum-ambient-focus: 1;
+  --lum-sheen-opacity: 0.48;
+  --lum-rim-alpha: 0.54;
+  --lum-blue-a: rgba(66, 153, 255, 0.44);
+  --lum-blue-b: rgba(125, 211, 252, 0.38);
+  --lum-silver: rgba(236, 242, 252, 0.92);
+}
+
+/* Вариант 3: Насыщенный (выразительный ледяной ореол и яркие блики) */
+[data-glow-variant='vivid'] {
+  --lum-ambient-opacity: 0.96;
+  --lum-ambient-hover: 1;
+  --lum-ambient-focus: 1;
+  --lum-sheen-opacity: 0.68;
+  --lum-rim-alpha: 0.74;
+  --lum-blue-a: rgba(37, 130, 255, 0.56);
+  --lum-blue-b: rgba(96, 195, 255, 0.5);
+  --lum-silver: rgba(248, 250, 252, 0.98);
 }

@@ -1,14 +1,47 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, Page, test } from '@playwright/test';
 
-const ARTIFACTS_DIR = path.resolve(process.cwd(), 'docs/stage01-artifacts');
+const ARTIFACTS_DIR = path.resolve(process.cwd(), 'docs/stage01.1-artifacts');
+
+const VIEWPORTS = [
+  { name: '1920x1080', width: 1920, height: 1080, isDesktop: true },
+  { name: '1440x900', width: 1440, height: 900, isDesktop: true },
+  { name: '1366x768', width: 1366, height: 768, isDesktop: true },
+  { name: '1024x768', width: 1024, height: 768, isDesktop: true },
+  { name: '768x1024', width: 768, height: 1024, isDesktop: true },
+  { name: '390x844', width: 390, height: 844, isDesktop: false },
+  { name: '320x568', width: 320, height: 568, isDesktop: false },
+];
 
 test.beforeAll(() => {
   fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
 });
 
-test('full Plumar One prototype walkthrough, screenshots and screen recording', async ({ browser }) => {
+async function assertNoOverlapOrOverflow(page: Page, width: number, isDesktop: boolean) {
+  const hasOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+  );
+  expect(hasOverflow).toBe(false);
+
+  const notchBox = await page.getByTestId('top-notch-trigger').boundingBox();
+  const titleBox = await page.getByText('Всё начинается с твоей идеи').boundingBox();
+  expect(notchBox).not.toBeNull();
+  expect(titleBox).not.toBeNull();
+  expect(notchBox!.y + notchBox!.height).toBeLessThanOrEqual(titleBox!.y + 1);
+
+  if (isDesktop && width >= 768) {
+    const tops = await page.locator('.quick-pill').evaluateAll(els =>
+      els.map(el => Math.round(el.getBoundingClientRect().top))
+    );
+    expect(tops).toHaveLength(4);
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(4);
+  }
+}
+
+test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions', async ({
+  browser,
+}) => {
   const videoTempDir = path.join(ARTIFACTS_DIR, 'tmp-video');
   fs.mkdirSync(videoTempDir, { recursive: true });
 
@@ -32,118 +65,163 @@ test('full Plumar One prototype walkthrough, screenshots and screen recording', 
     if (res.status() >= 400) failedRequests.push(`${res.status()} ${res.url()}`);
   });
 
-  // 1. Главный экран без проектов
+  // 1. Главный экран без проектов + 3 варианта свечения
   await page.goto('./');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await expect(page.getByText('Всё начинается с твоей идеи')).toBeVisible();
   await expect(page.getByTestId('projects-section')).toHaveCount(0);
-  await page.waitForTimeout(600);
+  await expect(page.getByTestId('voice-status')).toHaveCount(0);
+
+  const composerBox = await page.getByTestId('home-composer-frame').boundingBox();
+  expect(composerBox!.width).toBeGreaterThanOrEqual(650);
+  expect(composerBox!.width).toBeLessThanOrEqual(695);
+
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, 'glow-02-plumar.png') });
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '01-home-empty.png') });
 
-  // 2. Раскрытие верхней панели (TopNotch) + переключение разделов
+  // Переключение свечения: Воздушный / Насыщенный + проверка компактной верхней панели
   await page.getByTestId('top-notch-trigger').click();
   await expect(page.getByTestId('top-notch-panel')).toBeVisible();
-  await expect(page.getByTestId('mode-option-canvas')).toBeDisabled();
-  await expect(page.getByTestId('mode-option-cut')).toBeDisabled();
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(250);
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '02-top-notch-expanded.png') });
 
-  await page.getByTestId('notch-tab-balance').click();
-  await expect(page.getByTestId('notch-balance-view')).toBeVisible();
   await page.getByTestId('notch-tab-settings').click();
-  await expect(page.getByTestId('notch-settings-view')).toBeVisible();
+  await page.getByTestId('glow-variant-soft').click();
   await page.getByTestId('notch-close').click();
-  await expect(page.getByTestId('top-notch-panel')).toHaveCount(0);
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, 'glow-01-soft.png') });
 
-  // 3. Прикрепление локального медиафайла + создание проекта с главного экрана
-  await page.setInputFiles(
-    '[data-testid="home-file-input"]',
-    path.resolve(process.cwd(), 'public/assets/gallery/fuji-pagoda.webp')
-  );
+  await page.getByTestId('top-notch-trigger').click();
+  await page.getByTestId('notch-tab-settings').click();
+  await page.getByTestId('glow-variant-vivid').click();
+  await page.getByTestId('notch-close').click();
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, 'glow-03-vivid.png') });
+
+  // Возвращаем эталонный вариант «Стекло»
+  await page.getByTestId('top-notch-trigger').click();
+  await page.getByTestId('notch-tab-settings').click();
+  await page.getByTestId('glow-variant-plumar').click();
+  await page.getByTestId('notch-close').click();
+
+  // 2. V2-009 + V2-003: прикрепляем 2 файла, вводим текст и нажимаем быстрое действие
+  await page.setInputFiles('[data-testid="home-file-input"]', [
+    path.resolve(process.cwd(), 'public/assets/gallery/fuji-pagoda.webp'),
+    path.resolve(process.cwd(), 'public/assets/gallery/sakura-lake.webp'),
+  ]);
   await expect(page.getByTestId('home-attachments')).toBeVisible();
+  await page.getByTestId('home-prompt-input').fill('Утренний туман над горой Фудзи');
+  await page.getByTestId('quick-action-image').click();
 
-  await page.getByTestId('home-prompt-input').fill('Гора Фудзи на рассвете с холодным голубым светом');
-  await page.getByTestId('home-submit-btn').click();
-
-  // 4. Открытое рабочее окно + состояние processing (перелив)
+  // 3. Проверка рабочего окна: processing -> success + сохранение высоты области результата
   await expect(page.getByTestId('project-overlay')).toBeVisible();
   await expect(page.getByTestId('generation-frame-processing')).toBeVisible();
   await page.waitForTimeout(450);
+  const stageProcessingBox = await page.locator('.gen-result-stage').first().boundingBox();
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '03-project-overlay-processing.png') });
 
-  // 5. Ожидание завершения генерации (success) + открытие CapabilitiesPopover
   await expect(page.getByTestId('generation-result-image')).toBeVisible({ timeout: 8000 });
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '05-project-overlay-success.png') });
+  const stageSuccessBox = await page.locator('.gen-result-stage').first().boundingBox();
+  expect(Math.round(stageSuccessBox!.height)).toBe(Math.round(stageProcessingBox!.height));
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '04-project-overlay-success.png') });
 
+  // Проверяем, что текст из быстрого действия и оба вложения сохранились
+  await expect(
+    page.getByTestId('project-overlay').getByText(/Создать изображение: Утренний туман/).first(),
+  ).toBeVisible();
+  await expect(page.getByTestId('project-overlay').getByText('fuji-pagoda.webp').first()).toBeVisible();
+  await expect(page.getByTestId('project-overlay').getByText('sakura-lake.webp').first()).toBeVisible();
+
+  // 4. V2-008 + V2-010: Popover без обрезания + порядок Escape + изоляция фокуса
   await page.getByTestId('model-selector-btn').click();
-  await expect(page.getByTestId('capabilities-popover')).toBeVisible();
-  await page.getByTestId('tier-tab-ultra').click();
-  await page.waitForTimeout(250);
-  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '04-popover-capabilities.png') });
-  await page.getByTestId('select-model-nano-banana-pro').click();
+  const popoverBox = await page.getByTestId('capabilities-popover').boundingBox();
+  expect(popoverBox!.x).toBeGreaterThanOrEqual(8);
+  expect(popoverBox!.x + popoverBox!.width).toBeLessThanOrEqual(1440 - 8);
+  expect(popoverBox!.y + popoverBox!.height).toBeLessThanOrEqual(900 - 8);
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '05-popover-capabilities.png') });
 
-  // 6. Демонстрация состояний Cancelled и Error
-  await page.getByTestId('overlay-prompt-input').fill('Проверка отмены генерации');
-  await page.getByTestId('overlay-send-btn').click();
-  await expect(page.getByTestId('cancel-generation-btn')).toBeVisible();
-  await page.getByTestId('cancel-generation-btn').click();
-  await expect(page.getByTestId('generation-frame-cancelled')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('capabilities-popover')).toHaveCount(0);
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
 
-  await page.getByTestId('toggle-adapter-outcome-btn').click();
-  await page.getByTestId('overlay-prompt-input').fill('Проверка сценария ошибки');
-  await page.getByTestId('overlay-send-btn').click();
-  await expect(page.getByTestId('generation-frame-error')).toBeVisible({ timeout: 8000 });
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '06-generation-error-and-cancelled.png') });
-  await page.getByTestId('toggle-adapter-outcome-btn').click();
-
-  // 7. Закрытие overlay -> появление блока «Мои проекты», поиск, переименование и сохранение после reload
+  // 5. V2-002 + V2-001: черновик в проекте 1, запуск генерации и перезагрузка во время processing
+  await page.getByTestId('overlay-prompt-input').fill('Неотправленный черновик проекта 1');
   await page.getByTestId('overlay-close-btn').click();
   await expect(page.getByTestId('project-overlay')).toHaveCount(0);
-  await expect(page.getByTestId('projects-section')).toBeVisible();
-  await expect(page.getByTestId('projects-count')).toHaveText('1');
 
-  await page.getByTestId('project-menu-btn').click();
-  await expect(page.getByTestId('project-card-menu')).toBeVisible();
-  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '07-home-with-projects.png') });
-
-  await page.getByTestId('project-rename-action').click();
-  const renameInput = page.getByTestId('project-rename-input');
-  await renameInput.fill('Фудзи на рассвете (переименовано)');
-  await renameInput.press('Enter');
-  await expect(page.getByTestId('project-card-title')).toHaveText('Фудзи на рассвете (переименовано)');
-
-  await page.reload();
-  await expect(page.getByTestId('project-card-title')).toHaveText('Фудзи на рассвете (переименовано)');
-
-  await page.getByTestId('projects-search-input').fill('Фудзи');
-  await expect(page.getByTestId('project-card-title')).toBeVisible();
-  await page.getByTestId('projects-search-input').fill('');
-
-  // 8. Мобильная версия (390x844)
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '08-mobile-home.png') });
-
-  const hasHorizontalOverflow = await page.evaluate(
-    () => document.documentElement.scrollWidth > document.documentElement.clientWidth
-  );
-  expect(hasHorizontalOverflow).toBe(false);
-
-  await page.getByTestId('project-open-btn').click();
+  // Создаём второй проект с длинным названием
+  await page
+    .getByTestId('home-prompt-input')
+    .fill('Очень длинное название второго тестового проекта для проверки переноса и обрезки');
+  await page.getByTestId('home-submit-btn').click();
   await expect(page.getByTestId('project-overlay')).toBeVisible();
-  await page.waitForTimeout(350);
-  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '09-mobile-overlay.png') });
+  await expect(page.getByTestId('overlay-prompt-input')).toHaveValue('');
 
-  // Фиксируем видеозапись экрана
+  // Запускаем генерацию и перезагружаем страницу во время processing -> V2-001
+  await page.getByTestId('overlay-prompt-input').fill('Проверка прерывания при F5');
+  await page.getByTestId('overlay-send-btn').click();
+  await expect(page.getByTestId('generation-frame-processing').first()).toBeVisible();
+  await page.reload();
+
+  // После перезагрузки проекты сохранены, вложения в IndexedDB живы, а processing перешёл в cancelled
+  await expect(page.getByTestId('projects-count')).toHaveText('2');
+  await page.getByTestId('project-open-btn').first().click();
+  await expect(page.getByTestId('generation-frame-cancelled').first()).toBeVisible();
+
+  // V2-004: повторная генерация восстанавливает промт; проверяем ошибку
+  await page.getByTestId('toggle-adapter-outcome-btn').click();
+  await page.getByTestId('retry-generation-btn').first().click();
+  await expect(page.getByTestId('generation-frame-error')).toBeVisible({ timeout: 8000 });
+  await page.getByTestId('toggle-adapter-outcome-btn').click();
+  await page.getByTestId('overlay-close-btn').click();
+
+  // 6. V2-005: Подтверждение удаления проекта
+  await page.getByTestId('project-menu-btn').first().click();
+  await expect(page.getByTestId('project-card-menu')).toBeVisible();
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '06-home-with-projects.png') });
+
+  await page.getByTestId('project-delete-action').click();
+  await expect(page.getByTestId('confirm-dialog')).toBeVisible();
+  await page.waitForTimeout(260);
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '07-confirm-delete.png') });
+  await page.getByTestId('confirm-cancel-btn').click();
+  await expect(page.getByTestId('projects-count')).toHaveText('2');
+
+  // 7. Проверка всех 7 разрешений экрана
+  for (const vp of VIEWPORTS) {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.waitForTimeout(180);
+    await assertNoOverlapOrOverflow(page, vp.width, vp.isDesktop);
+    if (vp.name === '1920x1080' || vp.name === '768x1024' || vp.name === '390x844' || vp.name === '320x568') {
+      await page.screenshot({ path: path.join(ARTIFACTS_DIR, `vp-${vp.name}.png`) });
+    }
+  }
+
+  // Проверка открытого окна и Popover на 320x568 (узкий мобильный экран)
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.getByTestId('project-open-btn').first().click();
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
+  await page.getByTestId('model-selector-btn').click();
+  const mobilePopBox = await page.getByTestId('capabilities-popover').boundingBox();
+  expect(mobilePopBox!.x).toBeGreaterThanOrEqual(8);
+  expect(mobilePopBox!.x + mobilePopBox!.width).toBeLessThanOrEqual(320 - 8);
+  expect(mobilePopBox!.y + mobilePopBox!.height).toBeLessThanOrEqual(568 - 8);
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '08-mobile-320-popover.png') });
+  await page.keyboard.press('Escape');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: path.join(ARTIFACTS_DIR, '09-mobile-390-overlay.png') });
+
+  // Сохранение видеозаписи
   const video = page.video();
   await context.close();
   if (video) {
     const recordedPath = await video.path();
-    const targetVideo = path.join(ARTIFACTS_DIR, 'demo-recording.webm');
-    fs.copyFileSync(recordedPath, targetVideo);
+    fs.copyFileSync(recordedPath, path.join(ARTIFACTS_DIR, 'demo-recording-v2.webm'));
   }
   fs.rmSync(videoTempDir, { recursive: true, force: true });
 

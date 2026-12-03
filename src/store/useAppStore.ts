@@ -5,15 +5,19 @@ import {
   AppMode,
   GeneratedAsset,
   GenerationState,
+  GlowVariant,
   MediaAttachment,
   ModelTier,
   Project,
+  ProjectDraft,
   ProjectMessage,
   QuickActionId,
   TopBarSection,
 } from '../types/project';
 import { AI_MODELS } from '../data/models';
 import { runMockGeneration } from '../services/mockGenerationAdapter';
+import { deleteMediaBlobs } from '../services/mediaStorage';
+import { registerStorageErrorHandler, safeLocalStorage } from './safeStorage';
 
 const activeControllers = new Map<string, AbortController>();
 
@@ -27,24 +31,67 @@ function buildTitleFromPrompt(prompt: string, fallback = 'Новый проек�
   return clean.length > 44 ? `${clean.slice(0, 44).trim()}…` : clean;
 }
 
+function collectProjectBlobIds(project: Project, draft?: ProjectDraft): string[] {
+  const ids = new Set<string>();
+  for (const msg of project.messages) {
+    msg.attachments?.forEach(a => ids.add(a.id));
+    msg.generation?.sourceAttachments?.forEach(a => ids.add(a.id));
+  }
+  draft?.attachments.forEach(a => ids.add(a.id));
+  return Array.from(ids);
+}
+
+/**
+ * Нормализует незавершённые генерации при гидратации после перезагрузки страницы (V2-001).
+ */
+export function normalizeRehydratedProjects(projects: Project[]): Project[] {
+  return projects.map(project => {
+    let changed = false;
+    const messages = project.messages.map(msg => {
+      if (msg.generation?.state === 'processing') {
+        changed = true;
+        return {
+          ...msg,
+          text: 'Генерация была прервана при перезагрузке страницы. Вы можете повторить запуск с теми же параметрами.',
+          generation: {
+            ...msg.generation,
+            state: 'cancelled' as GenerationState,
+            stageLabel: 'Прервано при перезагрузке',
+          },
+        };
+      }
+      return msg;
+    });
+    return changed ? { ...project, messages } : project;
+  });
+}
+
 export interface AppStoreState {
   projects: Project[];
   activeProjectId: string | null;
+  draftsByProjectId: Record<string, ProjectDraft>;
   searchQuery: string;
   activeMode: AppMode;
   topBarOpen: boolean;
   topBarSection: TopBarSection;
   reducedMotion: boolean;
+  glowVariant: GlowVariant;
   adapterOutcomeMode: AdapterOutcomeMode;
   stepDelayMs: number;
+  storageWarning: string | null;
 
   setSearchQuery: (q: string) => void;
   setTopBarOpen: (open: boolean) => void;
   setTopBarSection: (section: TopBarSection) => void;
   setActiveMode: (mode: AppMode) => void;
   setReducedMotion: (enabled: boolean) => void;
+  setGlowVariant: (variant: GlowVariant) => void;
   setAdapterOutcomeMode: (mode: AdapterOutcomeMode) => void;
   setStepDelayMs: (ms: number) => void;
+  dismissStorageWarning: () => void;
+
+  setProjectDraft: (projectId: string, draft: ProjectDraft) => void;
+  clearProjectDraft: (projectId: string) => void;
 
   createProject: (params: {
     prompt: string;
@@ -64,6 +111,7 @@ export interface AppStoreState {
     projectId: string;
     prompt: string;
     attachments?: MediaAttachment[];
+    modelIdOverride?: string;
     forcedOutcome?: AdapterOutcomeMode;
   }) => void;
   cancelGeneration: (projectId: string, assetId: string) => void;
@@ -72,270 +120,332 @@ export interface AppStoreState {
 
 export const useAppStore = create<AppStoreState>()(
   persist(
-    (set, get) => ({
-      projects: [],
-      activeProjectId: null,
-      searchQuery: '',
-      activeMode: 'one',
-      topBarOpen: false,
-      topBarSection: 'modes',
-      reducedMotion: false,
-      adapterOutcomeMode: 'success',
-      stepDelayMs: 420,
+    (set, get) => {
+      registerStorageErrorHandler(message => {
+        set({ storageWarning: message });
+      });
 
-      setSearchQuery: searchQuery => set({ searchQuery }),
-      setTopBarOpen: topBarOpen => set({ topBarOpen }),
-      setTopBarSection: topBarSection => set({ topBarSection, topBarOpen: true }),
-      setActiveMode: mode => {
-        if (mode === 'one') set({ activeMode: mode });
-      },
-      setReducedMotion: reducedMotion => set({ reducedMotion }),
-      setAdapterOutcomeMode: adapterOutcomeMode => set({ adapterOutcomeMode }),
-      setStepDelayMs: stepDelayMs => set({ stepDelayMs }),
+      return {
+        projects: [],
+        activeProjectId: null,
+        draftsByProjectId: {},
+        searchQuery: '',
+        activeMode: 'one',
+        topBarOpen: false,
+        topBarSection: 'modes',
+        reducedMotion: false,
+        glowVariant: 'plumar',
+        adapterOutcomeMode: 'success',
+        stepDelayMs: 460,
+        storageWarning: null,
 
-      createProject: ({ prompt, attachments = [], modelId = 'aihub-core-1', actionTag, title }) => {
-        const id = makeId('prj');
-        const now = Date.now();
-        const project: Project = {
-          id,
-          title: title || buildTitleFromPrompt(prompt),
-          initialPrompt: prompt.trim(),
-          actionTag,
-          modelId,
-          tier: 'lite',
-          messages: [],
-          createdAt: now,
-          updatedAt: now,
-        };
+        setSearchQuery: searchQuery => set({ searchQuery }),
+        setTopBarOpen: topBarOpen => set({ topBarOpen }),
+        setTopBarSection: topBarSection => set({ topBarSection, topBarOpen: true }),
+        setActiveMode: mode => {
+          if (mode === 'one') set({ activeMode: mode });
+        },
+        setReducedMotion: reducedMotion => set({ reducedMotion }),
+        setGlowVariant: glowVariant => set({ glowVariant }),
+        setAdapterOutcomeMode: adapterOutcomeMode => set({ adapterOutcomeMode }),
+        setStepDelayMs: stepDelayMs => set({ stepDelayMs }),
+        dismissStorageWarning: () => set({ storageWarning: null }),
 
-        set(state => ({
-          projects: [project, ...state.projects],
-          activeProjectId: id,
-          topBarOpen: false,
-        }));
+        setProjectDraft: (projectId, draft) =>
+          set(state => ({
+            draftsByProjectId: {
+              ...state.draftsByProjectId,
+              [projectId]: draft,
+            },
+          })),
 
-        if (prompt.trim() || attachments.length > 0) {
-          get().sendMessageInProject({ projectId: id, prompt, attachments });
-        }
+        clearProjectDraft: projectId =>
+          set(state => {
+            if (!state.draftsByProjectId[projectId]) return state;
+            const next = { ...state.draftsByProjectId };
+            delete next[projectId];
+            return { draftsByProjectId: next };
+          }),
 
-        return id;
-      },
+        createProject: ({ prompt, attachments = [], modelId = 'aihub-core-1', actionTag, title }) => {
+          const id = makeId('prj');
+          const now = Date.now();
+          const project: Project = {
+            id,
+            title: title || buildTitleFromPrompt(prompt),
+            initialPrompt: prompt.trim(),
+            actionTag,
+            modelId,
+            tier: 'lite',
+            messages: [],
+            createdAt: now,
+            updatedAt: now,
+          };
 
-      openProject: id => set({ activeProjectId: id, topBarOpen: false }),
-      closeProject: () => set({ activeProjectId: null }),
+          set(state => ({
+            projects: [project, ...state.projects],
+            activeProjectId: id,
+            topBarOpen: false,
+          }));
 
-      renameProject: (id, newTitle) => {
-        const clean = newTitle.trim();
-        if (!clean) return;
-        set(state => ({
-          projects: state.projects.map(p =>
-            p.id === id ? { ...p, title: clean, updatedAt: Date.now() } : p
-          ),
-        }));
-      },
+          if (prompt.trim() || attachments.length > 0) {
+            get().sendMessageInProject({ projectId: id, prompt, attachments });
+          }
 
-      deleteProject: id => {
-        activeControllers.forEach((ctrl, key) => {
-          if (key.startsWith(`${id}:`)) {
+          return id;
+        },
+
+        openProject: id => set({ activeProjectId: id, topBarOpen: false }),
+        closeProject: () => set({ activeProjectId: null }),
+
+        renameProject: (id, newTitle) => {
+          const clean = newTitle.trim();
+          if (!clean) return;
+          set(state => ({
+            projects: state.projects.map(p =>
+              p.id === id ? { ...p, title: clean, updatedAt: Date.now() } : p
+            ),
+          }));
+        },
+
+        deleteProject: id => {
+          const targetProject = get().projects.find(p => p.id === id);
+          const targetDraft = get().draftsByProjectId[id];
+
+          activeControllers.forEach((ctrl, key) => {
+            if (key.startsWith(`${id}:`)) {
+              ctrl.abort();
+              activeControllers.delete(key);
+            }
+          });
+
+          if (targetProject) {
+            const blobIds = collectProjectBlobIds(targetProject, targetDraft);
+            void deleteMediaBlobs(blobIds);
+          }
+
+          set(state => {
+            const nextDrafts = { ...state.draftsByProjectId };
+            delete nextDrafts[id];
+            return {
+              projects: state.projects.filter(p => p.id !== id),
+              draftsByProjectId: nextDrafts,
+              activeProjectId: state.activeProjectId === id ? null : state.activeProjectId,
+            };
+          });
+        },
+
+        setProjectModel: (id, modelId) => {
+          set(state => ({
+            projects: state.projects.map(p =>
+              p.id === id ? { ...p, modelId, updatedAt: Date.now() } : p
+            ),
+          }));
+        },
+
+        setProjectTier: (id, tier) => {
+          set(state => ({
+            projects: state.projects.map(p =>
+              p.id === id ? { ...p, tier, updatedAt: Date.now() } : p
+            ),
+          }));
+        },
+
+        sendMessageInProject: ({
+          projectId,
+          prompt,
+          attachments = [],
+          modelIdOverride,
+          forcedOutcome,
+        }) => {
+          const project = get().projects.find(p => p.id === projectId);
+          if (!project) return;
+
+          const cleanPrompt = prompt.trim() || 'Сгенерировать сцену по прикреплённым материалам';
+          const effectiveModelId = modelIdOverride ?? project.modelId;
+          const model = AI_MODELS.find(m => m.id === effectiveModelId) ?? AI_MODELS[0];
+          const now = Date.now();
+          const userMsgId = makeId('msg_u');
+          const assistantMsgId = makeId('msg_a');
+          const assetId = makeId('gen');
+
+          const userMsg: ProjectMessage = {
+            id: userMsgId,
+            role: 'user',
+            text: cleanPrompt,
+            attachments: attachments.length > 0 ? attachments : undefined,
+            createdAt: now,
+          };
+
+          const initialAsset: GeneratedAsset = {
+            id: assetId,
+            prompt: cleanPrompt,
+            modelId: model.id,
+            modelName: model.name,
+            state: 'processing',
+            stageLabel: 'Тестовый адаптер: подготовка сцены…',
+            sourceAttachments: attachments.length > 0 ? attachments : undefined,
+            isDemoAdapter: true,
+            createdAt: now + 1,
+          };
+
+          const assistantMsg: ProjectMessage = {
+            id: assistantMsgId,
+            role: 'assistant',
+            text: `Принял задачу. Запускаю тестовый адаптер для модели ${model.name}.`,
+            generation: initialAsset,
+            createdAt: now + 1,
+          };
+
+          set(state => ({
+            projects: state.projects.map(p =>
+              p.id === projectId
+                ? { ...p, messages: [...p.messages, userMsg, assistantMsg], updatedAt: Date.now() }
+                : p
+            ),
+          }));
+
+          const controllerKey = `${projectId}:${assetId}`;
+          const controller = new AbortController();
+          activeControllers.set(controllerKey, controller);
+
+          const updateAsset = (
+            patch: Partial<GeneratedAsset>,
+            assistantText?: string,
+            coverUrl?: string
+          ) => {
+            set(state => ({
+              projects: state.projects.map(p => {
+                if (p.id !== projectId) return p;
+                return {
+                  ...p,
+                  coverUrl: coverUrl ?? p.coverUrl,
+                  updatedAt: Date.now(),
+                  messages: p.messages.map(m => {
+                    if (m.id !== assistantMsgId || !m.generation) return m;
+                    return {
+                      ...m,
+                      text: assistantText ?? m.text,
+                      generation: { ...m.generation, ...patch },
+                    };
+                  }),
+                };
+              }),
+            }));
+          };
+
+          const outcomeMode = forcedOutcome ?? get().adapterOutcomeMode;
+          const stepDelayMs = get().stepDelayMs;
+
+          void runMockGeneration({
+            prompt: cleanPrompt,
+            modelName: model.name,
+            attachments,
+            outcomeMode,
+            signal: controller.signal,
+            stepDelayMs,
+            onProgress: ({ stageLabel }) => {
+              updateAsset({ state: 'processing', stageLabel });
+            },
+          })
+            .then(result => {
+              activeControllers.delete(controllerKey);
+              updateAsset(
+                {
+                  state: 'success',
+                  stageLabel: 'Готово (тестовый адаптер)',
+                  imageUrl: result.imageUrl,
+                },
+                result.assistantSummary,
+                result.imageUrl
+              );
+            })
+            .catch((err: unknown) => {
+              activeControllers.delete(controllerKey);
+              if (err instanceof DOMException && err.name === 'AbortError') {
+                updateAsset(
+                  {
+                    state: 'cancelled' as GenerationState,
+                    stageLabel: 'Генерация остановлена пользователем',
+                  },
+                  'Процесс был остановлен. Вы можете уточнить запрос или запустить повторно.'
+                );
+                return;
+              }
+              const message = err instanceof Error ? err.message : 'Ошибка тестового адаптера';
+              updateAsset(
+                {
+                  state: 'error',
+                  stageLabel: 'Тестовый адаптер вернул ошибку',
+                  errorMessage: message,
+                },
+                'Во время тестовой генерации возникла ошибка. Попробуйте повторить запуск.'
+              );
+            });
+        },
+
+        cancelGeneration: (projectId, assetId) => {
+          const key = `${projectId}:${assetId}`;
+          const ctrl = activeControllers.get(key);
+          if (ctrl) {
             ctrl.abort();
             activeControllers.delete(key);
           }
-        });
-        set(state => ({
-          projects: state.projects.filter(p => p.id !== id),
-          activeProjectId: state.activeProjectId === id ? null : state.activeProjectId,
-        }));
-      },
-
-      setProjectModel: (id, modelId) => {
-        set(state => ({
-          projects: state.projects.map(p =>
-            p.id === id ? { ...p, modelId, updatedAt: Date.now() } : p
-          ),
-        }));
-      },
-
-      setProjectTier: (id, tier) => {
-        set(state => ({
-          projects: state.projects.map(p =>
-            p.id === id ? { ...p, tier, updatedAt: Date.now() } : p
-          ),
-        }));
-      },
-
-      sendMessageInProject: ({ projectId, prompt, attachments = [], forcedOutcome }) => {
-        const project = get().projects.find(p => p.id === projectId);
-        if (!project) return;
-
-        const cleanPrompt = prompt.trim() || 'Сгенерировать сцену по прикреплённым материалам';
-        const model = AI_MODELS.find(m => m.id === project.modelId) ?? AI_MODELS[0];
-        const now = Date.now();
-        const userMsgId = makeId('msg_u');
-        const assistantMsgId = makeId('msg_a');
-        const assetId = makeId('gen');
-
-        const userMsg: ProjectMessage = {
-          id: userMsgId,
-          role: 'user',
-          text: cleanPrompt,
-          attachments: attachments.length > 0 ? attachments : undefined,
-          createdAt: now,
-        };
-
-        const initialAsset: GeneratedAsset = {
-          id: assetId,
-          prompt: cleanPrompt,
-          modelId: model.id,
-          modelName: model.name,
-          state: 'processing',
-          progress: 12,
-          stageLabel: 'Тестовый адаптер: подготовка сцены…',
-          isDemoAdapter: true,
-          createdAt: now + 1,
-        };
-
-        const assistantMsg: ProjectMessage = {
-          id: assistantMsgId,
-          role: 'assistant',
-          text: `Принял задачу. Запускаю тестовый адаптер для модели ${model.name}.`,
-          generation: initialAsset,
-          createdAt: now + 1,
-        };
-
-        set(state => ({
-          projects: state.projects.map(p =>
-            p.id === projectId
-              ? { ...p, messages: [...p.messages, userMsg, assistantMsg], updatedAt: Date.now() }
-              : p
-          ),
-        }));
-
-        const controllerKey = `${projectId}:${assetId}`;
-        const controller = new AbortController();
-        activeControllers.set(controllerKey, controller);
-
-        const updateAsset = (patch: Partial<GeneratedAsset>, assistantText?: string, coverUrl?: string) => {
           set(state => ({
             projects: state.projects.map(p => {
               if (p.id !== projectId) return p;
               return {
                 ...p,
-                coverUrl: coverUrl ?? p.coverUrl,
                 updatedAt: Date.now(),
                 messages: p.messages.map(m => {
-                  if (m.id !== assistantMsgId || !m.generation) return m;
+                  if (m.generation?.id !== assetId || m.generation.state !== 'processing') return m;
                   return {
                     ...m,
-                    text: assistantText ?? m.text,
-                    generation: { ...m.generation, ...patch },
+                    text: 'Процесс был остановлен. Вы можете уточнить запрос или запустить повторно.',
+                    generation: {
+                      ...m.generation,
+                      state: 'cancelled' as GenerationState,
+                      stageLabel: 'Генерация остановлена пользователем',
+                    },
                   };
                 }),
               };
             }),
           }));
-        };
+        },
 
-        const outcomeMode = forcedOutcome ?? get().adapterOutcomeMode;
-        const stepDelayMs = get().stepDelayMs;
+        retryGeneration: (projectId, assetId, forcedOutcome) => {
+          const project = get().projects.find(p => p.id === projectId);
+          if (!project) return;
+          const msg = project.messages.find(m => m.generation?.id === assetId);
+          if (!msg?.generation) return;
 
-        void runMockGeneration({
-          prompt: cleanPrompt,
-          modelName: model.name,
-          outcomeMode,
-          signal: controller.signal,
-          stepDelayMs,
-          onProgress: ({ progress, stageLabel }) => {
-            updateAsset({ state: 'processing', progress, stageLabel });
-          },
-        })
-          .then(result => {
-            activeControllers.delete(controllerKey);
-            updateAsset(
-              {
-                state: 'success',
-                progress: 100,
-                stageLabel: 'Готово (тестовый адаптер)',
-                imageUrl: result.imageUrl,
-              },
-              result.assistantSummary,
-              result.imageUrl
-            );
-          })
-          .catch((err: unknown) => {
-            activeControllers.delete(controllerKey);
-            if (err instanceof DOMException && err.name === 'AbortError') {
-              updateAsset(
-                {
-                  state: 'cancelled' as GenerationState,
-                  stageLabel: 'Генерация остановлена пользователем',
-                },
-                'Процесс был остановлен. Вы можете уточнить запрос или запустить повторно.'
-              );
-              return;
-            }
-            const message = err instanceof Error ? err.message : 'Ошибка тестового адаптера';
-            updateAsset(
-              {
-                state: 'error',
-                stageLabel: 'Тестовый адаптер вернул ошибку',
-                errorMessage: message,
-              },
-              'Во время тестовой генерации возникла ошибка. Попробуйте повторить запуск.'
-            );
+          get().sendMessageInProject({
+            projectId,
+            prompt: msg.generation.prompt,
+            attachments: msg.generation.sourceAttachments ?? [],
+            modelIdOverride: msg.generation.modelId,
+            forcedOutcome,
           });
-      },
-
-      cancelGeneration: (projectId, assetId) => {
-        const key = `${projectId}:${assetId}`;
-        const ctrl = activeControllers.get(key);
-        if (ctrl) {
-          ctrl.abort();
-          activeControllers.delete(key);
-        }
-        set(state => ({
-          projects: state.projects.map(p => {
-            if (p.id !== projectId) return p;
-            return {
-              ...p,
-              updatedAt: Date.now(),
-              messages: p.messages.map(m => {
-                if (m.generation?.id !== assetId || m.generation.state !== 'processing') return m;
-                return {
-                  ...m,
-                  text: 'Процесс был остановлен. Вы можете уточнить запрос или запустить повторно.',
-                  generation: {
-                    ...m.generation,
-                    state: 'cancelled' as GenerationState,
-                    stageLabel: 'Генерация остановлена пользователем',
-                  },
-                };
-              }),
-            };
-          }),
-        }));
-      },
-
-      retryGeneration: (projectId, assetId, forcedOutcome) => {
-        const project = get().projects.find(p => p.id === projectId);
-        if (!project) return;
-        const msg = project.messages.find(m => m.generation?.id === assetId);
-        if (!msg?.generation) return;
-        get().sendMessageInProject({
-          projectId,
-          prompt: msg.generation.prompt,
-          forcedOutcome,
-        });
-      },
-    }),
+        },
+      };
+    },
     {
       name: 'aihub_v2_state',
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => safeLocalStorage),
       partialize: state => ({
         projects: state.projects,
+        draftsByProjectId: state.draftsByProjectId,
         activeMode: state.activeMode,
         reducedMotion: state.reducedMotion,
+        glowVariant: state.glowVariant,
         adapterOutcomeMode: state.adapterOutcomeMode,
       }),
+      onRehydrateStorage: () => state => {
+        if (!state) return;
+        const normalized = normalizeRehydratedProjects(state.projects);
+        state.projects = normalized;
+      },
     }
   )
 );

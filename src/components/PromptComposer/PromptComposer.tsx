@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Clapperboard,
-  FileAudio,
   Film,
   Image as ImageIcon,
   Mic,
@@ -10,7 +8,6 @@ import {
   Pencil,
   Smile,
   WandSparkles,
-  X,
 } from 'lucide-react';
 import { PROMPT_PLACEHOLDERS, QUICK_ACTIONS, QuickActionItem } from '../../data/placeholders';
 import { LuminousState, MediaAttachment } from '../../types/project';
@@ -20,6 +17,7 @@ import {
   SpeechRecognitionLike,
 } from '../../utils/fileAttachments';
 import { useAppStore } from '../../store/useAppStore';
+import { AttachmentChip } from '../AttachmentChip/AttachmentChip';
 import { LuminousFrame } from '../LuminousFrame/LuminousFrame';
 
 const QUICK_ICONS: Record<QuickActionItem['id'], React.ReactNode> = {
@@ -48,7 +46,7 @@ export const PromptComposer: React.FC = () => {
     if (isFocused || prompt.trim().length > 0) return;
     const id = window.setInterval(() => {
       setPlaceholderIdx(prev => (prev + 1) % PROMPT_PLACEHOLDERS.length);
-    }, 3800);
+    }, 3600);
     return () => window.clearInterval(id);
   }, [isFocused, prompt]);
 
@@ -63,7 +61,7 @@ export const PromptComposer: React.FC = () => {
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
     const next = await filesToAttachments(fileList);
-    setAttachments(prev => [...prev, ...next].slice(0, 6));
+    setAttachments(prev => [...prev, ...next].slice(0, 8));
   };
 
   const handleSubmit = (e?: React.FormEvent) => {
@@ -80,13 +78,21 @@ export const PromptComposer: React.FC = () => {
     setVoiceStatus('');
   };
 
+  // V2-009: сохраняет уже введённый текст и прикреплённые медиа при клике на быстрые действия
   const handleQuickAction = (action: QuickActionItem) => {
+    const userText = prompt.trim();
+    const finalPrompt = userText ? `${action.label}: ${userText}` : action.seedPrompt;
+
     createProject({
-      prompt: action.seedPrompt,
+      prompt: finalPrompt,
+      attachments,
       modelId: action.defaultModelId,
       actionTag: action.id,
-      title: action.label,
+      title: userText ? undefined : action.label,
     });
+    setPrompt('');
+    setAttachments([]);
+    setVoiceStatus('');
   };
 
   const handleVoiceToggle = () => {
@@ -141,7 +147,8 @@ export const PromptComposer: React.FC = () => {
       <div className="composer-zone">
         <LuminousFrame
           state={frameState}
-          radius="26px"
+          radius="28px"
+          variant="composer"
           testId="home-composer-frame"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -210,30 +217,11 @@ export const PromptComposer: React.FC = () => {
             {attachments.length > 0 && (
               <div className="attachments-strip" data-testid="home-attachments">
                 {attachments.map(att => (
-                  <span key={att.id} className="attachment-chip">
-                    {att.previewDataUrl ? (
-                      <img src={att.previewDataUrl} alt="" className="attachment-thumb" />
-                    ) : (
-                      <span className="attachment-thumb" aria-hidden="true">
-                        {att.kind === 'video' ? (
-                          <Clapperboard size={14} />
-                        ) : att.kind === 'audio' ? (
-                          <FileAudio size={14} />
-                        ) : (
-                          <ImageIcon size={14} />
-                        )}
-                      </span>
-                    )}
-                    <span className="attachment-name">{att.name}</span>
-                    <button
-                      type="button"
-                      className="attachment-remove"
-                      aria-label={`Удалить ${att.name}`}
-                      onClick={() => setAttachments(prev => prev.filter(x => x.id !== att.id))}
-                    >
-                      <X size={12} />
-                    </button>
-                  </span>
+                  <AttachmentChip
+                    key={att.id}
+                    attachment={att}
+                    onRemove={() => setAttachments(prev => prev.filter(x => x.id !== att.id))}
+                  />
                 ))}
               </div>
             )}
@@ -269,9 +257,11 @@ export const PromptComposer: React.FC = () => {
           </form>
         </LuminousFrame>
 
-        <div className="voice-status-banner" role="status" aria-live="polite" data-testid="voice-status">
-          {voiceStatus}
-        </div>
+        {voiceStatus && (
+          <div className="voice-status-banner" role="status" aria-live="polite" data-testid="voice-status">
+            {voiceStatus}
+          </div>
+        )}
 
         <div className="quick-actions" aria-label="Быстрые сценарии">
           {QUICK_ACTIONS.map(action => (

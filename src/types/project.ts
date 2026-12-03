@@ -7,6 +7,8 @@ export type LuminousState =
   | 'error'
   | 'cancelled';
 
+export type GlowVariant = 'soft' | 'plumar' | 'vivid';
+
 export type GenerationState = 'processing' | 'success' | 'error' | 'cancelled';
 
 export type AppMode = 'one' | 'canvas' | 'cut';
@@ -25,6 +27,7 @@ export interface MediaAttachment {
   size: number;
   mimeType: string;
   kind: 'image' | 'video' | 'audio' | 'other';
+  hasBlob?: boolean;
   previewDataUrl?: string;
 }
 
@@ -34,8 +37,9 @@ export interface GeneratedAsset {
   modelId: string;
   modelName: string;
   state: GenerationState;
-  progress: number;
+  progress?: number;
   stageLabel: string;
+  sourceAttachments?: MediaAttachment[];
   imageUrl?: string;
   errorMessage?: string;
   isDemoAdapter: true;
@@ -49,6 +53,11 @@ export interface ProjectMessage {
   attachments?: MediaAttachment[];
   generation?: GeneratedAsset;
   createdAt: number;
+}
+
+export interface ProjectDraft {
+  text: string;
+  attachments: MediaAttachment[];
 }
 
 export interface Project {

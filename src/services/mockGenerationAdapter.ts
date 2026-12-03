@@ -1,7 +1,6 @@
-import { AdapterOutcomeMode } from '../types/project';
+import { AdapterOutcomeMode, MediaAttachment } from '../types/project';
 
 export interface MockGenerationProgress {
-  progress: number;
   stageLabel: string;
 }
 
@@ -14,6 +13,7 @@ export interface MockGenerationResult {
 export interface RunMockGenerationParams {
   prompt: string;
   modelName: string;
+  attachments?: MediaAttachment[];
   outcomeMode?: AdapterOutcomeMode;
   signal: AbortSignal;
   stepDelayMs?: number;
@@ -61,39 +61,43 @@ function waitWithAbort(ms: number, signal: AbortSignal): Promise<void> {
 
 /**
  * Явно обозначенный тестовый адаптер генерации (без обращения к реальным AI API).
- * Позволяет достоверно продемонстрировать состояния processing, success, error и cancelled.
+ * Не придумывает искусственные проценты прогресса; передаёт честные этапы выполнения.
  */
 export async function runMockGeneration({
   prompt,
   modelName,
+  attachments = [],
   outcomeMode = 'success',
   signal,
-  stepDelayMs = 420,
+  stepDelayMs = 460,
   onProgress,
 }: RunMockGenerationParams): Promise<MockGenerationResult> {
   const stages: MockGenerationProgress[] = [
-    { progress: 18, stageLabel: 'Тестовый адаптер: разбор замысла…' },
-    { progress: 46, stageLabel: 'Тестовый адаптер: построение композиции…' },
-    { progress: 78, stageLabel: 'Тестовый адаптер: световая проработка…' },
-    { progress: 96, stageLabel: 'Тестовый адаптер: финализация превью…' },
+    { stageLabel: 'Тестовый адаптер: анализ замысла…' },
+    { stageLabel: 'Тестовый адаптер: построение композиции…' },
+    { stageLabel: 'Тестовый адаптер: световая проработка…' },
+    { stageLabel: 'Тестовый адаптер: подготовка превью…' },
   ];
 
-  for (const stage of stages) {
+  for (let i = 0; i < stages.length; i++) {
     if (signal.aborted) {
       throw new DOMException('Generation cancelled', 'AbortError');
     }
-    onProgress(stage);
+    onProgress(stages[i]);
     await waitWithAbort(stepDelayMs, signal);
-    if (outcomeMode === 'error' && stage.progress >= 46) {
+    if (outcomeMode === 'error' && i >= 1) {
       throw new Error('Тестовый адаптер смоделировал ошибку генерации (без обращения к AI API)');
     }
   }
+
+  const attachmentNote =
+    attachments.length > 0 ? ` Учтено вложений: ${attachments.length}.` : '';
 
   return {
     imageUrl: pickGalleryImage(prompt),
     modelName,
     assistantSummary:
-      `Черновик сформирован через локальный тестовый адаптер (${modelName}). ` +
-      'Подключение реальных нейросетей и серверного рендеринга запланировано на следующих этапах.',
+      `Черновик сформирован через локальный тестовый адаптер (${modelName}).${attachmentNote} ` +
+      'Реальные нейросети и серверный рендеринг будут подключены на следующих этапах.',
   };
 }

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AudioLines,
   Brain,
@@ -10,9 +11,12 @@ import {
   Users,
 } from 'lucide-react';
 import { AI_MODELS, TIER_CAPABILITIES, TierCapability } from '../../data/models';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { ModelTier } from '../../types/project';
+import { calcPopoverPosition, PopoverLayout } from '../../utils/popoverPosition';
 
 interface CapabilitiesPopoverProps {
+  anchorRef: React.RefObject<HTMLButtonElement | null>;
   tier: ModelTier;
   selectedModelId: string;
   onSelectTier: (tier: ModelTier) => void;
@@ -32,22 +36,78 @@ const CAP_ICON: Record<TierCapability['icon'], React.ReactNode> = {
 };
 
 export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
+  anchorRef,
   tier,
   selectedModelId,
   onSelectTier,
   onSelectModel,
   onClose,
 }) => {
-  return (
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const [layout, setLayout] = useState<PopoverLayout>({
+    top: 72,
+    left: 24,
+    maxHeight: 460,
+    width: 344,
+  });
+
+  useFocusTrap(popoverRef, true);
+
+  useLayoutEffect(() => {
+    const updatePosition = () => {
+      const anchor = anchorRef.current;
+      if (!anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      setLayout(
+        calcPopoverPosition({
+          anchorRect: rect,
+          preferredWidth: 344,
+          estimatedHeight: 470,
+          align: 'left',
+          gap: 10,
+          margin: 12,
+        })
+      );
+    };
+
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
+    };
+  }, [anchorRef]);
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (popoverRef.current?.contains(target)) return;
+      if (anchorRef.current?.contains(target)) return;
+      onClose();
+    };
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => window.removeEventListener('pointerdown', onPointerDown);
+  }, [anchorRef, onClose]);
+
+  return createPortal(
     <div
+      ref={popoverRef}
       className="capabilities-popover"
       role="dialog"
-      aria-label="Возможности AIHub и выбор модели"
+      aria-modal="true"
+      aria-label="Возможности и выбор модели"
       data-testid="capabilities-popover"
+      tabIndex={-1}
+      style={{
+        top: `${layout.top}px`,
+        left: `${layout.left}px`,
+        width: `${layout.width}px`,
+        maxHeight: `${layout.maxHeight}px`,
+      }}
     >
-      <p className="popover-kicker">Возможности среды</p>
-
-      <div className="tier-switch" role="tablist" aria-label="Уровень возможностей">
+      <div className="tier-switch" role="tablist" aria-label="Планируемый тариф">
         <button
           type="button"
           role="tab"
@@ -56,7 +116,7 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
           data-testid="tier-tab-lite"
           onClick={() => onSelectTier('lite')}
         >
-          Lite
+          Lite · превью
         </button>
         <button
           type="button"
@@ -66,15 +126,15 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
           data-testid="tier-tab-ultra"
           onClick={() => onSelectTier('ultra')}
         >
-          Ultra
+          Ultra · превью
         </button>
       </div>
 
       <div className="cap-list">
         {TIER_CAPABILITIES.map(cap => {
-          const enabled = cap.availableIn.includes(tier);
+          const inTier = cap.availableIn.includes(tier);
           return (
-            <div key={cap.id} className={`cap-item ${!enabled ? 'cap-item--locked' : ''}`}>
+            <div key={cap.id} className={`cap-item ${!inTier ? 'cap-item--locked' : ''}`}>
               <span className="cap-icon" aria-hidden="true">
                 {CAP_ICON[cap.icon]}
               </span>
@@ -88,7 +148,7 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
       </div>
 
       <div className="popover-models-section">
-        <p className="popover-kicker">Модель для проекта</p>
+        <p className="popover-kicker">Модель тестового адаптера</p>
         <div className="popover-models-chips">
           {AI_MODELS.map(model => (
             <button
@@ -109,12 +169,13 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
 
       <div className="cap-footer">
         <p className="cap-footer-note">
-          Демо-прототип: подписка не активна, генерация выполняется локальным тестовым адаптером.
+          Сравнение будущих тарифов. Биллинг и серверные модели пока не подключены.
         </p>
         <button type="button" className="cap-footer-cta" onClick={onClose}>
-          Закрыть сравнение
+          Готово
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

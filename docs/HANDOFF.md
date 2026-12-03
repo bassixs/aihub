@@ -1,29 +1,31 @@
-# HANDOFF.md — Контекст передачи работ (Stage 01 -> Stage 02)
+# HANDOFF.md — Контекст передачи работ (Stage 01.1 -> Stage 02)
 
 - **Дата:** 2026-12-03
 - **Ветка прототипа:** `redesign/v2`
 - **Ветка исходной версии:** `main` (`53043a512aea99d876047094bf6f2dcd0a9f524c`)
-- **Ветка базового аудита:** `audit/baseline` (`d505a00`, отправлена на GitHub)
+- **Ветка базового аудита:** `audit/baseline` (`d505a00bcd566ac5ce38bef8c6a61c7a58537d4e`, отправлена на GitHub)
+- **Публичный стенд GitHub Pages:** `https://bassixs.github.io/aihub/`
 
 ---
 
-## 1. Что реализовано на этапе 01 (`redesign/v2`)
+## 1. Что реализовано на этапах 01 и 01.1 (`redesign/v2`)
 
-1. Внедрён стек **React 19 + TypeScript + Vite + Zustand + Lucide + Vitest + Playwright**.
-2. Создана спецификация [DESIGN_SPEC.md](DESIGN_SPEC.md) по 5 референсам Plumar One (`screen-1` – `screen-5`).
-3. Построена собственная светлая дизайн-система (`tokens.css`, `global.css`, `luminous.css`) без старой палитры Plasma Sunset.
-4. Реализован `LuminousFrame` со всеми 7 состояниями (`idle`, `hover`, `focus`, `processing`, `success`, `error`, `cancelled`) и поддержкой `prefers-reduced-motion`.
-5. Реализованы:
-   - `TopNotch` с блюром фона и честным отключением `Canvas Pro` / `Cut`;
-   - Главный экран (`PromptComposer` со сменяемыми примерами, drag-and-drop, честным голосовым вводом и 4 быстрыми действиями);
-   - Условный блок `ProjectsSection` (скрыт при `0` проектов; при наличии проектов — поиск, переименование, удаление, сохранение в `localStorage`);
-   - Плавающий `ProjectOverlay` с `CapabilitiesPopover` (`Lite`/`Ultra`), диалогом и `GenerationResultCard` через `mockGenerationAdapter`.
-6. Все проверки зелёные: `npm run typecheck`, `npm run build`, `npm test` (17/17), `npm run test:e2e` (1/1 с записью видео `demo-recording.webm` и 9 скриншотами в `docs/stage01-artifacts/`).
+1. Внедрён стек **React 19 + TypeScript + Vite + Zustand + Lucide + Motion + Vitest + Playwright**.
+2. Актуализирована спецификация [DESIGN_SPEC.md](DESIGN_SPEC.md) по 5 референсам Plumar One (`screen-1` – `screen-5`).
+3. Построен **LuminousFrame 2.0**: многослойное оптическое стекло с внешним рассеянным голубым/ледяным ореолом, внутренним бликом, полноплоскостной волной `processing`, постоянной высотой области результата (`290 px`) и 3 выбираемыми пресетами свечения (`soft`, `plumar`, `vivid`).
+4. Выполнена визуальная полировка главного экрана, компактного горизонтального переключателя режимов в `TopNotch` с верхней линией экрана и скруглёнными переходами, портальных непрозрачных поповеров (`calcPopoverPosition`), оверлея проекта (`ONE` + одна кнопка закрытия + авто-растущий `<textarea>` + `useFocusTrap`) и модального `ConfirmDialog`.
+5. Устранены все 12 технических дефектов прототипа (`V2-001` – `V2-012`), включая перевод хранения бинарных вложений в IndexedDB (`src/services/mediaStorage.ts`) и безопасную обёртку `safeLocalStorage` ([ISSUE_REGISTER.md](ISSUE_REGISTER.md)).
+6. Все автоматические проверки и CI-гейт зелёные:
+   - `npm run typecheck` — 0 ошибок;
+   - `npm run build` — успешная сборка Vite (`base: '/aihub/'`);
+   - `npm test` — 4 файла, 20 тестов Vitest;
+   - `npm run test:e2e` — Playwright Chromium по 7 разрешениям (`1920×1080`, `1440×900`, `1366×768`, `1024×768`, `768×1024`, `390×844`, `320×568`), регрессии `V2-001`–`V2-011`, скриншоты + видео `docs/stage01.1-artifacts/demo-recording-v2.webm`;
+   - `.github/workflows/deploy-pages.yml` — обязательный запуск `npm run test:e2e` в CI перед публикацией GitHub Pages (`V2-012`).
 
 ---
 
-## 2. Следующие шаги (после согласования прототипа)
+## 2. Следующие шаги (после визуальной приёмки этапа 01.1)
 
-1. Приёмка визуального прототипа руководителем проекта (`redesign/v2` не влита в `main`).
+1. Визуальная приёмка этапа 01.1 руководителем проекта (`redesign/v2` остаётся отдельной веткой и не вливается в `main`).
 2. Переход к **Фазе 2** ([ROADMAP.md](ROADMAP.md)): проектирование backend API, БД пользователей и проектов, авторизации (152-ФЗ, VK ID) и биллинга.
-3. Подключение реального AI-прокси на замену `mockGenerationAdapter` (Фаза 3) и разработка Canvas Pro (Фаза 4).
+3. Подключение реального AI-прокси на замену `mockGenerationAdapter` (Фаза 3) и разработка `Canvas Pro` / `Cut` (Фаза 4).

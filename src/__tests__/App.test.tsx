@@ -3,19 +3,22 @@ import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { useAppStore } from '../store/useAppStore';
 
-describe('App — Plumar One Prototype', () => {
+describe('App — Stage 01.1 Design Polish & Regression Suite', () => {
   beforeEach(() => {
     localStorage.clear();
     useAppStore.setState({
       projects: [],
       activeProjectId: null,
+      draftsByProjectId: {},
       searchQuery: '',
       activeMode: 'one',
       topBarOpen: false,
       topBarSection: 'modes',
-      reducedMotion: false,
+      reducedMotion: true,
+      glowVariant: 'plumar',
       adapterOutcomeMode: 'success',
       stepDelayMs: 10,
+      storageWarning: null,
     });
   });
 
@@ -23,56 +26,69 @@ describe('App — Plumar One Prototype', () => {
     render(<App />);
     expect(screen.getByText('Всё начинается с твоей идеи')).toBeInTheDocument();
     expect(screen.queryByTestId('projects-section')).not.toBeInTheDocument();
-    expect(screen.queryByText('Мои проекты')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('projects-search-input')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('voice-status')).not.toBeInTheDocument();
   });
 
-  it('expands TopNotch and marks unavailable modes honestly as disabled', async () => {
+  it('renders 3 selectable glow variants in TopNotch settings and compact horizontal mode pills', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     await user.click(screen.getByTestId('top-notch-trigger'));
-    expect(screen.getByTestId('top-notch-panel')).toBeInTheDocument();
     expect(screen.getByTestId('mode-option-one')).toBeEnabled();
     expect(screen.getByTestId('mode-option-canvas')).toBeDisabled();
     expect(screen.getByTestId('mode-option-cut')).toBeDisabled();
 
-    await user.click(screen.getByTestId('notch-tab-balance'));
-    expect(screen.getByTestId('notch-balance-view')).toHaveTextContent('0 фр');
+    await user.click(screen.getByTestId('notch-tab-settings'));
+    await user.click(screen.getByTestId('glow-variant-vivid'));
+    expect(document.querySelector('.app-shell')).toHaveAttribute('data-glow-variant', 'vivid');
+
+    await user.click(screen.getByTestId('glow-variant-soft'));
+    expect(document.querySelector('.app-shell')).toHaveAttribute('data-glow-variant', 'soft');
   });
 
-  it('reports honest voice unavailability when SpeechRecognition is missing', async () => {
+  it('V2-009: quick action preserves typed prompt and attached files', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByTestId('voice-input-btn'));
-    expect(screen.getByTestId('voice-status')).toHaveTextContent(/недоступен/i);
-  });
-
-  it('creates a project, shows floating overlay, renders ProjectsSection and filters search', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.type(screen.getByTestId('home-prompt-input'), 'Неоновый закат в горах');
-    await user.click(screen.getByTestId('home-submit-btn'));
+    const file = new File(['abc'], 'sample.png', { type: 'image/png' });
+    await user.upload(screen.getByTestId('home-file-input'), file);
+    await user.type(screen.getByTestId('home-prompt-input'), 'Неоновый город');
+    await user.click(screen.getByTestId('quick-action-video'));
 
     expect(screen.getByTestId('project-overlay')).toBeInTheDocument();
+    expect(screen.getAllByText(/Создать видео: Неоновый город/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('sample.png')).toBeInTheDocument();
+  });
+
+  it('V2-005 & V2-010: requires confirmation before deleting project and respects Escape layering', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByTestId('home-prompt-input'), 'Тест удаления');
+    await user.click(screen.getByTestId('home-submit-btn'));
 
     await waitFor(() => {
       expect(screen.getByTestId('generation-result-image')).toBeInTheDocument();
     });
 
-    await user.click(screen.getByTestId('overlay-close-btn'));
-    expect(screen.queryByTestId('project-overlay')).not.toBeInTheDocument();
-    expect(screen.getByTestId('projects-section')).toBeInTheDocument();
-    expect(screen.getByTestId('projects-count')).toHaveTextContent('1');
+    // Открываем Popover, Escape должен закрыть сначала Popover, а не окно проекта
+    await user.click(screen.getByTestId('model-selector-btn'));
+    expect(screen.getByTestId('capabilities-popover')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByTestId('capabilities-popover')).not.toBeInTheDocument();
+    expect(screen.getByTestId('project-overlay')).toBeInTheDocument();
 
-    const search = screen.getByTestId('projects-search-input');
-    await user.type(search, 'несуществующий');
-    expect(screen.getByTestId('projects-empty-search')).toBeInTheDocument();
+    // Удаление требует ConfirmDialog
+    await user.click(screen.getByTestId('overlay-delete-btn'));
+    expect(screen.getByTestId('confirm-dialog')).toBeInTheDocument();
 
-    await user.clear(search);
-    await user.type(search, 'Неоновый');
-    expect(screen.getByTestId('project-card-title')).toHaveTextContent('Неоновый закат в горах');
+    // Отмена сохраняет проект
+    await user.click(screen.getByTestId('confirm-cancel-btn'));
+    expect(useAppStore.getState().projects).toHaveLength(1);
+
+    // Подтверждение удаляет проект
+    await user.click(screen.getByTestId('overlay-delete-btn'));
+    await user.click(screen.getByTestId('confirm-accept-btn'));
+    expect(useAppStore.getState().projects).toHaveLength(0);
   });
 });

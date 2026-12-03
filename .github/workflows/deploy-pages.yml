@@ -40,6 +40,12 @@ jobs:
       - name: Build Vite bundle
         run: npm run build
 
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E gate
+        run: npm run test:e2e
+
       - name: Prepare Pages static artifacts
         run: |
           touch dist/.nojekyll

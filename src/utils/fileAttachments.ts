@@ -1,24 +1,12 @@
+import { saveMediaBlob } from '../services/mediaStorage';
 import { MediaAttachment } from '../types/project';
 
-const MAX_DATA_URL_BYTES = 180 * 1024;
-
-function readAsDataUrl(file: File): Promise<string | undefined> {
-  return new Promise(resolve => {
-    if (!file.type.startsWith('image/') || file.size > MAX_DATA_URL_BYTES) {
-      resolve(undefined);
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      resolve(typeof reader.result === 'string' ? reader.result : undefined);
-    };
-    reader.onerror = () => resolve(undefined);
-    reader.readAsDataURL(file);
-  });
-}
-
+/**
+ * Сохраняет содержимое прикреплённых файлов в IndexedDB (Blob),
+ * а в состояние и localStorage передаёт только компактные метаданные.
+ */
 export async function filesToAttachments(files: FileList | File[]): Promise<MediaAttachment[]> {
-  const arr = Array.from(files).slice(0, 6);
+  const arr = Array.from(files).slice(0, 8);
   const results: MediaAttachment[] = [];
 
   for (const file of arr) {
@@ -30,15 +18,16 @@ export async function filesToAttachments(files: FileList | File[]): Promise<Medi
           ? 'audio'
           : 'other';
 
-    const previewDataUrl = await readAsDataUrl(file);
+    const id = `att_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    await saveMediaBlob(id, file);
 
     results.push({
-      id: `att_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
+      id,
       name: file.name,
       size: file.size,
       mimeType: file.type || 'application/octet-stream',
       kind,
-      previewDataUrl,
+      hasBlob: true,
     });
   }
 

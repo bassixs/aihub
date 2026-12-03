@@ -242,6 +242,10 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(250);
+  const mobileWorkspaceOverflow = await page
+    .getByTestId('overlay-workspace')
+    .evaluate(el => el.scrollWidth > el.clientWidth);
+  expect(mobileWorkspaceOverflow).toBe(false);
   await page.screenshot({ path: path.join(ARTIFACTS_DIR, '09-mobile-390-overlay.png') });
 
   // Сохранение видеозаписи

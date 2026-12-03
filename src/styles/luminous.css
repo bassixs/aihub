@@ -41,6 +41,16 @@
   --luminous-rim: 4px;
 }
 
+.luminous-frame--result .luminous-ambient {
+  inset: -18px;
+}
+
+@media (max-width: 720px) {
+  .luminous-frame--result .luminous-ambient {
+    inset: -8px;
+  }
+}
+
 /* Рассеянный внешний ореол вокруг стекла */
 .luminous-ambient {
   position: absolute;

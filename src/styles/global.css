@@ -1357,6 +1357,7 @@ button:focus-visible,
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 20px 26px;
   display: flex;
   flex-direction: column;
@@ -1364,6 +1365,9 @@ button:focus-visible,
 }
 
 .chat-row {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -1487,7 +1491,8 @@ button:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   padding: 10px 14px;
   border-top: 1px solid var(--border-subtle);
   background: rgba(248, 250, 252, 0.94);

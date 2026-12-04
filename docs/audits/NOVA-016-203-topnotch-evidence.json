@@ -1,0 +1,250 @@
+{
+  "issue": "NOVA-ISS-009",
+  "task": "NOVA-016-203",
+  "environment": {
+    "os": "Windows 10 (19045)",
+    "node": "22.12.0",
+    "npm": "10.9.0",
+    "vite": "6.4.6",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "headless": true
+  },
+  "scenario": "Open a synthetic project, open TopNotch, click Settings, press Escape, then reopen with a regular browser click for each subsequent cycle.",
+  "sampling": "Page performance.now() relative to Escape. Sample before Escape, immediately after, after the historical 440 ms wait, and once more after a 350 ms observation period. Transition event entries contain type, observed time in ms and CSS elapsed time in seconds.",
+  "baseline": {
+    "sha": "23cf6b673345fda0e7d9d1c8d556c7cb766f8534",
+    "port": 5574,
+    "firstDesktopCycle": {
+      "before": {
+        "time": null,
+        "expanded": "true",
+        "panel": "top-notch-panel ",
+        "opacity": "0",
+        "visibility": "hidden",
+        "pointerEvents": "none",
+        "focus": "notch-tab-settings",
+        "focusTag": "BUTTON",
+        "project": "project-overlay-surface",
+        "width": 460,
+        "height": 117,
+        "events": []
+      },
+      "during": {
+        "time": 24.7,
+        "expanded": "false",
+        "panel": "top-notch-panel top-notch-panel--closing",
+        "opacity": "0",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "focus": "notch-tab-settings",
+        "focusTag": "BUTTON",
+        "project": "project-overlay-surface",
+        "width": 387.02,
+        "height": 186.82,
+        "events": []
+      },
+      "checkpoint": {
+        "time": 524.4,
+        "expanded": "false",
+        "panel": null,
+        "opacity": "0",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "focus": null,
+        "focusTag": "BODY",
+        "project": "project-overlay-surface",
+        "width": 134,
+        "height": 28,
+        "events": [
+          [
+            "transitionrun",
+            192,
+            0
+          ],
+          [
+            "transitionstart",
+            192.1,
+            0
+          ]
+        ]
+      },
+      "final": {
+        "time": 969.7,
+        "expanded": "false",
+        "panel": null,
+        "opacity": "1",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "focus": null,
+        "focusTag": "BODY",
+        "project": "project-overlay-surface",
+        "width": 134,
+        "height": 28,
+        "events": [
+          [
+            "transitionrun",
+            192,
+            0
+          ],
+          [
+            "transitionstart",
+            192.1,
+            0
+          ],
+          [
+            "transitionend",
+            747.4,
+            0.14
+          ]
+        ]
+      }
+    },
+    "matrix": [
+      {
+        "viewport": [1440, 900],
+        "motion": "no-preference",
+        "cpuThrottle": 1,
+        "traceSha256": "e40e2009dd5b4cc6969af7fd5ae624e67bc0d78527a341b6555bb8b9d6a53a82",
+        "checkpointOpacity": ["0", "1", "1", "1"],
+        "finalOpacity": ["1", "1", "1", "1"],
+        "finalStateVerified": 4,
+        "browserErrors": []
+      },
+      {
+        "viewport": [1440, 900],
+        "motion": "no-preference",
+        "cpuThrottle": 4,
+        "traceSha256": "5569a6338692330d452482e65c798a4215ea4783cd7b79abda9b86257362fa54",
+        "checkpointOpacity": ["1", "1", "1", "1"],
+        "finalOpacity": ["1", "1", "1", "1"],
+        "finalStateVerified": 4,
+        "browserErrors": []
+      },
+      {
+        "viewport": [390, 844],
+        "motion": "no-preference",
+        "cpuThrottle": 1,
+        "traceSha256": "453163f17b1a2382f1bf7a700e6c63cdb532bdf293f229de507349014f5d82d7",
+        "checkpointOpacity": ["1", "1", "1", "1"],
+        "finalOpacity": ["1", "1", "1", "1"],
+        "finalStateVerified": 4,
+        "browserErrors": []
+      },
+      {
+        "viewport": [390, 844],
+        "motion": "reduce",
+        "cpuThrottle": 1,
+        "traceSha256": "bc21bea6aba89d14bada247cfdc6358211604b195744f12d69384bf76d083ec6",
+        "checkpointOpacity": ["1", "1", "1", "1"],
+        "finalOpacity": ["1", "1", "1", "1"],
+        "finalStateVerified": 4,
+        "browserErrors": []
+      }
+    ]
+  },
+  "candidate": {
+    "sha": "76fb7a1169748d491301a55accd1a49ae28f9245",
+    "port": 5573,
+    "firstDesktopCycle": {
+      "before": {
+        "time": null,
+        "expanded": "true",
+        "panel": "top-notch-panel ",
+        "opacity": "0",
+        "visibility": "hidden",
+        "pointerEvents": "none",
+        "focus": "notch-tab-settings",
+        "focusTag": "BUTTON",
+        "project": "project-overlay-surface",
+        "width": 456.55,
+        "height": 116.06,
+        "events": []
+      },
+      "during": {
+        "time": 9.1,
+        "expanded": "false",
+        "panel": "top-notch-panel top-notch-panel--closing",
+        "opacity": "0.702944",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "focus": "notch-tab-settings",
+        "focusTag": "BUTTON",
+        "project": "project-overlay-surface",
+        "width": 421.86,
+        "height": 87.42,
+        "events": []
+      },
+      "checkpoint": {
+        "time": 469.6,
+        "expanded": "false",
+        "panel": null,
+        "opacity": "1",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "focus": null,
+        "focusTag": "BODY",
+        "project": "project-overlay-surface",
+        "width": 134,
+        "height": 28,
+        "events": []
+      },
+      "final": {
+        "time": 841.9,
+        "expanded": "false",
+        "panel": null,
+        "opacity": "1",
+        "visibility": "visible",
+        "pointerEvents": "auto",
+        "focus": null,
+        "focusTag": "BODY",
+        "project": "project-overlay-surface",
+        "width": 134,
+        "height": 28,
+        "events": []
+      }
+    },
+    "matrix": [
+      {
+        "viewport": [1440, 900],
+        "motion": "no-preference",
+        "cpuThrottle": 1,
+        "traceSha256": "5992ead9b841ab49a68c875743e8a9302ed5dba0af3f71cb56172bb9e97a36d0",
+        "checkpointOpacity": ["1", "1", "1", "1"],
+        "finalOpacity": ["1", "1", "1", "1"],
+        "finalStateVerified": 4,
+        "browserErrors": []
+      },
+      {
+        "viewport": [1440, 900],
+        "motion": "no-preference",
+        "cpuThrottle": 4,
+        "traceSha256": "b8498e0ed7048a0c81b6619dbf56a8751e9f5b76b64d9bfb0fc857f8fcfbc9d4",
+        "checkpointOpacity": ["1", "1", "1", "1"],
+        "finalOpacity": ["1", "1", "1", "1"],
+        "finalStateVerified": 4,
+        "browserErrors": []
+      },
+      {
+        "viewport": [390, 844],
+        "motion": "no-preference",
+        "cpuThrottle": 1,
+        "traceSha256": "c0939b24e722ed4b7308d2eeede7622edebbcedb08a83b65c2d09847ebc9a81b",
+        "checkpointOpacity": ["1", "1", "1", "1"],
+        "finalOpacity": ["1", "1", "1", "1"],
+        "finalStateVerified": 4,
+        "browserErrors": []
+      },
+      {
+        "viewport": [390, 844],
+        "motion": "reduce",
+        "cpuThrottle": 1,
+        "traceSha256": "90cd32ed4fba00745cee16782ab70ff3c0ff9ef8bf9c19dfd4d94bbac2e48194",
+        "checkpointOpacity": ["1", "1", "1", "1"],
+        "finalOpacity": ["1", "1", "1", "1"],
+        "finalStateVerified": 4,
+        "browserErrors": []
+      }
+    ]
+  }
+}

@@ -280,6 +280,9 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
 
 async function assertCollapsedNotchSettled(page: Page) {
   await expect(page.getByTestId('top-notch-panel')).toHaveCount(0);
+  const morph = page.getByTestId('top-notch-morph');
+  await expect(morph).toHaveCSS('width', '134px');
+  await expect(morph).toHaveCSS('height', '28px');
   const trigger = page.getByTestId('top-notch-trigger');
   await expect(trigger).toBeVisible();
   await expect(trigger).toHaveText('Nova One');
@@ -290,7 +293,7 @@ async function assertCollapsedNotchSettled(page: Page) {
   expect(styles.opacity).toBe('1');
   expect(styles.visibility).toBe('visible');
 
-  const morphBox = (await page.getByTestId('top-notch-morph').boundingBox())!;
+  const morphBox = (await morph.boundingBox())!;
   expect(Math.round(morphBox.y)).toBe(0);
   expect(morphBox.width).toBeGreaterThanOrEqual(132);
   expect(morphBox.width).toBeLessThanOrEqual(136);
@@ -325,7 +328,6 @@ test('Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay
       await page.getByTestId('notch-backdrop').click({ position: { x: 24, y: 200 } });
     }
 
-    await page.waitForTimeout(440);
     await assertCollapsedNotchSettled(page);
   }
 
@@ -343,7 +345,6 @@ test('Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay
   if (await page.getByTestId('notch-close').isVisible().catch(() => false)) {
     await page.getByTestId('notch-close').click({ force: true, timeout: 1000 }).catch(() => {});
   }
-  await page.waitForTimeout(480);
   await assertCollapsedNotchSettled(page);
 
   // 3. Открытие TopNotch внутри рабочего окна проекта (Escape и клик вне закрывают ТОЛЬКО чёлку)
@@ -355,14 +356,38 @@ test('Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay
   await expect(page.getByTestId('top-notch-panel')).toBeVisible();
   await page.getByTestId('notch-tab-settings').click();
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(440);
   await assertCollapsedNotchSettled(page);
   await expect(page.getByTestId('project-overlay')).toBeVisible();
 
   await page.getByTestId('top-notch-trigger').click();
   await expect(page.getByTestId('top-notch-panel')).toBeVisible();
   await page.mouse.click(24, 200);
-  await page.waitForTimeout(440);
+  await assertCollapsedNotchSettled(page);
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
+
+  // Реальный указатель снова открывает TopNotch, пока предыдущий морфинг ещё может идти.
+  const trigger = page.getByTestId('top-notch-trigger');
+  const panel = page.getByTestId('top-notch-panel');
+  for (let i = 0; i < 4; i++) {
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  }
+  await assertCollapsedNotchSettled(page);
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
+
+  await trigger.click();
+  await page.getByTestId('notch-tab-settings').click();
+  await page.getByRole('button', { name: 'Минимум' }).click();
+  await page.keyboard.press('Escape');
+  await assertCollapsedNotchSettled(page);
+  await expect(page.getByTestId('project-overlay')).toBeVisible();
+
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  await page.getByRole('button', { name: 'Обычно' }).click();
+  await page.keyboard.press('Escape');
   await assertCollapsedNotchSettled(page);
   await expect(page.getByTestId('project-overlay')).toBeVisible();
 
@@ -377,7 +402,6 @@ test('Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay
     await page.getByTestId('top-notch-trigger').click();
     await page.getByTestId('notch-tab-settings').click();
     await page.getByTestId('notch-close').click();
-    await page.waitForTimeout(440);
     await assertCollapsedNotchSettled(page);
   }
   await page.evaluate(() => window.__AIHUB_SET_PERF_TIER__?.('high'));
@@ -387,7 +411,6 @@ test('Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay
   await page.getByTestId('notch-tab-settings').click();
   await page.getByRole('button', { name: 'Минимум' }).click();
   await page.getByTestId('notch-close').click();
-  await page.waitForTimeout(80);
   await assertCollapsedNotchSettled(page);
 
   // Возвращаем обычный режим анимации и проверяем мобильные экраны (390x844, 320x568)
@@ -395,7 +418,7 @@ test('Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay
   await page.getByTestId('notch-tab-settings').click();
   await page.getByRole('button', { name: 'Обычно' }).click();
   await page.getByTestId('notch-close').click();
-  await page.waitForTimeout(440);
+  await assertCollapsedNotchSettled(page);
 
   for (const vp of [
     { width: 390, height: 844 },
@@ -411,7 +434,6 @@ test('Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay
     expect(panelBox.x).toBeGreaterThanOrEqual(0);
     expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(vp.width);
     await page.getByTestId('notch-close').click();
-    await page.waitForTimeout(440);
     await assertCollapsedNotchSettled(page);
   }
 });

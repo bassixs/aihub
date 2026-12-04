@@ -12,6 +12,7 @@ export interface MockGenerationResult {
 
 export interface RunMockGenerationParams {
   prompt: string;
+  modelId: string;
   modelName: string;
   attachments?: MediaAttachment[];
   outcomeMode?: AdapterOutcomeMode;

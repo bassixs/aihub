@@ -1,12 +1,18 @@
-import { runMockGeneration } from '../services/mockGenerationAdapter';
+import { expectTypeOf } from 'vitest';
+import { runMockGeneration, type RunMockGenerationParams } from '../services/mockGenerationAdapter';
 
 describe('mockGenerationAdapter', () => {
+  it('requires a model ID in the adapter request contract', () => {
+    expectTypeOf<Pick<RunMockGenerationParams, 'modelId'>>().toEqualTypeOf<{ modelId: string }>();
+  });
+
   it('progresses through honest stages without fake percentages and resolves with gallery preview', async () => {
     const controller = new AbortController();
     const stages: string[] = [];
 
     const result = await runMockGeneration({
       prompt: 'Фуджи на рассвете',
+      modelId: 'nova-core-1',
       modelName: 'Nova Core 1.0',
       attachments: [
         { id: 'att_1', name: 'ref.png', size: 1024, mimeType: 'image/png', kind: 'image' },
@@ -29,6 +35,7 @@ describe('mockGenerationAdapter', () => {
     await expect(
       runMockGeneration({
         prompt: 'Тест ошибки',
+        modelId: 'nova-core-1',
         modelName: 'Nova Core 1.0',
         outcomeMode: 'error',
         signal: controller.signal,
@@ -45,6 +52,7 @@ describe('mockGenerationAdapter', () => {
     await expect(
       runMockGeneration({
         prompt: 'Тест отмены',
+        modelId: 'nova-core-1',
         modelName: 'Nova Core 1.0',
         outcomeMode: 'success',
         signal: controller.signal,

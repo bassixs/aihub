@@ -268,7 +268,7 @@ export function createAppStore(browserLifecycle = false) {
         const outcomeMode = forcedOutcome ?? get().adapterOutcomeMode;
         const stepDelayMs = get().stepDelayMs;
 
-        const request: RunMockGenerationParams & { modelId: string } = {
+        const request: RunMockGenerationParams = {
           prompt,
           modelId: model.id,
           modelName: model.name,

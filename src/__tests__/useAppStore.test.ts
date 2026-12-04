@@ -1,6 +1,8 @@
 import { createAppStore, normalizeRehydratedProjects } from '../store/useAppStore';
 import { Project } from '../types/project';
 import type { Snapshot } from '../store/snapshotDatabase';
+import { AI_MODELS, resolveModel } from '../data/models';
+import * as mockAdapter from '../services/mockGenerationAdapter';
 
 let disk: Snapshot | undefined;
 vi.mock('../services/mediaStorage', async importOriginal => ({
@@ -31,6 +33,12 @@ async function loadStore() {
 
 describe('useAppStore & Storage Regression Tests', () => {
   let useAppStore: ReturnType<typeof createAppStore>;
+
+  function createKnownProject(params: Parameters<ReturnType<typeof useAppStore.getState>['createProject']>[0]) {
+    const result = useAppStore.getState().createProject(params);
+    if (typeof result !== 'string') throw new Error(`Fixture model unavailable: ${result.modelId}`);
+    return result;
+  }
 
   beforeEach(async () => {
     disk = undefined;
@@ -97,8 +105,8 @@ describe('useAppStore & Storage Regression Tests', () => {
   });
 
   it('V2-002: isolates unsent drafts and attachments between projects', () => {
-    const id1 = useAppStore.getState().createProject({ prompt: 'Проект 1' });
-    const id2 = useAppStore.getState().createProject({ prompt: 'Проект 2' });
+    const id1 = createKnownProject({ prompt: 'Проект 1' });
+    const id2 = createKnownProject({ prompt: 'Проект 2' });
 
     useAppStore.getState().setProjectDraft(id1, {
       text: 'Черновик первого проекта',
@@ -117,7 +125,7 @@ describe('useAppStore & Storage Regression Tests', () => {
 
 
   it('V2-004: retryGeneration preserves original prompt, modelId and attachments', async () => {
-    const id = useAppStore.getState().createProject({
+    const id = createKnownProject({
       prompt: 'Исходный запрос',
       modelId: 'flux-2',
       attachments: [
@@ -142,8 +150,8 @@ describe('useAppStore & Storage Regression Tests', () => {
 
   it('NOVA-016-102: does not persist a delayed full view or resurrect a deleted project', async () => {
     const key = 'aihub_v2_state';
-    const kept = useAppStore.getState().createProject({ prompt: '', title: 'Останется' });
-    const deleted = useAppStore.getState().createProject({ prompt: '', title: 'Будет удалён' });
+    const kept = createKnownProject({ prompt: '', title: 'Останется' });
+    const deleted = createKnownProject({ prompt: '', title: 'Будет удалён' });
     await navigator.locks.request(key, () => {});
     const stale = await loadStore();
     const old = stale.getState();
@@ -164,7 +172,7 @@ describe('useAppStore & Storage Regression Tests', () => {
 
   it('NOVA-016-102: asks again when the version approved in the conflict dialog is superseded', async () => {
     const key = 'aihub_v2_state';
-    const id = useAppStore.getState().createProject({ prompt: '', title: 'Исходный проект' });
+    const id = createKnownProject({ prompt: '', title: 'Исходный проект' });
     await navigator.locks.request(key, () => {});
     const stale = await loadStore();
     useAppStore.getState().renameProject(id, 'Первая сохранённая правка');
@@ -187,7 +195,7 @@ describe('useAppStore & Storage Regression Tests', () => {
 
   it('NOVA-016-102: keeps a draft in memory when media verification fails', async () => {
     const key = 'aihub_v2_state';
-    const id = useAppStore.getState().createProject({ prompt: '', title: 'Есть сохранённая версия' });
+    const id = createKnownProject({ prompt: '', title: 'Есть сохранённая версия' });
     await navigator.locks.request(key, () => {});
     const before = structuredClone(disk);
     const draft = { text: 'Не терять ввод', attachments: [
@@ -201,5 +209,112 @@ describe('useAppStore & Storage Regression Tests', () => {
     useAppStore.getState().setProjectDraft(id, { ...draft, attachments: [] });
     await vi.waitFor(() => expect(disk?.state.draftsByProjectId[id]?.text).toBe(draft.text));
     expect(disk?.state.draftsByProjectId[id]?.attachments).toEqual([]);
+  });
+
+  it.each(AI_MODELS.map(model => [model.id, model.name]))(
+    'NOVA-016-103 keeps canonical model %s',
+    async (modelId, modelName) => {
+      const adapter = vi.spyOn(mockAdapter, 'runMockGeneration').mockResolvedValue({
+        modelName, imageUrl: '/test.png', assistantSummary: 'Готово',
+      });
+      try {
+        expect(resolveModel(modelId)?.id).toBe(modelId);
+        const id = createKnownProject({ prompt: 'Тест канонического ID', modelId });
+        expect(useAppStore.getState().projects[0]).toMatchObject({ id, modelId });
+        expect(adapter).toHaveBeenCalledWith(expect.objectContaining({ modelId, modelName }));
+        await vi.waitFor(() => expect(useAppStore.getState().projects[0].messages[1].generation?.state).toBe('success'));
+      } finally {
+        adapter.mockRestore();
+      }
+    }
+  );
+
+  it('NOVA-016-103 applies the explicit creation default and canonicalizes the known legacy alias', () => {
+    const defaultId = createKnownProject({ prompt: '', title: 'Без выбора' });
+    const legacyId = createKnownProject({ prompt: '', modelId: 'aihub-core-1', title: 'Исторический алиас' });
+    expect(useAppStore.getState().projects).toMatchObject([
+      { id: legacyId, modelId: 'nova-core-1' },
+      { id: defaultId, modelId: 'nova-core-1' },
+    ]);
+    expect(resolveModel('aihub-core-1')?.id).toBe('nova-core-1');
+  });
+
+  it.each(['qa-unavailable', '', 'AIHUB-CORE-1', ' aihub-core-1 ', 'constructor'])(
+    'NOVA-016-103 rejects explicit unknown creation ID %j without changing state',
+    modelId => {
+      const adapter = vi.spyOn(mockAdapter, 'runMockGeneration');
+      const attachments = [{ id: 'a1', name: 'input.png', size: 12, mimeType: 'image/png', kind: 'image' as const }];
+      const params = { prompt: 'Новый пользовательский ввод', attachments, modelId };
+      useAppStore.getState().setComposerAttachments(attachments);
+      const before = useAppStore.getState();
+      try {
+        expect(resolveModel(modelId)).toBeUndefined();
+        expect(useAppStore.getState().createProject(params)).toEqual({ ok: false, reason: 'model-unavailable', modelId });
+        expect(adapter).not.toHaveBeenCalled();
+        expect(useAppStore.getState()).toBe(before);
+        expect(params).toEqual({ prompt: 'Новый пользовательский ввод', attachments: before.composerAttachments, modelId });
+      } finally {
+        adapter.mockRestore();
+      }
+    }
+  );
+
+  it('NOVA-016-103 rejects unknown selection for sending and rejects an unknown historical retry independently', async () => {
+    const adapter = vi.spyOn(mockAdapter, 'runMockGeneration');
+    const blob = { id: 'blob', name: 'original.png', kind: 'image' as const, size: 12, mimeType: 'image/png', hasBlob: true };
+    const draft = { text: 'Неотправленный черновик', attachments: [blob] };
+    const id = createKnownProject({ prompt: '', modelId: 'flux-2' });
+    const original = useAppStore.getState().projects[0];
+    const historical: Project['messages'] = [{
+      id: 'old-result', role: 'assistant', text: 'Исторический текст', createdAt: 1,
+      generation: { id: 'asset-1', prompt: 'Исторический промт', modelName: 'Историческое имя',
+        modelId: 'unknown-history', createdAt: 1, state: 'error', stageLabel: 'Историческая ошибка',
+        sourceAttachments: [blob], isDemoAdapter: true },
+    }];
+    useAppStore.setState({
+      projects: [{ ...original, modelId: 'unknown-project', messages: historical }],
+      draftsByProjectId: { [id]: draft },
+    });
+    try {
+      expect(useAppStore.getState().sendMessageInProject({ projectId: id, prompt: draft.text, attachments: draft.attachments }))
+        .toEqual({ ok: false, reason: 'model-unavailable', modelId: 'unknown-project' });
+      useAppStore.getState().setProjectModel(id, 'flux-2');
+      expect(useAppStore.getState().sendMessageInProject({
+        projectId: id, prompt: draft.text, attachments: draft.attachments, modelIdOverride: 'unknown-override',
+      })).toEqual({ ok: false, reason: 'model-unavailable', modelId: 'unknown-override' });
+      expect(useAppStore.getState().retryGeneration(id, 'asset-1'))
+        .toEqual({ ok: false, reason: 'model-unavailable', modelId: 'unknown-history' });
+      expect(adapter).not.toHaveBeenCalled();
+      expect(useAppStore.getState().draftsByProjectId[id]).toEqual(draft);
+      expect(useAppStore.getState().projects[0].messages).toEqual(historical);
+    } finally {
+      adapter.mockRestore();
+    }
+  });
+
+  it('NOVA-016-103 retries the original model and keeps the original prompt bytes and attachment references', async () => {
+    const adapter = vi.spyOn(mockAdapter, 'runMockGeneration').mockResolvedValue({
+      modelName: 'Nova Core 1.0', imageUrl: '/test.png', assistantSummary: 'Готово',
+    });
+    const id = createKnownProject({ prompt: '', modelId: 'flux-2' });
+    const original = useAppStore.getState().projects[0];
+    const attachments = [{ id: 'file', name: 'legacy.png', size: 12, mimeType: 'image/png', kind: 'image' as const }];
+    const prompt = '  Исходный промт\n';
+    const old: Project['messages'][number] = {
+      id: 'old-result', role: 'assistant', text: 'Сохранённый текст', createdAt: 1,
+      generation: { id: 'old-asset', prompt, modelId: 'aihub-core-1', modelName: 'Старое название',
+        state: 'error', stageLabel: 'Сохранённый статус', isDemoAdapter: true, sourceAttachments: attachments, createdAt: 1 },
+    };
+    useAppStore.setState({ projects: [{ ...original, messages: [old] }] });
+    try {
+      expect(useAppStore.getState().retryGeneration(id, 'old-asset')).toEqual({ ok: true });
+      expect(adapter).toHaveBeenCalledWith(expect.objectContaining({ prompt, modelId: 'nova-core-1', attachments }));
+      await vi.waitFor(() => expect(useAppStore.getState().projects[0].messages[2].generation?.state).toBe('success'));
+      const [historical, , retried] = useAppStore.getState().projects[0].messages;
+      expect(historical).toEqual(old);
+      expect(retried.generation).toMatchObject({ prompt, modelId: 'nova-core-1', sourceAttachments: attachments });
+    } finally {
+      adapter.mockRestore();
+    }
   });
 });

@@ -22,7 +22,7 @@ interface CapabilitiesPopoverProps {
   open: boolean;
   anchorRef: React.RefObject<HTMLButtonElement | null>;
   tier: ModelTier;
-  selectedModelId: string;
+  selectedModelId: string | undefined;
   onSelectTier: (tier: ModelTier) => void;
   onSelectModel: (modelId: string) => void;
   onClose: () => void;
@@ -193,6 +193,7 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
                   key={model.id}
                   type="button"
                   className={`popover-model-chip ${selectedModelId === model.id ? 'active' : ''}`}
+                  aria-pressed={selectedModelId === model.id}
                   data-testid={`select-model-${model.id}`}
                   onClick={() => {
                     onSelectModel(model.id);

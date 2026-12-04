@@ -9,10 +9,12 @@ export interface TierCapability {
 }
 
 const BASE = import.meta.env.BASE_URL;
+const NOVA_CORE_MODEL_ID = 'nova-core-1';
+export const DEFAULT_MODEL_ID = NOVA_CORE_MODEL_ID;
 
 export const AI_MODELS: ModelOption[] = [
   {
-    id: 'nova-core-1',
+    id: NOVA_CORE_MODEL_ID,
     name: 'Nova Core 1.0',
     category: 'orchestrator',
     description: 'Замысел, сценарий и оркестрация генераций',
@@ -68,6 +70,11 @@ export const AI_MODELS: ModelOption[] = [
     tierRequired: 'lite',
   },
 ];
+
+export function resolveModel(modelId: string): ModelOption | undefined {
+  const canonicalId = modelId === 'aihub-core-1' ? NOVA_CORE_MODEL_ID : modelId;
+  return AI_MODELS.find(model => model.id === canonicalId);
+}
 
 export const TIER_CAPABILITIES: TierCapability[] = [
   {

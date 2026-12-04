@@ -21,6 +21,7 @@ describe('TopNotch — Stage 01.5 Notch Polish & Motion Stability', () => {
       activeProjectId: null,
       searchQuery: '',
       storageWarning: null,
+      storageStatus: 'ready',
     });
   });
 

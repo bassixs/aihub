@@ -67,8 +67,6 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
 
   // 1. Главный экран без проектов + 3 варианта свечения
   await page.goto('./');
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
   await expect(page.getByText('Всё начинается с твоей идеи')).toBeVisible();
   await expect(page.getByTestId('projects-section')).toHaveCount(0);
   await expect(page.getByTestId('voice-status')).toHaveCount(0);

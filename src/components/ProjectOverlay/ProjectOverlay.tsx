@@ -299,10 +299,14 @@ export const ProjectOverlay: React.FC = () => {
 
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
-    const next = await filesToAttachments(fileList);
-    setProjectDraft(project.id, {
-      text: draft.text,
-      attachments: [...draft.attachments, ...next].slice(0, 8),
+    await filesToAttachments(fileList, next => {
+      const state = useAppStore.getState();
+      if (!state.projects.some(current => current.id === project.id)) return;
+      const latest = state.draftsByProjectId[project.id];
+      setProjectDraft(project.id, {
+        text: latest?.text ?? '',
+        attachments: [...(latest?.attachments ?? []), ...next].slice(0, 8),
+      });
     });
   };
 

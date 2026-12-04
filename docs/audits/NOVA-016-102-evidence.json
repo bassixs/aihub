@@ -1,0 +1,3146 @@
+{
+  "assignment": "539f9702c65facb64aeaca3061d4f17ecd9ca312",
+  "verdict": "FAIL",
+  "base": {
+    "basic": {
+      "revision": "3226fe20043000d28bc457f49bcaa0bf3cc3a0d4",
+      "url": "http://127.0.0.1:5520/aihub/",
+      "environment": {
+        "os": "win32 10.0.19045",
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "results": [
+        {
+          "task": "102",
+          "scenario": "stale-tab",
+          "observation": {
+            "baseline": {
+              "tabs-base": "QA исходный проект"
+            },
+            "beforeClick": {
+              "prj_mx7xxty2_i4f0m": "QA проект из вкладки A",
+              "tabs-base": "QA исходный проект"
+            },
+            "afterClick": {
+              "tabs-base": "QA исходный проект"
+            },
+            "afterReload": {
+              "a": false,
+              "b": false
+            },
+            "createdId": "prj_mx7xxty2_i4f0m"
+          },
+          "checks": [
+            {
+              "name": "ephemeral UI preserves both project records",
+              "pass": false
+            },
+            {
+              "name": "new project visible in both reloaded tabs",
+              "pass": false
+            }
+          ],
+          "errors": [],
+          "blockedOrigins": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "task": "102",
+          "scenario": "concurrent-edits-and-delete",
+          "observation": {
+            "afterEdits": {
+              "tabs-left": "QA проект A",
+              "tabs-right": "QA правка B"
+            },
+            "afterDelete": {
+              "tabs-right": "QA проект B"
+            },
+            "afterNextWrite": {
+              "tabs-left": "QA проект A",
+              "tabs-right": "QA повторная правка B"
+            },
+            "deletedVisible": {
+              "a": true,
+              "b": true
+            }
+          },
+          "checks": [
+            {
+              "name": "both edits to different projects survive",
+              "pass": false
+            },
+            {
+              "name": "delete preserves the other project edit",
+              "pass": false
+            },
+            {
+              "name": "subsequent edit persists and does not resurrect deleted project",
+              "pass": false
+            }
+          ],
+          "errors": [],
+          "blockedOrigins": [
+            "https://fonts.googleapis.com"
+          ]
+        }
+      ]
+    },
+    "stale": {
+      "revision": "3226fe20043000d28bc457f49bcaa0bf3cc3a0d4",
+      "url": "http://127.0.0.1:5520/aihub/",
+      "environment": {
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true
+      },
+      "results": [
+        {
+          "group": "1",
+          "scenario": "stale-delete-no-storage-events",
+          "disk": {
+            "revision": null,
+            "titles": {
+              "prj_mx7xy225_txux5": "QA отдельный проект B",
+              "qa-a": "QA A",
+              "qa-b": "QA запоздалая B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "prj_mx7xy225_txux5": [
+                "QA отдельный проект B",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA A",
+              "QA запоздалая B",
+              "QA отдельный проект B"
+            ],
+            [
+              "QA A",
+              "QA запоздалая B",
+              "QA отдельный проект B"
+            ]
+          ],
+          "warnings": [],
+          "checks": {
+            "staleSnapshotCannotUndoEditOrDeletion": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    "concurrency": {
+      "revision": "3226fe20043000d28bc457f49bcaa0bf3cc3a0d4",
+      "url": "http://127.0.0.1:5520/aihub/",
+      "environment": {
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true
+      },
+      "results": [
+        {
+          "group": "2",
+          "scenario": "shared-start",
+          "before": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "waiting": {
+            "held": 0,
+            "pending": 0
+          },
+          "whileWaiting": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA новая A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "overlap": null,
+          "trace": [
+            {
+              "tab": "B",
+              "event": "write-attempt",
+              "ms": 4.8
+            },
+            {
+              "tab": "A",
+              "event": "write-attempt",
+              "ms": 5
+            },
+            {
+              "tab": "A",
+              "event": "write-complete",
+              "ms": 5,
+              "revision": null
+            },
+            {
+              "tab": "B",
+              "event": "write-complete",
+              "ms": 5,
+              "revision": null
+            }
+          ],
+          "disk": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA новая A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA B",
+              "QA новая A"
+            ],
+            [
+              "QA B",
+              "QA новая A"
+            ]
+          ],
+          "checks": {
+            "bothEdits": false
+          },
+          "errors": []
+        },
+        {
+          "group": "2",
+          "scenario": "gated-A-then-B",
+          "before": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "waiting": {
+            "held": 1,
+            "pending": 0
+          },
+          "whileWaiting": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA новая B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "overlap": false,
+          "trace": [
+            {
+              "tab": "A",
+              "event": "write-attempt",
+              "ms": 5.1
+            },
+            {
+              "tab": "A",
+              "event": "write-complete",
+              "ms": 5.2,
+              "revision": null
+            },
+            {
+              "tab": "B",
+              "event": "write-attempt",
+              "ms": 4926.3
+            },
+            {
+              "tab": "B",
+              "event": "write-complete",
+              "ms": 4926.5,
+              "revision": null
+            }
+          ],
+          "disk": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA новая B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA A",
+              "QA новая B"
+            ],
+            [
+              "QA A",
+              "QA новая B"
+            ]
+          ],
+          "checks": {
+            "bothEdits": false,
+            "actualOverlap": false
+          },
+          "errors": []
+        },
+        {
+          "group": "2",
+          "scenario": "gated-B-then-A",
+          "before": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "waiting": {
+            "held": 1,
+            "pending": 0
+          },
+          "whileWaiting": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA новая A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "overlap": false,
+          "trace": [
+            {
+              "tab": "B",
+              "event": "write-attempt",
+              "ms": 5.1
+            },
+            {
+              "tab": "B",
+              "event": "write-complete",
+              "ms": 5.2,
+              "revision": null
+            },
+            {
+              "tab": "A",
+              "event": "write-attempt",
+              "ms": 4925.8
+            },
+            {
+              "tab": "A",
+              "event": "write-complete",
+              "ms": 4925.9,
+              "revision": null
+            }
+          ],
+          "disk": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA новая A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA B",
+              "QA новая A"
+            ],
+            [
+              "QA B",
+              "QA новая A"
+            ]
+          ],
+          "checks": {
+            "bothEdits": false,
+            "actualOverlap": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    "synchronous101": {
+      "revision": "3226fe20043000d28bc457f49bcaa0bf3cc3a0d4",
+      "url": "http://127.0.0.1:5520/aihub/",
+      "mode": "synchronous",
+      "environment": {
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true
+      },
+      "results": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "QuotaExceededError",
+          "openingWrites": 1,
+          "dismissWrites": 0,
+          "totalDeniedWrites": 4,
+          "recoveryWrites": 3,
+          "warning": [
+            "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+          ],
+          "warningDismissed": true,
+          "originalTitleVisible": true,
+          "renamedVisible": true,
+          "warningReappeared": true,
+          "storedSnapshotIntact": true,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "cardAfterReload": true,
+          "warningAfterReload": 0,
+          "checks": {
+            "exactlyOneOpeningWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissalDoesNotWrite": true,
+            "projectAndEditAvailable": true,
+            "savedSnapshotIntact": true,
+            "recoveryPersistsPendingState": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "SecurityError",
+          "openingWrites": 1,
+          "dismissWrites": 0,
+          "totalDeniedWrites": 4,
+          "recoveryWrites": 3,
+          "warning": [
+            "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+          ],
+          "warningDismissed": true,
+          "originalTitleVisible": true,
+          "renamedVisible": true,
+          "warningReappeared": true,
+          "storedSnapshotIntact": true,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "cardAfterReload": true,
+          "warningAfterReload": 0,
+          "checks": {
+            "exactlyOneOpeningWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissalDoesNotWrite": true,
+            "projectAndEditAvailable": true,
+            "savedSnapshotIntact": true,
+            "recoveryPersistsPendingState": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "damaged-json",
+          "warning": [
+            "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+          ],
+          "writes": 0,
+          "storedValue": "{\"state\":",
+          "applicationMounted": true,
+          "checks": {
+            "applicationMounted": true,
+            "accessibleReadWarning": true,
+            "originalBytesPreserved": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "QuotaExceededError",
+          "openingWrites": 1,
+          "dismissWrites": 0,
+          "totalDeniedWrites": 4,
+          "recoveryWrites": 3,
+          "warning": [
+            "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+          ],
+          "warningDismissed": true,
+          "originalTitleVisible": true,
+          "renamedVisible": true,
+          "warningReappeared": true,
+          "storedSnapshotIntact": true,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "cardAfterReload": true,
+          "warningAfterReload": 0,
+          "checks": {
+            "exactlyOneOpeningWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissalDoesNotWrite": true,
+            "projectAndEditAvailable": true,
+            "savedSnapshotIntact": true,
+            "recoveryPersistsPendingState": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "SecurityError",
+          "openingWrites": 1,
+          "dismissWrites": 0,
+          "totalDeniedWrites": 4,
+          "recoveryWrites": 3,
+          "warning": [
+            "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+          ],
+          "warningDismissed": true,
+          "originalTitleVisible": true,
+          "renamedVisible": true,
+          "warningReappeared": true,
+          "storedSnapshotIntact": true,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "cardAfterReload": true,
+          "warningAfterReload": 0,
+          "checks": {
+            "exactlyOneOpeningWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissalDoesNotWrite": true,
+            "projectAndEditAvailable": true,
+            "savedSnapshotIntact": true,
+            "recoveryPersistsPendingState": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "damaged-json",
+          "warning": [
+            "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+          ],
+          "writes": 0,
+          "storedValue": "{\"state\":",
+          "applicationMounted": true,
+          "checks": {
+            "applicationMounted": true,
+            "accessibleReadWarning": true,
+            "originalBytesPreserved": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        }
+      ]
+    },
+    "waited101": {
+      "revision": "3226fe20043000d28bc457f49bcaa0bf3cc3a0d4",
+      "url": "http://127.0.0.1:5520/aihub/",
+      "mode": "locked",
+      "environment": {
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true
+      },
+      "results": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "QuotaExceededError",
+          "immediate": 1,
+          "writes": 1,
+          "warning": [
+            "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+          ],
+          "localTitle": "QA правка при отказе",
+          "dismissWrites": 0,
+          "recoveryWrites": 1,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "checks": {
+            "oneFailedWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissDoesNotWrite": true,
+            "pendingEditAndOldSnapshotIntact": true,
+            "nextWritePersistsBothEdits": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "SecurityError",
+          "immediate": 1,
+          "writes": 1,
+          "warning": [
+            "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+          ],
+          "localTitle": "QA правка при отказе",
+          "dismissWrites": 0,
+          "recoveryWrites": 1,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "checks": {
+            "oneFailedWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissDoesNotWrite": true,
+            "pendingEditAndOldSnapshotIntact": true,
+            "nextWritePersistsBothEdits": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "damaged-json",
+          "warning": [
+            "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+          ],
+          "writes": 0,
+          "storedValue": "{\"state\":",
+          "applicationMounted": true,
+          "checks": {
+            "applicationMounted": true,
+            "accessibleReadWarning": true,
+            "originalBytesPreserved": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "QuotaExceededError",
+          "immediate": 1,
+          "writes": 1,
+          "warning": [
+            "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+          ],
+          "localTitle": "QA правка при отказе",
+          "dismissWrites": 0,
+          "recoveryWrites": 1,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "checks": {
+            "oneFailedWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissDoesNotWrite": true,
+            "pendingEditAndOldSnapshotIntact": true,
+            "nextWritePersistsBothEdits": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "SecurityError",
+          "immediate": 1,
+          "writes": 1,
+          "warning": [
+            "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+          ],
+          "localTitle": "QA правка при отказе",
+          "dismissWrites": 0,
+          "recoveryWrites": 1,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "checks": {
+            "oneFailedWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissDoesNotWrite": true,
+            "pendingEditAndOldSnapshotIntact": true,
+            "nextWritePersistsBothEdits": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "damaged-json",
+          "warning": [
+            "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+          ],
+          "writes": 0,
+          "storedValue": "{\"state\":",
+          "applicationMounted": true,
+          "checks": {
+            "applicationMounted": true,
+            "accessibleReadWarning": true,
+            "originalBytesPreserved": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        }
+      ]
+    },
+    "typecheck": "passed",
+    "build": "passed",
+    "vitest": "29/29"
+  },
+  "candidate": {
+    "basic": {
+      "revision": "99b5c2a342214b877dd5b9b9346fe004107cfba6",
+      "url": "http://127.0.0.1:5521/aihub/",
+      "environment": {
+        "os": "win32 10.0.19045",
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "results": [
+        {
+          "task": "102",
+          "scenario": "stale-tab",
+          "observation": {
+            "baseline": {
+              "tabs-base": "QA исходный проект"
+            },
+            "beforeClick": {
+              "prj_mx7xye9j_j5wm5": "QA проект из вкладки A",
+              "tabs-base": "QA исходный проект"
+            },
+            "afterClick": {
+              "prj_mx7xye9j_j5wm5": "QA проект из вкладки A",
+              "tabs-base": "QA исходный проект"
+            },
+            "afterReload": {
+              "a": true,
+              "b": true
+            },
+            "createdId": "prj_mx7xye9j_j5wm5"
+          },
+          "checks": [
+            {
+              "name": "ephemeral UI preserves both project records",
+              "pass": true
+            },
+            {
+              "name": "new project visible in both reloaded tabs",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "blockedOrigins": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "task": "102",
+          "scenario": "concurrent-edits-and-delete",
+          "observation": {
+            "afterEdits": {
+              "tabs-left": "QA правка A",
+              "tabs-right": "QA правка B"
+            },
+            "afterDelete": {
+              "tabs-right": "QA правка B"
+            },
+            "afterNextWrite": {
+              "tabs-right": "QA повторная правка B"
+            },
+            "deletedVisible": {
+              "a": false,
+              "b": false
+            }
+          },
+          "checks": [
+            {
+              "name": "both edits to different projects survive",
+              "pass": true
+            },
+            {
+              "name": "delete preserves the other project edit",
+              "pass": true
+            },
+            {
+              "name": "subsequent edit persists and does not resurrect deleted project",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "blockedOrigins": [
+            "https://fonts.googleapis.com"
+          ]
+        }
+      ]
+    },
+    "extended": {
+      "revision": "99b5c2a342214b877dd5b9b9346fe004107cfba6",
+      "url": "http://127.0.0.1:5521/aihub/",
+      "environment": {
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true
+      },
+      "results": [
+        {
+          "group": "1",
+          "scenario": "stale-delete-no-storage-events",
+          "disk": {
+            "revision": 7,
+            "titles": {
+              "prj_mx7xyv7o_fg7gh": "QA отдельный проект B",
+              "qa-a": "QA актуальная A"
+            },
+            "versions": {
+              "qa-a": 1,
+              "qa-b": -2,
+              "prj_mx7xyv7o_fg7gh": 7
+            },
+            "drafts": {},
+            "history": {
+              "prj_mx7xyv7o_fg7gh": [
+                "QA отдельный проект B",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-a": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA актуальная A",
+              "QA отдельный проект B"
+            ],
+            [
+              "QA актуальная A",
+              "QA отдельный проект B"
+            ]
+          ],
+          "warnings": [
+            "Проект удалён в другой вкладке. Правка отклонена, проект не восстановлен."
+          ],
+          "checks": {
+            "staleSnapshotCannotUndoEditOrDeletion": true
+          },
+          "errors": []
+        },
+        {
+          "group": "2",
+          "scenario": "shared-start",
+          "before": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "waiting": {
+            "held": 0,
+            "pending": 0
+          },
+          "whileWaiting": {
+            "revision": 2,
+            "titles": {
+              "qa-a": "QA новая A",
+              "qa-b": "QA новая B"
+            },
+            "versions": {
+              "qa-b": 1,
+              "qa-a": 2
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "overlap": null,
+          "trace": [
+            {
+              "tab": "A",
+              "event": "request",
+              "ms": 4.6
+            },
+            {
+              "tab": "B",
+              "event": "request",
+              "ms": 4.7
+            },
+            {
+              "tab": "B",
+              "event": "acquired",
+              "ms": 12.2
+            },
+            {
+              "tab": "B",
+              "event": "write-attempt",
+              "ms": 12.9
+            },
+            {
+              "tab": "B",
+              "event": "write-complete",
+              "ms": 13.1,
+              "revision": 1
+            },
+            {
+              "tab": "A",
+              "event": "acquired",
+              "ms": 13.3
+            },
+            {
+              "tab": "A",
+              "event": "write-attempt",
+              "ms": 13.7
+            },
+            {
+              "tab": "A",
+              "event": "write-complete",
+              "ms": 13.8,
+              "revision": 2
+            }
+          ],
+          "disk": {
+            "revision": 2,
+            "titles": {
+              "qa-a": "QA новая A",
+              "qa-b": "QA новая B"
+            },
+            "versions": {
+              "qa-b": 1,
+              "qa-a": 2
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA новая A",
+              "QA новая B"
+            ],
+            [
+              "QA новая A",
+              "QA новая B"
+            ]
+          ],
+          "checks": {
+            "bothEdits": true
+          },
+          "errors": []
+        },
+        {
+          "group": "2",
+          "scenario": "gated-A-then-B",
+          "before": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "waiting": {
+            "held": 1,
+            "pending": 2
+          },
+          "whileWaiting": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "overlap": true,
+          "trace": [
+            {
+              "tab": "A",
+              "event": "request",
+              "ms": 4.6
+            },
+            {
+              "tab": "B",
+              "event": "request",
+              "ms": 112.3
+            },
+            {
+              "tab": "A",
+              "event": "acquired",
+              "ms": 119.3
+            },
+            {
+              "tab": "A",
+              "event": "write-attempt",
+              "ms": 119.7
+            },
+            {
+              "tab": "A",
+              "event": "write-complete",
+              "ms": 119.8,
+              "revision": 1
+            },
+            {
+              "tab": "B",
+              "event": "acquired",
+              "ms": 141.4
+            },
+            {
+              "tab": "B",
+              "event": "write-attempt",
+              "ms": 142.1
+            },
+            {
+              "tab": "B",
+              "event": "write-complete",
+              "ms": 142.2,
+              "revision": 2
+            }
+          ],
+          "disk": {
+            "revision": 2,
+            "titles": {
+              "qa-a": "QA новая A",
+              "qa-b": "QA новая B"
+            },
+            "versions": {
+              "qa-a": 1,
+              "qa-b": 2
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA новая A",
+              "QA новая B"
+            ],
+            [
+              "QA новая A",
+              "QA новая B"
+            ]
+          ],
+          "checks": {
+            "bothEdits": true,
+            "actualOverlap": true
+          },
+          "errors": []
+        },
+        {
+          "group": "2",
+          "scenario": "gated-B-then-A",
+          "before": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "waiting": {
+            "held": 1,
+            "pending": 2
+          },
+          "whileWaiting": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "overlap": true,
+          "trace": [
+            {
+              "tab": "B",
+              "event": "request",
+              "ms": 4.9
+            },
+            {
+              "tab": "A",
+              "event": "request",
+              "ms": 117.3
+            },
+            {
+              "tab": "B",
+              "event": "acquired",
+              "ms": 125.8
+            },
+            {
+              "tab": "B",
+              "event": "write-attempt",
+              "ms": 126.5
+            },
+            {
+              "tab": "B",
+              "event": "write-complete",
+              "ms": 126.8,
+              "revision": 1
+            },
+            {
+              "tab": "A",
+              "event": "acquired",
+              "ms": 130.3
+            },
+            {
+              "tab": "A",
+              "event": "write-attempt",
+              "ms": 130.8
+            },
+            {
+              "tab": "A",
+              "event": "write-complete",
+              "ms": 130.9,
+              "revision": 2
+            }
+          ],
+          "disk": {
+            "revision": 2,
+            "titles": {
+              "qa-a": "QA новая A",
+              "qa-b": "QA новая B"
+            },
+            "versions": {
+              "qa-b": 1,
+              "qa-a": 2
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA новая A",
+              "QA новая B"
+            ],
+            [
+              "QA новая A",
+              "QA новая B"
+            ]
+          ],
+          "checks": {
+            "bothEdits": true,
+            "actualOverlap": true
+          },
+          "errors": []
+        },
+        {
+          "group": "3",
+          "scenario": "cancel-then-local",
+          "firstPrompt": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA версия B»\nВ хранилище: «QA версия A»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "localAfterCancel": {
+            "title": "QA версия B",
+            "draft": "QA черновик B",
+            "originalHistory": true,
+            "foreignHistory": false,
+            "warning": [
+              "Есть конфликт сохранения. Правка в памяти этой вкладки. Вернитесь в неё, чтобы выбрать версию."
+            ]
+          },
+          "diskBefore": {
+            "revision": 8,
+            "titles": {
+              "qa-a": "QA версия A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 8
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик A",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история",
+                "QA история версии A",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "diskAfterCancel": {
+            "revision": 8,
+            "titles": {
+              "qa-a": "QA версия A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 8
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик A",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история",
+                "QA история версии A",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "repeatedPrompt": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA версия B»\nВ хранилище: «QA версия A»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "disk": {
+            "revision": 9,
+            "titles": {
+              "qa-a": "QA версия B",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 9
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик B",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "chosenDraft": "QA черновик B",
+          "ui": [
+            [
+              "QA B",
+              "QA версия B"
+            ],
+            [
+              "QA B",
+              "QA версия B"
+            ]
+          ],
+          "checks": {
+            "cancelKeptBothVersions": true,
+            "wholeVersionApplied": true
+          },
+          "errors": []
+        },
+        {
+          "group": "3",
+          "scenario": "cancel-then-saved",
+          "firstPrompt": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA версия B»\nВ хранилище: «QA версия A»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "localAfterCancel": {
+            "title": "QA версия B",
+            "draft": "QA черновик B",
+            "originalHistory": true,
+            "foreignHistory": false,
+            "warning": [
+              "Есть конфликт сохранения. Правка в памяти этой вкладки. Вернитесь в неё, чтобы выбрать версию."
+            ]
+          },
+          "diskBefore": {
+            "revision": 7,
+            "titles": {
+              "qa-a": "QA версия A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 7
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик A",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история",
+                "QA история версии A",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "diskAfterCancel": {
+            "revision": 7,
+            "titles": {
+              "qa-a": "QA версия A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 7
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик A",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история",
+                "QA история версии A",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "repeatedPrompt": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA версия B»\nВ хранилище: «QA версия A»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "disk": {
+            "revision": 7,
+            "titles": {
+              "qa-a": "QA версия A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 7
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик A",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история",
+                "QA история версии A",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "chosenDraft": "QA черновик A",
+          "ui": [
+            [
+              "QA B",
+              "QA версия A"
+            ],
+            [
+              "QA B",
+              "QA версия A"
+            ]
+          ],
+          "checks": {
+            "cancelKeptBothVersions": true,
+            "wholeVersionApplied": true
+          },
+          "errors": []
+        },
+        {
+          "group": "3",
+          "scenario": "cancel-newer-write-recheck",
+          "firstPrompt": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA версия B»\nВ хранилище: «QA версия A»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "localAfterCancel": {
+            "title": "QA версия B",
+            "draft": "QA черновик B",
+            "originalHistory": true,
+            "foreignHistory": false,
+            "warning": [
+              "Есть конфликт сохранения. Правка в памяти этой вкладки. Вернитесь в неё, чтобы выбрать версию."
+            ]
+          },
+          "diskBefore": {
+            "revision": 7,
+            "titles": {
+              "qa-a": "QA версия A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 7
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик A",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история",
+                "QA история версии A",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "diskAfterCancel": {
+            "revision": 7,
+            "titles": {
+              "qa-a": "QA версия A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 7
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик A",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история",
+                "QA история версии A",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "dialogs": [
+            "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA версия B»\nВ хранилище: «QA версия A»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+            "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA версия B»\nВ хранилище: «QA версия A2»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение."
+          ],
+          "disk": {
+            "revision": 8,
+            "titles": {
+              "qa-a": "QA версия A2",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 8
+            },
+            "drafts": {
+              "qa-a": {
+                "text": "QA черновик A2",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история",
+                "QA история версии A",
+                "Черновик сформирован через локальный тестовый адаптер (Nova Core 1.0). Реальные нейросети и серверный рендеринг будут подключены на следующих этапах."
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "local": {
+            "title": "QA версия B",
+            "draft": "QA черновик B"
+          },
+          "ui": [
+            [
+              "QA B",
+              "QA версия A2"
+            ],
+            [
+              "QA B",
+              "QA версия A2"
+            ]
+          ],
+          "checks": {
+            "cancelKeptBothVersions": true,
+            "freshVersionCausesNewConflict": true
+          },
+          "errors": []
+        },
+        {
+          "group": "4",
+          "scenario": "close-while-waiting",
+          "operation": "close",
+          "confirmed": false,
+          "before": {
+            "revision": 1,
+            "titles": {
+              "qa-a": "QA уже записанная A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 1
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "local": "QA ожидающая B",
+          "warnings": [],
+          "unloadDialogs": 0,
+          "lockBefore": {
+            "held": 1,
+            "pending": 1
+          },
+          "lockAfterNavigation": {
+            "held": 1,
+            "pending": 0
+          },
+          "disk": {
+            "revision": 1,
+            "titles": {
+              "qa-a": "QA уже записанная A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 1
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA B",
+              "QA уже записанная A"
+            ],
+            [
+              "QA B",
+              "QA уже записанная A"
+            ]
+          ],
+          "checks": {
+            "previouslyWrittenDataSurvives": true,
+            "observedExpectedDurability": true
+          },
+          "errors": []
+        },
+        {
+          "group": "4",
+          "scenario": "close-after-write",
+          "operation": "close",
+          "confirmed": true,
+          "before": {
+            "revision": 2,
+            "titles": {
+              "qa-a": "QA уже записанная A",
+              "qa-b": "QA ожидающая B"
+            },
+            "versions": {
+              "qa-a": 1,
+              "qa-b": 2
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "local": "QA ожидающая B",
+          "warnings": [],
+          "unloadDialogs": 0,
+          "lockBefore": {
+            "held": 0,
+            "pending": 0
+          },
+          "lockAfterNavigation": {
+            "held": 0,
+            "pending": 0
+          },
+          "disk": {
+            "revision": 2,
+            "titles": {
+              "qa-a": "QA уже записанная A",
+              "qa-b": "QA ожидающая B"
+            },
+            "versions": {
+              "qa-a": 1,
+              "qa-b": 2
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA ожидающая B",
+              "QA уже записанная A"
+            ],
+            [
+              "QA ожидающая B",
+              "QA уже записанная A"
+            ]
+          ],
+          "checks": {
+            "previouslyWrittenDataSurvives": true,
+            "observedExpectedDurability": true
+          },
+          "errors": []
+        },
+        {
+          "group": "4",
+          "scenario": "reload-while-waiting",
+          "operation": "reload",
+          "confirmed": false,
+          "before": {
+            "revision": 1,
+            "titles": {
+              "qa-a": "QA уже записанная A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 1
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "local": "QA ожидающая B",
+          "warnings": [],
+          "unloadDialogs": 0,
+          "lockBefore": {
+            "held": 1,
+            "pending": 1
+          },
+          "lockAfterNavigation": {
+            "held": 1,
+            "pending": 0
+          },
+          "disk": {
+            "revision": 1,
+            "titles": {
+              "qa-a": "QA уже записанная A",
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": 1
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA B",
+              "QA уже записанная A"
+            ],
+            [
+              "QA B",
+              "QA уже записанная A"
+            ]
+          ],
+          "checks": {
+            "previouslyWrittenDataSurvives": true,
+            "observedExpectedDurability": true
+          },
+          "errors": []
+        },
+        {
+          "group": "4",
+          "scenario": "reload-after-write",
+          "operation": "reload",
+          "confirmed": true,
+          "before": {
+            "revision": 2,
+            "titles": {
+              "qa-a": "QA уже записанная A",
+              "qa-b": "QA ожидающая B"
+            },
+            "versions": {
+              "qa-a": 1,
+              "qa-b": 2
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "local": "QA ожидающая B",
+          "warnings": [],
+          "unloadDialogs": 0,
+          "lockBefore": {
+            "held": 0,
+            "pending": 0
+          },
+          "lockAfterNavigation": {
+            "held": 0,
+            "pending": 0
+          },
+          "disk": {
+            "revision": 2,
+            "titles": {
+              "qa-a": "QA уже записанная A",
+              "qa-b": "QA ожидающая B"
+            },
+            "versions": {
+              "qa-a": 1,
+              "qa-b": 2
+            },
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA ожидающая B",
+              "QA уже записанная A"
+            ],
+            [
+              "QA ожидающая B",
+              "QA уже записанная A"
+            ]
+          ],
+          "checks": {
+            "previouslyWrittenDataSurvives": true,
+            "observedExpectedDurability": true
+          },
+          "errors": []
+        },
+        {
+          "group": "5",
+          "scenario": "legacy-shared-and-new-media",
+          "disk": {
+            "revision": 2,
+            "titles": {
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": -1,
+              "qa-b": 2
+            },
+            "drafts": {
+              "qa-b": {
+                "text": "QA старый черновик",
+                "attachments": [
+                  {
+                    "id": "qa-shared",
+                    "name": "qa-shared.png",
+                    "size": 68,
+                    "mimeType": "image/png",
+                    "kind": "image",
+                    "hasBlob": true
+                  },
+                  {
+                    "id": "att_mx7xzhvn_ptaso",
+                    "name": "qa-new.png",
+                    "size": 68,
+                    "mimeType": "image/png",
+                    "kind": "image",
+                    "hasBlob": true
+                  }
+                ]
+              }
+            },
+            "history": {
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ids": [
+            "qa-shared",
+            "att_mx7xzhvn_ptaso"
+          ],
+          "available": [
+            true,
+            true
+          ],
+          "ui": [
+            [
+              "QA B"
+            ],
+            [
+              "QA B"
+            ]
+          ],
+          "previews": [
+            {
+              "name": "qa-shared.png",
+              "width": 1
+            },
+            {
+              "name": "qa-new.png",
+              "width": 1
+            }
+          ],
+          "checks": {
+            "savedReferencesResolve": true
+          },
+          "errors": []
+        },
+        {
+          "group": "5",
+          "scenario": "delete-delayed",
+          "fault": false,
+          "waiting": {
+            "disk": {
+              "revision": null,
+              "titles": {
+                "qa-a": "QA A",
+                "qa-b": "QA B"
+              },
+              "versions": {},
+              "drafts": {},
+              "history": {
+                "qa-a": [
+                  "QA исходная история"
+                ],
+                "qa-b": [
+                  "QA исходная история"
+                ]
+              }
+            },
+            "bytesIntact": true
+          },
+          "disk": {
+            "revision": 1,
+            "titles": {
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-a": -1
+            },
+            "drafts": {},
+            "history": {
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "warning": [],
+          "bytesAfterIntact": false,
+          "ui": [
+            [
+              "QA B"
+            ],
+            [
+              "QA B"
+            ]
+          ],
+          "checks": {
+            "blobAvailableWhileSaved": true
+          },
+          "errors": []
+        },
+        {
+          "group": "5",
+          "scenario": "delete-denied",
+          "fault": true,
+          "waiting": {
+            "disk": {
+              "revision": null,
+              "titles": {
+                "qa-a": "QA A",
+                "qa-b": "QA B"
+              },
+              "versions": {},
+              "drafts": {},
+              "history": {
+                "qa-a": [
+                  "QA исходная история"
+                ],
+                "qa-b": [
+                  "QA исходная история"
+                ]
+              }
+            },
+            "bytesIntact": true
+          },
+          "disk": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "warning": [
+            "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+          ],
+          "bytesAfterIntact": true,
+          "ui": [
+            [
+              "QA A",
+              "QA B"
+            ],
+            [
+              "QA A",
+              "QA B"
+            ]
+          ],
+          "checks": {
+            "blobAvailableWhileSaved": true
+          },
+          "errors": []
+        },
+        {
+          "group": "5",
+          "scenario": "pending-reference-conflict",
+          "awaiting": {
+            "held": 1,
+            "pending": 2
+          },
+          "before": {
+            "disk": {
+              "revision": 1,
+              "titles": {
+                "qa-a": "QA A",
+                "qa-b": "QA B"
+              },
+              "versions": {
+                "qa-b": 1
+              },
+              "drafts": {
+                "qa-b": {
+                  "text": "QA старый черновик",
+                  "attachments": []
+                }
+              },
+              "history": {
+                "qa-a": [
+                  "QA исходная история"
+                ],
+                "qa-b": [
+                  "QA исходная история"
+                ]
+              }
+            },
+            "bytesIntact": true
+          },
+          "conflict": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA B»\nВ хранилище: «QA B»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "warning": [
+            "Есть конфликт сохранения. Правка в памяти этой вкладки. Вернитесь в неё, чтобы выбрать версию."
+          ],
+          "afterDelete": {
+            "revision": 2,
+            "titles": {
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-b": 1,
+              "qa-a": -2
+            },
+            "drafts": {
+              "qa-b": {
+                "text": "QA старый черновик",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "chosen": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA B»\nВ хранилище: «QA B»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "disk": {
+            "revision": 3,
+            "titles": {
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-b": 3,
+              "qa-a": -2
+            },
+            "drafts": {
+              "qa-b": {
+                "text": "QA новая правка со старой ссылкой",
+                "attachments": [
+                  {
+                    "id": "qa-shared",
+                    "name": "qa-shared.png",
+                    "size": 68,
+                    "mimeType": "image/png",
+                    "kind": "image",
+                    "hasBlob": true
+                  }
+                ]
+              }
+            },
+            "history": {
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "bytesPresent": false,
+          "ui": [
+            [
+              "QA B"
+            ],
+            [
+              "QA B"
+            ]
+          ],
+          "previewRestored": false,
+          "checks": {
+            "confirmedReferenceStillUsable": false
+          },
+          "errors": []
+        },
+        {
+          "group": "6",
+          "scenario": "API-absent",
+          "mode": "absent",
+          "secure": {
+            "secure": true,
+            "api": false
+          },
+          "warnings": [
+            "Не удалось сохранить проекты: браузер не поддерживает блокировку локального хранилища. Правки доступны в этой вкладке."
+          ],
+          "local": "QA правка только в памяти",
+          "exactDisk": true,
+          "symptoms": [],
+          "disk": {
+            "revision": null,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA B"
+            },
+            "versions": {},
+            "drafts": {},
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA A",
+              "QA B"
+            ],
+            [
+              "QA A",
+              "QA B"
+            ]
+          ],
+          "checks": {
+            "memoryAndSafeFailure": true,
+            "reloadMatchesDisk": true
+          },
+          "errors": []
+        },
+        {
+          "group": "6",
+          "scenario": "request-rejected",
+          "mode": "reject",
+          "secure": {
+            "secure": true,
+            "api": true
+          },
+          "warnings": [
+            "Не удалось получить доступ к записи в локальное хранилище. Правки доступны в этой вкладке."
+          ],
+          "local": "QA правка только в памяти",
+          "exactDisk": true,
+          "symptoms": [
+            "request",
+            "rejected"
+          ],
+          "disk": {
+            "revision": 1,
+            "titles": {
+              "qa-a": "QA A",
+              "qa-b": "QA правка только в памяти"
+            },
+            "versions": {
+              "qa-b": 1
+            },
+            "drafts": {
+              "qa-b": {
+                "text": "QA запись после восстановления",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-a": [
+                "QA исходная история"
+              ],
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "ui": [
+            [
+              "QA A",
+              "QA правка только в памяти"
+            ],
+            [
+              "QA A",
+              "QA правка только в памяти"
+            ]
+          ],
+          "checks": {
+            "memoryAndSafeFailure": true,
+            "reloadMatchesDisk": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    "mediaRepeat": {
+      "revision": "99b5c2a342214b877dd5b9b9346fe004107cfba6",
+      "url": "http://127.0.0.1:5521/aihub/",
+      "environment": {
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true
+      },
+      "results": [
+        {
+          "group": "5",
+          "scenario": "pending-reference-conflict",
+          "awaiting": {
+            "held": 1,
+            "pending": 2
+          },
+          "before": {
+            "disk": {
+              "revision": 1,
+              "titles": {
+                "qa-a": "QA A",
+                "qa-b": "QA B"
+              },
+              "versions": {
+                "qa-b": 1
+              },
+              "drafts": {
+                "qa-b": {
+                  "text": "QA старый черновик",
+                  "attachments": []
+                }
+              },
+              "history": {
+                "qa-a": [
+                  "QA исходная история"
+                ],
+                "qa-b": [
+                  "QA исходная история"
+                ]
+              }
+            },
+            "bytesIntact": true
+          },
+          "conflict": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA B»\nВ хранилище: «QA B»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "warning": [
+            "Есть конфликт сохранения. Правка в памяти этой вкладки. Вернитесь в неё, чтобы выбрать версию."
+          ],
+          "afterDelete": {
+            "revision": 2,
+            "titles": {
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-b": 1,
+              "qa-a": -2
+            },
+            "drafts": {
+              "qa-b": {
+                "text": "QA старый черновик",
+                "attachments": []
+              }
+            },
+            "history": {
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "chosen": "Конфликт сохранения проекта. Изменения в этой вкладке сохранены в памяти.\n\nЗдесь: «QA B»\nВ хранилище: «QA B»\n\nВведите 1, чтобы сохранить версию этой вкладки, или 2, чтобы загрузить сохранённую версию. Выбор применяется ко всему проекту, включая историю и черновик. Отмена откладывает решение.",
+          "disk": {
+            "revision": 3,
+            "titles": {
+              "qa-b": "QA B"
+            },
+            "versions": {
+              "qa-b": 3,
+              "qa-a": -2
+            },
+            "drafts": {
+              "qa-b": {
+                "text": "QA новая правка со старой ссылкой",
+                "attachments": [
+                  {
+                    "id": "qa-shared",
+                    "name": "qa-shared.png",
+                    "size": 68,
+                    "mimeType": "image/png",
+                    "kind": "image",
+                    "hasBlob": true
+                  }
+                ]
+              }
+            },
+            "history": {
+              "qa-b": [
+                "QA исходная история"
+              ]
+            }
+          },
+          "bytesPresent": false,
+          "ui": [
+            [
+              "QA B"
+            ],
+            [
+              "QA B"
+            ]
+          ],
+          "previewRestored": false,
+          "checks": {
+            "confirmedReferenceStillUsable": false
+          },
+          "errors": []
+        }
+      ]
+    },
+    "synchronous101": {
+      "revision": "99b5c2a342214b877dd5b9b9346fe004107cfba6",
+      "url": "http://127.0.0.1:5521/aihub/",
+      "mode": "synchronous",
+      "environment": {
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true
+      },
+      "results": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "QuotaExceededError",
+          "openingWrites": 0,
+          "dismissWrites": 0,
+          "totalDeniedWrites": 0,
+          "recoveryWrites": 2,
+          "warning": [],
+          "warningDismissed": true,
+          "originalTitleVisible": true,
+          "renamedVisible": true,
+          "warningReappeared": false,
+          "storedSnapshotIntact": true,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "cardAfterReload": true,
+          "warningAfterReload": 0,
+          "checks": {
+            "exactlyOneOpeningWrite": false,
+            "accessibleRelevantWarning": false,
+            "dismissalDoesNotWrite": true,
+            "projectAndEditAvailable": false,
+            "savedSnapshotIntact": true,
+            "recoveryPersistsPendingState": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "SecurityError",
+          "openingWrites": 0,
+          "dismissWrites": 0,
+          "totalDeniedWrites": 0,
+          "recoveryWrites": 1,
+          "warning": [],
+          "warningDismissed": true,
+          "originalTitleVisible": true,
+          "renamedVisible": true,
+          "warningReappeared": false,
+          "storedSnapshotIntact": true,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "cardAfterReload": true,
+          "warningAfterReload": 0,
+          "checks": {
+            "exactlyOneOpeningWrite": false,
+            "accessibleRelevantWarning": false,
+            "dismissalDoesNotWrite": true,
+            "projectAndEditAvailable": false,
+            "savedSnapshotIntact": true,
+            "recoveryPersistsPendingState": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "damaged-json",
+          "warning": [
+            "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+          ],
+          "writes": 0,
+          "storedValue": "{\"state\":",
+          "applicationMounted": true,
+          "checks": {
+            "applicationMounted": true,
+            "accessibleReadWarning": true,
+            "originalBytesPreserved": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "QuotaExceededError",
+          "openingWrites": 0,
+          "dismissWrites": 0,
+          "totalDeniedWrites": 0,
+          "recoveryWrites": 2,
+          "warning": [],
+          "warningDismissed": true,
+          "originalTitleVisible": true,
+          "renamedVisible": true,
+          "warningReappeared": false,
+          "storedSnapshotIntact": true,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "cardAfterReload": true,
+          "warningAfterReload": 0,
+          "checks": {
+            "exactlyOneOpeningWrite": false,
+            "accessibleRelevantWarning": false,
+            "dismissalDoesNotWrite": true,
+            "projectAndEditAvailable": false,
+            "savedSnapshotIntact": true,
+            "recoveryPersistsPendingState": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "SecurityError",
+          "openingWrites": 0,
+          "dismissWrites": 0,
+          "totalDeniedWrites": 0,
+          "recoveryWrites": 2,
+          "warning": [],
+          "warningDismissed": true,
+          "originalTitleVisible": true,
+          "renamedVisible": true,
+          "warningReappeared": false,
+          "storedSnapshotIntact": true,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "cardAfterReload": true,
+          "warningAfterReload": 0,
+          "checks": {
+            "exactlyOneOpeningWrite": false,
+            "accessibleRelevantWarning": false,
+            "dismissalDoesNotWrite": true,
+            "projectAndEditAvailable": false,
+            "savedSnapshotIntact": true,
+            "recoveryPersistsPendingState": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "damaged-json",
+          "warning": [
+            "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+          ],
+          "writes": 0,
+          "storedValue": "{\"state\":",
+          "applicationMounted": true,
+          "checks": {
+            "applicationMounted": true,
+            "accessibleReadWarning": true,
+            "originalBytesPreserved": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        }
+      ]
+    },
+    "previousEnter101": {
+      "revision": "99b5c2a342214b877dd5b9b9346fe004107cfba6",
+      "url": "http://127.0.0.1:5521/aihub/",
+      "environment": {
+        "os": "win32 10.0.19045",
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "results": [
+        {
+          "task": "101",
+          "scenario": "QuotaExceededError",
+          "observation": {
+            "faultName": "QuotaExceededError",
+            "renameAttemptCount": 0,
+            "attempts": 1,
+            "stackErrors": [],
+            "warnings": [
+              "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+            ],
+            "renameCommittedInUi": true,
+            "panelResponds": true,
+            "savedWhileBlocked": "QA сохранённый проект",
+            "savedAfterReload": "QA правка после восстановления"
+          },
+          "checks": [
+            {
+              "name": "failed write attempted and last saved snapshot intact",
+              "pass": false
+            },
+            {
+              "name": "no recursion and at most one failed attempt per action",
+              "pass": false
+            },
+            {
+              "name": "accessible storage warning",
+              "pass": true
+            },
+            {
+              "name": "blocked edit is reflected in the UI and navigation responds",
+              "pass": true
+            },
+            {
+              "name": "next successful write persists across reload",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "blockedOrigins": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "task": "101",
+          "scenario": "SecurityError",
+          "observation": {
+            "faultName": "SecurityError",
+            "renameAttemptCount": 0,
+            "attempts": 1,
+            "stackErrors": [],
+            "warnings": [
+              "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+            ],
+            "renameCommittedInUi": true,
+            "panelResponds": true,
+            "savedWhileBlocked": "QA сохранённый проект",
+            "savedAfterReload": "QA правка после восстановления"
+          },
+          "checks": [
+            {
+              "name": "failed write attempted and last saved snapshot intact",
+              "pass": false
+            },
+            {
+              "name": "no recursion and at most one failed attempt per action",
+              "pass": false
+            },
+            {
+              "name": "accessible storage warning",
+              "pass": true
+            },
+            {
+              "name": "blocked edit is reflected in the UI and navigation responds",
+              "pass": true
+            },
+            {
+              "name": "next successful write persists across reload",
+              "pass": true
+            }
+          ],
+          "errors": [],
+          "blockedOrigins": [
+            "https://fonts.googleapis.com"
+          ]
+        }
+      ]
+    },
+    "waited101": {
+      "revision": "99b5c2a342214b877dd5b9b9346fe004107cfba6",
+      "url": "http://127.0.0.1:5521/aihub/",
+      "mode": "locked",
+      "environment": {
+        "node": "v24.22.3",
+        "playwright": "1.65.2",
+        "chromium": "158.0.8127.89",
+        "headless": true
+      },
+      "results": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "QuotaExceededError",
+          "immediate": 0,
+          "writes": 1,
+          "warning": [
+            "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+          ],
+          "localTitle": "QA правка при отказе",
+          "dismissWrites": 0,
+          "recoveryWrites": 1,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "checks": {
+            "oneFailedWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissDoesNotWrite": true,
+            "pendingEditAndOldSnapshotIntact": true,
+            "nextWritePersistsBothEdits": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "SecurityError",
+          "immediate": 0,
+          "writes": 1,
+          "warning": [
+            "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+          ],
+          "localTitle": "QA правка при отказе",
+          "dismissWrites": 0,
+          "recoveryWrites": 1,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "checks": {
+            "oneFailedWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissDoesNotWrite": true,
+            "pendingEditAndOldSnapshotIntact": true,
+            "nextWritePersistsBothEdits": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "scenario": "damaged-json",
+          "warning": [
+            "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+          ],
+          "writes": 0,
+          "storedValue": "{\"state\":",
+          "applicationMounted": true,
+          "checks": {
+            "applicationMounted": true,
+            "accessibleReadWarning": true,
+            "originalBytesPreserved": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "QuotaExceededError",
+          "immediate": 0,
+          "writes": 1,
+          "warning": [
+            "Превышен лимит локального хранилища (localStorage). Удалите старые проекты для освобождения места."
+          ],
+          "localTitle": "QA правка при отказе",
+          "dismissWrites": 0,
+          "recoveryWrites": 1,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "checks": {
+            "oneFailedWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissDoesNotWrite": true,
+            "pendingEditAndOldSnapshotIntact": true,
+            "nextWritePersistsBothEdits": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "SecurityError",
+          "immediate": 0,
+          "writes": 1,
+          "warning": [
+            "Не удалось сохранить состояние в localStorage: доступ к хранилищу ограничен."
+          ],
+          "localTitle": "QA правка при отказе",
+          "dismissWrites": 0,
+          "recoveryWrites": 1,
+          "restoredTitle": "QA правка при отказе",
+          "restoredDraft": "QA следующее сохранение",
+          "checks": {
+            "oneFailedWrite": true,
+            "accessibleRelevantWarning": true,
+            "dismissDoesNotWrite": true,
+            "pendingEditAndOldSnapshotIntact": true,
+            "nextWritePersistsBothEdits": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "scenario": "damaged-json",
+          "warning": [
+            "Не удалось прочитать сохранённые проекты из localStorage (повреждённые данные или ограничение браузера)."
+          ],
+          "writes": 0,
+          "storedValue": "{\"state\":",
+          "applicationMounted": true,
+          "checks": {
+            "applicationMounted": true,
+            "accessibleReadWarning": true,
+            "originalBytesPreserved": true,
+            "noBrowserErrors": true
+          },
+          "errors": {
+            "page": [],
+            "console": [],
+            "http": [],
+            "network": []
+          },
+          "externalOriginsBlocked": [
+            "https://fonts.googleapis.com"
+          ]
+        }
+      ]
+    },
+    "typecheck": "passed",
+    "build": "passed",
+    "vitest": "31/31",
+    "e2e": {
+      "chromium": "159.0.8154.6",
+      "headless": true,
+      "workers": 1,
+      "retries": 0,
+      "passed": 11,
+      "failed": 0,
+      "durationMs": 90123.0,
+      "results": [
+        {
+          "test": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed",
+          "durationMs": 10950
+        },
+        {
+          "test": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed",
+          "durationMs": 3650
+        },
+        {
+          "test": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed",
+          "durationMs": 6510
+        },
+        {
+          "test": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed",
+          "durationMs": 2598
+        },
+        {
+          "test": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed",
+          "durationMs": 2381
+        },
+        {
+          "test": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed",
+          "durationMs": 2285
+        },
+        {
+          "test": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed",
+          "durationMs": 2811
+        },
+        {
+          "test": "NOVA-016-101 remains stable with asynchronous saving on QuotaExceededError",
+          "status": "passed",
+          "durationMs": 1891
+        },
+        {
+          "test": "NOVA-016-101 remains stable with asynchronous saving on SecurityError",
+          "status": "passed",
+          "durationMs": 1928
+        },
+        {
+          "test": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 20784
+        },
+        {
+          "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 30461
+        }
+      ]
+    }
+  }
+}

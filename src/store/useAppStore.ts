@@ -1,5 +1,4 @@
-import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { create, type StoreApi } from 'zustand';
 import {
   AdapterOutcomeMode,
   AppMode,
@@ -16,9 +15,9 @@ import {
 } from '../types/project';
 import { AI_MODELS } from '../data/models';
 import { runMockGeneration } from '../services/mockGenerationAdapter';
-import { deleteMediaBlobs } from '../services/mediaStorage';
+import { collectMediaIds, trackLiveMedia } from '../services/mediaRetention';
 import { getSpatialRect, SpatialRect } from '../utils/spatialRegistry';
-import { registerStorageErrorHandler, safeLocalStorage } from './safeStorage';
+import { createProjectPersistence } from './projectPersistence';
 
 export interface SpatialOriginInfo {
   source: 'composer' | 'card' | 'none';
@@ -37,16 +36,6 @@ function buildTitleFromPrompt(prompt: string, fallback = 'Новый проек�
   const clean = prompt.trim().replace(/\s+/g, ' ');
   if (!clean) return fallback;
   return clean.length > 44 ? `${clean.slice(0, 44).trim()}…` : clean;
-}
-
-function collectProjectBlobIds(project: Project, draft?: ProjectDraft): string[] {
-  const ids = new Set<string>();
-  for (const msg of project.messages) {
-    msg.attachments?.forEach(a => ids.add(a.id));
-    msg.generation?.sourceAttachments?.forEach(a => ids.add(a.id));
-  }
-  draft?.attachments.forEach(a => ids.add(a.id));
-  return Array.from(ids);
 }
 
 /**
@@ -81,6 +70,7 @@ export interface AppStoreState {
   hiddenCardProjectId: string | null;
   composerMorphed: boolean;
   draftsByProjectId: Record<string, ProjectDraft>;
+  composerAttachments: MediaAttachment[];
   searchQuery: string;
   activeMode: AppMode;
   topBarOpen: boolean;
@@ -90,6 +80,7 @@ export interface AppStoreState {
   adapterOutcomeMode: AdapterOutcomeMode;
   stepDelayMs: number;
   storageWarning: string | null;
+  storageStatus: 'loading' | 'ready' | 'error';
 
   setSearchQuery: (q: string) => void;
   setTopBarOpen: (open: boolean) => void;
@@ -100,6 +91,8 @@ export interface AppStoreState {
   setAdapterOutcomeMode: (mode: AdapterOutcomeMode) => void;
   setStepDelayMs: (ms: number) => void;
   dismissStorageWarning: () => void;
+  loadProjects: () => Promise<void>;
+  setComposerAttachments: (attachments: MediaAttachment[]) => void;
 
   setProjectDraft: (projectId: string, draft: ProjectDraft) => void;
   clearProjectDraft: (projectId: string) => void;
@@ -130,9 +123,62 @@ export interface AppStoreState {
   retryGeneration: (projectId: string, assetId: string, forcedOutcome?: AdapterOutcomeMode) => void;
 }
 
-const createPersistedAppState = (setStorageWarning: (message: string | null) => void) =>
-  persist(
-    (set, get): AppStoreState => {
+export function createAppStore(browserLifecycle = false) {
+  const track = trackLiveMedia();
+  let deletedIds: ReadonlySet<string> = new Set();
+  const syncMedia = (state: AppStoreState) => track([
+    ...state.composerAttachments.filter(attachment => attachment.hasBlob).map(attachment => attachment.id),
+    ...state.projects.filter(project => !deletedIds.has(project.id))
+      .flatMap(project => collectMediaIds(project, state.draftsByProjectId[project.id])),
+  ]);
+  const store = create<AppStoreState>()((set, get) => {
+    const setStorageWarning = (storageWarning: string | null) => {
+      if (get().storageWarning !== storageWarning) set({ storageWarning });
+    };
+
+    const persistence = createProjectPersistence(setStorageWarning, (id, record) => {
+      set(state => {
+        const draftsByProjectId = { ...state.draftsByProjectId };
+        if (record?.draft) draftsByProjectId[id] = record.draft;
+        else delete draftsByProjectId[id];
+        return {
+          projects: state.projects.flatMap(project => project.id !== id ? [project] : record ? [record.project] : []),
+          draftsByProjectId,
+          activeProjectId: !record && state.activeProjectId === id ? null : state.activeProjectId,
+          overlayOrigin: !record && state.hiddenCardProjectId === id ? null : state.overlayOrigin,
+          hiddenCardProjectId: !record && state.hiddenCardProjectId === id ? null : state.hiddenCardProjectId,
+          composerMorphed: !record && state.hiddenCardProjectId === id ? false : state.composerMorphed,
+        };
+      });
+    }, browserLifecycle, ids => {
+      deletedIds = ids;
+      if (browserLifecycle) syncMedia(get());
+    });
+    if (browserLifecycle) window.addEventListener('focus', persistence.resolvePending);
+    let loading: Promise<void> | undefined;
+    function loadProjects(): Promise<void> {
+      if (get().storageStatus === 'ready') return Promise.resolve();
+      if (!loading) {
+        set({ storageStatus: 'loading', storageWarning: null });
+        loading = persistence.load(saved => {
+          const current = get();
+          set({
+            projects: normalizeRehydratedProjects(saved.projects),
+            draftsByProjectId: saved.draftsByProjectId,
+            activeMode: saved.activeMode ?? current.activeMode,
+            reducedMotion: saved.reducedMotion ?? current.reducedMotion,
+            glowVariant: saved.glowVariant ?? current.glowVariant,
+            adapterOutcomeMode: saved.adapterOutcomeMode ?? current.adapterOutcomeMode,
+            storageStatus: 'ready',
+          });
+        }).then(success => {
+          if (!success) set({ storageStatus: 'error' });
+        }).finally(() => { loading = undefined; });
+      }
+      return loading;
+    }
+
+    const createAppState = (set: StoreApi<AppStoreState>['setState']): AppStoreState => {
       return {
         projects: [],
         activeProjectId: null,
@@ -140,6 +186,7 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
         hiddenCardProjectId: null,
         composerMorphed: false,
         draftsByProjectId: {},
+        composerAttachments: [],
         searchQuery: '',
         activeMode: 'one',
         topBarOpen: false,
@@ -149,6 +196,7 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
         adapterOutcomeMode: 'success',
         stepDelayMs: 460,
         storageWarning: null,
+        storageStatus: 'loading',
 
         setSearchQuery: searchQuery => set({ searchQuery }),
         setTopBarOpen: topBarOpen => set({ topBarOpen }),
@@ -161,6 +209,8 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
         setAdapterOutcomeMode: adapterOutcomeMode => set({ adapterOutcomeMode }),
         setStepDelayMs: stepDelayMs => set({ stepDelayMs }),
         dismissStorageWarning: () => setStorageWarning(null),
+        loadProjects,
+        setComposerAttachments: composerAttachments => set({ composerAttachments }),
 
         setProjectDraft: (projectId, draft) =>
           set(state => ({
@@ -247,20 +297,12 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
         },
 
         deleteProject: id => {
-          const targetProject = get().projects.find(p => p.id === id);
-          const targetDraft = get().draftsByProjectId[id];
-
           activeControllers.forEach((ctrl, key) => {
             if (key.startsWith(`${id}:`)) {
               ctrl.abort();
               activeControllers.delete(key);
             }
           });
-
-          if (targetProject) {
-            const blobIds = collectProjectBlobIds(targetProject, targetDraft);
-            void deleteMediaBlobs(blobIds);
-          }
 
           set(state => {
             const nextDrafts = { ...state.draftsByProjectId };
@@ -357,7 +399,7 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
           ) => {
             set(state => ({
               projects: state.projects.map(p => {
-                if (p.id !== projectId) return p;
+                if (p.id !== projectId || !p.messages.some(message => message.id === assistantMsgId)) return p;
                 return {
                   ...p,
                   coverUrl: coverUrl ?? p.coverUrl,
@@ -470,43 +512,22 @@ const createPersistedAppState = (setStorageWarning: (message: string | null) => 
           });
         },
       };
-    },
-    {
-      name: 'aihub_v2_state',
-      storage: createJSONStorage(() => safeLocalStorage),
-      partialize: state => ({
-        projects: state.projects,
-        draftsByProjectId: state.draftsByProjectId,
-        activeMode: state.activeMode,
-        reducedMotion: state.reducedMotion,
-        glowVariant: state.glowVariant,
-        adapterOutcomeMode: state.adapterOutcomeMode,
-      }),
-      onRehydrateStorage: () => state => {
-        if (!state) return;
-        const normalized = normalizeRehydratedProjects(state.projects);
-        state.projects = normalized;
-      },
-    }
-  );
+    };
 
-const initializeAppStore: ReturnType<typeof createPersistedAppState> = (set, get, api) => {
-  let initialStorageWarning: string | null = null;
+    return createAppState(patch => {
+      const before = get();
+      set(patch);
+      persistence.save(before, get());
+    });
+  });
+  if (browserLifecycle) {
+    syncMedia(store.getState());
+    store.subscribe((state, previous) => {
+      if (state.projects !== previous.projects || state.draftsByProjectId !== previous.draftsByProjectId ||
+          state.composerAttachments !== previous.composerAttachments) syncMedia(state);
+    });
+  }
+  return store;
+}
 
-  // Use the setter outside persist so reporting or dismissing an error performs no storage write.
-  const setStorageWarning = (storageWarning: string | null) => {
-    const state = get();
-    if (!state) {
-      // Initial synchronous hydration can report a read error before Zustand has set its state.
-      initialStorageWarning = storageWarning;
-    } else if (state.storageWarning !== storageWarning) {
-      set({ storageWarning });
-    }
-  };
-
-  registerStorageErrorHandler(setStorageWarning);
-  const state = createPersistedAppState(setStorageWarning)(set, get, api);
-  return initialStorageWarning === null ? state : { ...state, storageWarning: initialStorageWarning };
-};
-
-export const useAppStore = create<AppStoreState>()(initializeAppStore);
+export const useAppStore = createAppStore(true);

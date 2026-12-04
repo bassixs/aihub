@@ -1,0 +1,162 @@
+{
+  "revision": "c2b23d83b38afff532752bdca2810a57fcfa45c3",
+  "mode": "stale-control",
+  "node": "v22.12.0",
+  "lanes": 1,
+  "count": 1,
+  "started": 1,
+  "completed": 1,
+  "aborted": 0,
+  "lost": 1,
+  "wrongRevision": 1,
+  "results": [
+    {
+      "browser": "158.0.8127.89",
+      "lane": 1,
+      "iteration": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "revision": 1,
+      "diskTitles": {
+        "diag-a": "Проект A",
+        "diag-b": "Независимая правка B"
+      },
+      "visible": [
+        [
+          "Независимая правка B",
+          "Проект A"
+        ],
+        [
+          "Независимая правка B",
+          "Проект A"
+        ]
+      ],
+      "both": false,
+      "errors": [],
+      "trace": [
+        {
+          "tab": "A",
+          "event": "request",
+          "ms": 1169
+        },
+        {
+          "tab": "A",
+          "event": "acquired",
+          "ms": 1228.39990234375
+        },
+        {
+          "tab": "A",
+          "event": "read",
+          "ms": 1228.89990234375,
+          "native": {
+            "revision": 0,
+            "titles": [
+              "Проект A",
+              "Проект B"
+            ]
+          },
+          "returned": {
+            "revision": 0,
+            "titles": [
+              "Проект A",
+              "Проект B"
+            ]
+          },
+          "simulated": false
+        },
+        {
+          "tab": "A",
+          "event": "write",
+          "ms": 1229.300048828125,
+          "revision": 1,
+          "titles": [
+            "Независимая правка A",
+            "Проект B"
+          ]
+        },
+        {
+          "tab": "A",
+          "event": "write-returned",
+          "ms": 1229.300048828125,
+          "revision": 1,
+          "titles": [
+            "Независимая правка A",
+            "Проект B"
+          ]
+        },
+        {
+          "tab": "A",
+          "event": "callback-settled",
+          "ms": 1229.39990234375
+        },
+        {
+          "tab": "A",
+          "event": "released",
+          "ms": 1229.39990234375
+        },
+        {
+          "tab": "B",
+          "event": "request",
+          "ms": 1258.5
+        },
+        {
+          "tab": "B",
+          "event": "acquired",
+          "ms": 1270.5
+        },
+        {
+          "tab": "B",
+          "event": "read",
+          "ms": 1271.39990234375,
+          "native": {
+            "revision": 1,
+            "titles": [
+              "Независимая правка A",
+              "Проект B"
+            ]
+          },
+          "returned": {
+            "revision": 0,
+            "titles": [
+              "Проект A",
+              "Проект B"
+            ]
+          },
+          "simulated": true
+        },
+        {
+          "tab": "B",
+          "event": "write",
+          "ms": 1272,
+          "revision": 1,
+          "titles": [
+            "Проект A",
+            "Независимая правка B"
+          ]
+        },
+        {
+          "tab": "B",
+          "event": "write-returned",
+          "ms": 1272.10009765625,
+          "revision": 1,
+          "titles": [
+            "Проект A",
+            "Независимая правка B"
+          ]
+        },
+        {
+          "tab": "B",
+          "event": "callback-settled",
+          "ms": 1272.10009765625
+        },
+        {
+          "tab": "B",
+          "event": "released",
+          "ms": 1272.300048828125
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3748 @@
+{
+  "revision": "3fa4029bbcbb87718cd8f3e09c2e235da622cee2",
+  "url": "http://127.0.0.1:5543/aihub/",
+  "configuration": {
+    "node": "v22.12.0",
+    "browsers": [
+      "158.0.8127.89",
+      "158.0.8127.89",
+      "158.0.8127.89"
+    ],
+    "lanes": 3,
+    "count": 40,
+    "headless": true,
+    "viewport": [
+      1440,
+      900
+    ],
+    "barrier": "Two UI Enter actions released in the driver; dispatch order alternates per lane",
+    "storage": "Native IndexedDB and Web Locks, no holds or instrumentation during edits"
+  },
+  "started": 120,
+  "completed": 120,
+  "aborted": 0,
+  "lost": 0,
+  "invalidRevision": 0,
+  "results": [
+    {
+      "lane": 1,
+      "iteration": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 4726,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 2,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2773,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 3,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2631,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 4,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2625,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 5,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2498,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 6,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2787,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 7,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1522,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 8,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1424,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 9,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2607,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 10,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2569,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 11,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2652,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 12,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1641,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 13,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1586,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 14,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1437,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 15,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2655,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 16,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1668,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 17,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2502,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 18,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2449,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 19,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1517,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 20,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2655,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 21,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2628,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 22,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1544,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 23,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2514,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 24,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2714,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 25,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1617,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 26,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2715,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 27,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2608,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 28,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2609,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 29,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1736,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 30,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2634,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 31,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2585,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 32,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2608,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 33,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2710,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 34,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2534,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 35,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2701,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 36,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2645,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 37,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2761,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 38,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2667,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 39,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2688,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 1,
+      "iteration": 40,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2548,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2891,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 2,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 3431,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 3,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1535,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 4,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2866,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 5,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2632,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 6,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2675,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 7,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1586,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 8,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2570,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 9,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2525,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 10,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2445,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 11,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1553,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 12,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1372,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 13,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2586,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 14,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2686,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 15,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2703,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 16,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2757,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 17,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2545,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 18,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2465,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 19,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2849,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 20,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2631,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 21,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2683,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 22,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2554,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 23,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2606,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 24,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1558,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 25,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2748,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 26,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2682,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 27,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2809,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 28,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2702,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 29,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2503,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 30,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2614,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 31,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2447,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 32,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2617,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 33,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2689,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 34,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2681,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 35,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2814,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 36,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2781,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 37,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2564,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 38,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2690,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 39,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2616,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 2,
+      "iteration": 40,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1349,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 4314,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 2,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1803,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 3,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2593,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 4,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1501,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 5,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1715,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 6,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2450,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 7,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1554,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 8,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2591,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 9,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2603,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 10,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2516,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 11,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2430,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 12,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2624,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 13,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2659,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 14,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2661,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 15,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2610,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 16,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2659,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 17,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2413,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 18,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2458,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 19,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2656,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 20,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1543,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 21,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2395,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 22,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2504,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 23,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2587,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 24,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2676,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 25,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2706,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 26,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2771,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 27,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1674,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 28,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2782,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 29,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2613,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 30,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2473,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 31,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2530,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 32,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 1506,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 33,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2648,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 34,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2686,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 35,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2643,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 36,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2730,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 37,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 1693,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 38,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2593,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 39,
+      "order": [
+        "A",
+        "B"
+      ],
+      "ms": 2554,
+      "revision": 2,
+      "versions": {
+        "native-A": 1,
+        "native-B": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    },
+    {
+      "lane": 3,
+      "iteration": 40,
+      "order": [
+        "B",
+        "A"
+      ],
+      "ms": 2436,
+      "revision": 2,
+      "versions": {
+        "native-B": 1,
+        "native-A": 2
+      },
+      "diskTitles": {
+        "native-A": "Новая правка A",
+        "native-B": "Новая правка B"
+      },
+      "visible": [
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ],
+        [
+          "Новая правка A",
+          "Новая правка B"
+        ]
+      ],
+      "both": true,
+      "legacyIntact": true,
+      "errors": []
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import {
   WandSparkles,
 } from 'lucide-react';
 import { PROMPT_PLACEHOLDERS, QUICK_ACTIONS, QuickActionItem } from '../../data/placeholders';
-import { LuminousState, MediaAttachment } from '../../types/project';
+import { LuminousState } from '../../types/project';
 import {
   filesToAttachments,
   getSpeechRecognitionCtor,
@@ -37,7 +37,8 @@ export const PromptComposer: React.FC = () => {
   const isOccluded = useAppStore(s => Boolean(s.activeProjectId) || s.topBarOpen);
 
   const [prompt, setPrompt] = useState('');
-  const [attachments, setAttachments] = useState<MediaAttachment[]>([]);
+  const attachments = useAppStore(s => s.composerAttachments);
+  const setAttachments = useAppStore(s => s.setComposerAttachments);
   const [placeholderIdx, setPlaceholderIdx] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -82,8 +83,10 @@ export const PromptComposer: React.FC = () => {
 
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
-    const next = await filesToAttachments(fileList);
-    setAttachments(prev => [...prev, ...next].slice(0, 8));
+    await filesToAttachments(fileList, next => {
+      const current = useAppStore.getState().composerAttachments;
+      setAttachments([...current, ...next].slice(0, 8));
+    });
   };
 
   const handleSubmit = (e?: React.FormEvent) => {
@@ -260,7 +263,7 @@ export const PromptComposer: React.FC = () => {
                         <AttachmentChip
                           key={att.id}
                           attachment={att}
-                          onRemove={() => setAttachments(prev => prev.filter(x => x.id !== att.id))}
+                          onRemove={() => setAttachments(attachments.filter(x => x.id !== att.id))}
                         />
                       ))}
                     </AnimatePresence>

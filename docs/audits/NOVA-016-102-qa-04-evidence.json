@@ -1,0 +1,789 @@
+{
+  "date": "2026-12-04",
+  "acceptedImplementation": "3fa4029bbcbb87718cd8f3e09c2e235da622cee2",
+  "candidate": "90b8064608e7d3054e15af2bedb2ffe7e105a02f",
+  "engineerHandoff": "e8ee67c2b6b215f931a08f7614f14bfdaf69f19c",
+  "previousQaVerdict": "7f5233945d39194289236448a5128c7a4dc0cd3e",
+  "verdict": "PASS",
+  "criterionVerdicts": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS",
+    "4": "PASS",
+    "5": "PASS",
+    "6": "PASS",
+    "7": "PASS",
+    "8": "PASS",
+    "9": "PASS",
+    "10": "PASS"
+  },
+  "carriedForward": {
+    "criteria": "1–9",
+    "competitiveRuns": 108,
+    "losses": 0,
+    "rerun": false
+  },
+  "identicalGitObjects": {
+    "src": "d23941e41206cf0e9dbd0d60553cd3ff92014a84",
+    "public": "612d1f39d8c6c53acf1de9602d2ac54a6183a5e1",
+    "package.json": "eec26ebbebae520bcb67f39d7a5b99000349e106",
+    "package-lock.json": "893a421a0bf2d875d87daf3b357094bd0b967ce1",
+    ".github": "1ad1256406ce8fea07d52bb52a27fe82ef97532f",
+    "playwright.config.ts": "e710af4d13e0b6085a5cc2263716c8eaeb293f4e",
+    "vite.config.ts": "5f49280e7af196c420e2e159601ff02ea83db183",
+    "vitest.config.ts": "e5de841cbb3290b5f89d3814635e06c85634c3af",
+    "tsconfig.json": "c4eab10f4927c489aef70de3e8b00c210e9cbbd6",
+    "tsconfig.node.json": "6e4d8d1b9ada1101afd1a09a1b14c48fb0018a3c",
+    "index.html": "6d97006f74298c71840e4c9a1eaf4326ae4adcf5"
+  },
+  "changes": [
+    {
+      "status": "A",
+      "path": "docs/handoffs/NOVA-016-102-indexeddb-baseline-control.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/handoffs/NOVA-016-102-indexeddb-concurrency.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/handoffs/NOVA-016-102-role-10-04.md"
+    },
+    {
+      "status": "M",
+      "path": "e2e/indexeddb-storage.spec.ts"
+    },
+    {
+      "status": "M",
+      "path": "e2e/storageFixtures.ts"
+    }
+  ],
+  "environment": {
+    "os": "Windows 10",
+    "node": "24.22.3",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "headless": true,
+    "port": 5554,
+    "workers": 1,
+    "retries": 0
+  },
+  "typecheck": {
+    "exitCode": 0
+  },
+  "build": {
+    "tscExitCode": 0,
+    "viteExitCode": 0
+  },
+  "vitest": {
+    "exitCode": 0,
+    "projects": 5,
+    "passed": 28,
+    "warning": "React act warning in LuminousFrame"
+  },
+  "nova016101": {
+    "exitCode": 0,
+    "passed": 6,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "durationMs": 21602.0,
+    "results": [
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3683,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3970,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 1072,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3166,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3501,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 1221,
+        "issue": null,
+        "opacity": null
+      }
+    ]
+  },
+  "fullPlaywrightFirst": {
+    "exitCode": 1,
+    "passed": 32,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "durationMs": 199020.0,
+    "results": [
+      {
+        "test": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 84,
+        "status": "passed",
+        "durationMs": 4339,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 import request success followed by abort leaves the migration retryable",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 131,
+        "status": "passed",
+        "durationMs": 1228,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 161,
+        "status": "passed",
+        "durationMs": 1807,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 181,
+        "status": "passed",
+        "durationMs": 2106,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3784,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3597,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 1054,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3066,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3126,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 1083,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 preserves the Web Locks failure contract: absent",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 308,
+        "status": "passed",
+        "durationMs": 1972,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 preserves the Web Locks failure contract: rejected",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 308,
+        "status": "passed",
+        "durationMs": 2090,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 339,
+        "status": "passed",
+        "durationMs": 1060,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 95,
+        "status": "passed",
+        "durationMs": 5167,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 95,
+        "status": "passed",
+        "durationMs": 5184,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 166,
+        "status": "passed",
+        "durationMs": 5206,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 166,
+        "status": "passed",
+        "durationMs": 4436,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 166,
+        "status": "passed",
+        "durationMs": 16402,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: missing",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 231,
+        "status": "passed",
+        "durationMs": 2591,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 231,
+        "status": "passed",
+        "durationMs": 2509,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 231,
+        "status": "passed",
+        "durationMs": 2729,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 287,
+        "status": "passed",
+        "durationMs": 5244,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 287,
+        "status": "passed",
+        "durationMs": 6168,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 287,
+        "status": "passed",
+        "durationMs": 5436,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 preserves independent queued edits A then B",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 337,
+        "status": "passed",
+        "durationMs": 5628,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 preserves independent queued edits B then A",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 337,
+        "status": "passed",
+        "durationMs": 5951,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 same project retains input until explicit choice 1",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 370,
+        "status": "passed",
+        "durationMs": 5369,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 same project retains input until explicit choice 2",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 370,
+        "status": "passed",
+        "durationMs": 5241,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 401,
+        "status": "passed",
+        "durationMs": 5910,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 433,
+        "status": "passed",
+        "durationMs": 5011,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 433,
+        "status": "passed",
+        "durationMs": 4686,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+        "file": "prototype.spec.ts",
+        "line": 42,
+        "status": "passed",
+        "durationMs": 29208,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+        "file": "prototype.spec.ts",
+        "line": 301,
+        "status": "failed",
+        "durationMs": 32946,
+        "issue": "NOVA-ISS-009",
+        "opacity": {
+          "expected": "1",
+          "actual": "0.000821563"
+        }
+      }
+    ]
+  },
+  "fullPlaywrightRepeat": {
+    "exitCode": 1,
+    "passed": 32,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "durationMs": 206225.0,
+    "results": [
+      {
+        "test": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 84,
+        "status": "passed",
+        "durationMs": 4497,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 import request success followed by abort leaves the migration retryable",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 131,
+        "status": "passed",
+        "durationMs": 1202,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 161,
+        "status": "passed",
+        "durationMs": 1916,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 181,
+        "status": "passed",
+        "durationMs": 2085,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3861,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3904,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 1057,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3025,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 3013,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 211,
+        "status": "passed",
+        "durationMs": 1001,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 preserves the Web Locks failure contract: absent",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 308,
+        "status": "passed",
+        "durationMs": 1990,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 preserves the Web Locks failure contract: rejected",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 308,
+        "status": "passed",
+        "durationMs": 2034,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+        "file": "indexeddb-storage.spec.ts",
+        "line": 339,
+        "status": "passed",
+        "durationMs": 1102,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 95,
+        "status": "passed",
+        "durationMs": 5210,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 95,
+        "status": "passed",
+        "durationMs": 5139,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 166,
+        "status": "passed",
+        "durationMs": 5347,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 166,
+        "status": "passed",
+        "durationMs": 4148,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 166,
+        "status": "passed",
+        "durationMs": 18991,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: missing",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 231,
+        "status": "passed",
+        "durationMs": 2601,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 231,
+        "status": "passed",
+        "durationMs": 2481,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 231,
+        "status": "passed",
+        "durationMs": 2662,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 287,
+        "status": "passed",
+        "durationMs": 4996,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 287,
+        "status": "passed",
+        "durationMs": 6323,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 287,
+        "status": "passed",
+        "durationMs": 5520,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 preserves independent queued edits A then B",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 337,
+        "status": "passed",
+        "durationMs": 5337,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 preserves independent queued edits B then A",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 337,
+        "status": "passed",
+        "durationMs": 6153,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 same project retains input until explicit choice 1",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 370,
+        "status": "passed",
+        "durationMs": 4773,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 same project retains input until explicit choice 2",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 370,
+        "status": "passed",
+        "durationMs": 4815,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 401,
+        "status": "passed",
+        "durationMs": 6343,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 433,
+        "status": "passed",
+        "durationMs": 5207,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+        "file": "multi-tab-storage.spec.ts",
+        "line": 433,
+        "status": "passed",
+        "durationMs": 4902,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+        "file": "prototype.spec.ts",
+        "line": 42,
+        "status": "passed",
+        "durationMs": 32639,
+        "issue": null,
+        "opacity": null
+      },
+      {
+        "test": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+        "file": "prototype.spec.ts",
+        "line": 301,
+        "status": "failed",
+        "durationMs": 34982,
+        "issue": "NOVA-ISS-009",
+        "opacity": {
+          "expected": "1",
+          "actual": "0.000799062"
+        }
+      }
+    ]
+  },
+  "topNotchFirstTrace": {
+    "issue": "NOVA-ISS-009",
+    "archiveSha256": "67a22654f22bb42fd39ca257ac939a27719086102c99f3dbfbf31e6cb1e00d99",
+    "repeatArchiveSha256": "4e2fe8eb07551bea25c30afe4a2e876c5fc0b6dc9e4bb6a04a0fe74a594051b6",
+    "callSites": [
+      "e2e/prototype.spec.ts:290:26",
+      "e2e/prototype.spec.ts:359:3"
+    ],
+    "operations": [
+      "TopNotch visible",
+      "Escape",
+      "waitForTimeout(440)",
+      "panel count 0",
+      "trigger visible",
+      "trigger text matches",
+      "computed opacity assertion"
+    ]
+  }
+}

@@ -18,6 +18,7 @@ describe('App — Stage 01.2 Unified Composer, Glow Presets & Regressions', () =
       activeProjectId: null,
       searchQuery: '',
       storageWarning: null,
+      storageStatus: 'ready',
     });
   });
 

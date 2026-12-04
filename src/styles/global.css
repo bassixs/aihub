@@ -197,9 +197,7 @@ button:focus-visible,
   justify-content: center;
   user-select: none;
   pointer-events: auto;
-  transition:
-    opacity 0.14s var(--ease-mac),
-    transform 0.16s var(--ease-mac);
+  transition: transform 0.16s var(--ease-mac);
 }
 
 .top-notch-pill:active {
@@ -207,7 +205,6 @@ button:focus-visible,
 }
 
 .top-notch-pill--hidden {
-  opacity: 0;
   pointer-events: none;
   visibility: hidden;
 }

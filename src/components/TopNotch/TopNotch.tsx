@@ -55,6 +55,7 @@ const COLLAPSED_HEIGHT = 28;
 const COLLAPSED_RADIUS = 15;
 const EXPANDED_RADIUS = 22;
 const DEFAULT_PANEL_HEIGHT = 116;
+const PILL_FADE = { duration: 0.14, ease: MAC_EASE };
 
 function calcExpandedNotchWidth(): number {
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
@@ -102,6 +103,7 @@ export const TopNotch: React.FC = () => {
 
   const scaleX = useMotionValue(1);
   const scaleY = useMotionValue(1);
+  const triggerOpacity = useMotionValue(topBarOpen ? 0 : 1);
   const leftFilletX = useTransform(scaleX, sx => (baseWRef.current * (1 - sx)) / 2);
   const rightFilletX = useTransform(scaleX, sx => -(baseWRef.current * (1 - sx)) / 2);
 
@@ -136,11 +138,12 @@ export const TopNotch: React.FC = () => {
     baseHRef.current = COLLAPSED_HEIGHT;
     scaleX.set(1);
     scaleY.set(1);
+    triggerOpacity.jump(1);
     lastVisualSizeRef.current = { w: COLLAPSED_WIDTH, h: COLLAPSED_HEIGHT };
     setIsClosing(false);
     setShowClosingPanel(false);
     setIsAnimating(false);
-  }, [clearCloseTimers, scaleX, scaleY, stopActiveAnimations]);
+  }, [clearCloseTimers, scaleX, scaleY, stopActiveAnimations, triggerOpacity]);
 
   useEffect(() => {
     const syncVisual = () => {
@@ -187,6 +190,7 @@ export const TopNotch: React.FC = () => {
 
       if (!prevOpen) {
         stopActiveAnimations();
+        triggerOpacity.jump(0);
         const { w: fromW, h: fromH } = lastVisualSizeRef.current;
 
         baseWRef.current = expandedWidth;
@@ -281,13 +285,21 @@ export const TopNotch: React.FC = () => {
     const targetSx = COLLAPSED_WIDTH / Math.max(1, expandedWidth);
     const targetSy = COLLAPSED_HEIGHT / Math.max(1, baseHRef.current);
 
-    const animX = animate(scaleX, targetSx, MAC_SPRING_NOTCH);
-    const animY = animate(scaleY, targetSy, MAC_SPRING_NOTCH);
-    activeAnimsRef.current = [animX, animY];
+    // The trigger fade completes with the close, including when Chromium delays painting.
+    const closingAnimations = [
+      animate(scaleX, targetSx, MAC_SPRING_NOTCH),
+      animate(scaleY, targetSy, MAC_SPRING_NOTCH),
+    ];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      triggerOpacity.jump(1);
+    } else {
+      closingAnimations.push(animate(triggerOpacity, 1, PILL_FADE));
+    }
+    activeAnimsRef.current = closingAnimations;
 
-    Promise.all([animX.finished, animY.finished])
+    Promise.all(closingAnimations.map(animation => animation.finished))
       .then(() => {
-        if (!useAppStore.getState().topBarOpen) {
+        if (activeAnimsRef.current === closingAnimations && !useAppStore.getState().topBarOpen) {
           settleClosedNow();
         }
       })
@@ -309,6 +321,7 @@ export const TopNotch: React.FC = () => {
     showClosingPanel,
     scaleX,
     scaleY,
+    triggerOpacity,
     clearCloseTimers,
     settleClosedNow,
     stopActiveAnimations,
@@ -386,9 +399,10 @@ export const TopNotch: React.FC = () => {
               }}
             />
 
-            <button
+            <motion.button
               type="button"
               className={`top-notch-pill ${topBarOpen ? 'top-notch-pill--hidden' : ''}`}
+              style={{ opacity: triggerOpacity }}
               data-testid="top-notch-trigger"
               aria-expanded={topBarOpen}
               aria-hidden={topBarOpen}
@@ -397,7 +411,7 @@ export const TopNotch: React.FC = () => {
               onClick={() => setTopBarOpen(true)}
             >
               <span>Nova One</span>
-            </button>
+            </motion.button>
 
             {isPanelMounted && (
               <div

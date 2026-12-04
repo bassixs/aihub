@@ -167,11 +167,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.goto('./');
     await open(page);
     await expect(modelButton(page)).toHaveText('Модель недоступна');
-    await expect(page.getByRole('alert')).toContainText(unknownProject);
+    await expect(page.getByRole('status')).toContainText(unknownProject);
     await expectHistory(page);
     await expectDraftPreview(page);
     const before = await savedSnapshot(page);
     await page.getByTestId('overlay-send-btn').click();
+    await expect(page.getByRole('alert')).toContainText(unknownProject);
     await expectDraftPreview(page);
     await expect(resultCards(page)).toHaveCount(2);
     expect(await savedSnapshot(page)).toEqual(before);

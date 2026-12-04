@@ -112,7 +112,7 @@ export const ProjectOverlay: React.FC = () => {
   const [isFocused, setIsFocused] = useState(false);
   const [voiceHint, setVoiceHint] = useState('');
   const [isListening, setIsListening] = useState(false);
-  const [retryError, setRetryError] = useState<{ projectId: string; assetId: string; modelId: string } | null>(null);
+  const [modelError, setModelError] = useState<{ projectId: string; modelId: string; assetId?: string } | null>(null);
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const modelBtnRef = useRef<HTMLButtonElement>(null);
@@ -294,14 +294,18 @@ export const ProjectOverlay: React.FC = () => {
       prompt: draft.text.trim() || 'Прикреплённые материалы для обработки',
       attachments: draft.attachments,
     });
-    if (!result.ok) return;
+    if (!result.ok) {
+      if (result.reason === 'model-unavailable') setModelError({ projectId: project.id, modelId: result.modelId });
+      return;
+    }
+    setModelError(null);
     clearProjectDraft(project.id);
     setVoiceHint('');
   };
 
   const handleRetry = (assetId: string) => {
     const result = retryGeneration(project.id, assetId);
-    setRetryError(!result.ok && result.reason === 'model-unavailable'
+    setModelError(!result.ok && result.reason === 'model-unavailable'
       ? { projectId: project.id, assetId, modelId: result.modelId }
       : null);
   };
@@ -631,9 +635,9 @@ export const ProjectOverlay: React.FC = () => {
                             onMediaLoad={scrollToBottom}
                           />
                         )}
-                        {retryError?.projectId === project.id && retryError.assetId === msg.generation?.id && (
+                        {modelError?.projectId === project.id && modelError.assetId && modelError.assetId === msg.generation?.id && (
                           <p role="alert" className="chat-bubble-assistant">
-                            Повтор недоступен. Исходная модель «{retryError.modelId}» отсутствует в каталоге.
+                            Повтор недоступен. Исходная модель «{modelError.modelId}» отсутствует в каталоге.
                           </p>
                         )}
                       </>
@@ -644,7 +648,12 @@ export const ProjectOverlay: React.FC = () => {
 
               <footer className="overlay-footer">
                 {!currentModel && (
-                  <p id="project-model-unavailable" role="alert" className="demo-adapter-pill">
+                  <p
+                    id="project-model-unavailable"
+                    role={modelError?.projectId === project.id && !modelError.assetId && modelError.modelId === project.modelId
+                      ? 'alert' : 'status'}
+                    className="demo-adapter-pill"
+                  >
                     Модель «{project.modelId}» отсутствует в каталоге. Выберите доступную модель, чтобы отправить запрос.
                   </p>
                 )}

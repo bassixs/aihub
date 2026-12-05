@@ -1,10 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle } from 'lucide-react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
-import { useAppStore } from '../../store/useAppStore';
-import { MAC_EASE, MAC_SPRING_POPOVER, macTransition } from '../../utils/motion';
+import { MAC_EASE, MAC_SPRING_POPOVER, macTransition, useReducedDialogMotion } from '../../utils/motion';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -15,6 +14,7 @@ interface ConfirmDialogProps {
   danger?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
+  returnFocus?: (opener: HTMLElement | null) => HTMLElement | null;
 }
 
 export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
@@ -26,23 +26,13 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   danger = true,
   onConfirm,
   onCancel,
+  returnFocus,
 }) => {
-  const reducedMotion = useAppStore(s => s.reducedMotion);
+  const reducedMotion = useReducedDialogMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
 
-  useFocusTrap(dialogRef, open);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onCancel();
-      }
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [open, onCancel]);
+  useFocusTrap(dialogRef, open, { layer: 'confirm', onEscape: onCancel, returnFocus });
 
   return createPortal(
     <AnimatePresence>
@@ -62,8 +52,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             ref={dialogRef}
             className="confirm-dialog"
             role="dialog"
-            aria-modal="true"
-            aria-labelledby="confirm-dialog-title"
+            aria-labelledby={titleId}
             data-testid="confirm-dialog"
             tabIndex={-1}
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.93, y: 6 }}
@@ -75,7 +64,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               <span className="confirm-icon" aria-hidden="true">
                 <AlertTriangle size={18} />
               </span>
-              <h3 id="confirm-dialog-title">{title}</h3>
+              <h3 id={titleId}>{title}</h3>
             </div>
             <p className="confirm-desc">{description}</p>
             <div className="confirm-actions">

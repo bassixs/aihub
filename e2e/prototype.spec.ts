@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, Page, test } from '@playwright/test';
+import { savedSnapshot } from './storageFixtures';
 
 const ARTIFACTS_DIR = path.resolve(process.cwd(), 'docs/stage01.1-artifacts');
 
@@ -198,27 +199,47 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   await expect(page.getByTestId('project-overlay')).toBeVisible();
   await expect(page.getByTestId('overlay-prompt-input')).toHaveValue('');
 
-  // Быстрое прерывание открытия/закрытия окна и нотча не оставляет зависших элементов (Stage 01.3)
-  await page.getByTestId('overlay-close-btn').click({ force: true });
-  await page.waitForTimeout(160);
-  await page.getByTestId('project-open-btn').first().click({ force: true });
-  await expect(page.getByTestId('project-overlay')).toBeVisible();
-  await page.waitForTimeout(620);
+  // Прерываем реальный выход окна и проверяем именно заново открытый проект.
+  const projectWindow = page.locator('.project-overlay-motion');
+  const reopenedId = await projectWindow.getAttribute('data-project-id');
+  expect(reopenedId).toBeTruthy();
+  await page.getByTestId('overlay-close-btn').click();
+  const layer = page.getByTestId('project-overlay-backdrop');
+  await expect(layer).toHaveClass(/project-overlay-layer--closing/);
+  await page.getByTestId(`project-card-${reopenedId}`).getByTestId('project-open-btn').click();
+  await expect(layer).not.toHaveClass(/project-overlay-layer--closing/);
+  await expect(projectWindow).not.toHaveClass(/project-overlay-motion--animating/);
+  await expect(projectWindow).toHaveAttribute('data-project-id', reopenedId!);
+  await expect(page.getByTestId('overlay-prompt-input')).toBeEditable();
 
   // Запускаем генерацию и перезагружаем страницу во время processing -> V2-001
-  await page.getByTestId('overlay-prompt-input').fill('Проверка прерывания при F5');
+  const interruptedPrompt = 'Проверка прерывания при F5';
+  const generationCards = page.getByTestId(/^generation-card-/);
+  const previousGenerationCount = await generationCards.count();
+  await page.getByTestId('overlay-prompt-input').fill(interruptedPrompt);
   await page.getByTestId('overlay-send-btn').click();
-  await expect(page.getByTestId('generation-frame-processing').last()).toBeVisible();
+  await expect(generationCards).toHaveCount(previousGenerationCount + 1);
+  const interruptedGeneration = generationCards.last();
+  await expect(interruptedGeneration.getByTestId('generation-frame-processing')).toBeVisible();
+  const generationTestId = await interruptedGeneration.getAttribute('data-testid');
+  expect(generationTestId).toBeTruthy();
+  await expect.poll(async () => {
+    const snapshot = await savedSnapshot(page);
+    const project = snapshot?.state.projects.find(item => item.id === reopenedId);
+    return project?.messages.find(({ generation }) =>
+      generation?.prompt === interruptedPrompt && `generation-card-${generation.id}` === generationTestId
+    )?.generation?.state;
+  }).toBe('processing');
   await page.reload({ waitUntil: 'domcontentloaded' });
 
   // После перезагрузки проекты сохранены, вложения в IndexedDB живы, а processing перешёл в cancelled
   await expect(page.getByTestId('projects-count')).toHaveText('2');
-  await page.getByTestId('project-open-btn').first().click();
-  await expect(page.getByTestId('generation-frame-cancelled').first()).toBeVisible();
+  await page.getByTestId(`project-card-${reopenedId}`).getByTestId('project-open-btn').click();
+  await expect(page.getByTestId(generationTestId!).getByTestId('generation-frame-cancelled')).toBeVisible();
 
   // V2-004: повторная генерация восстанавливает промт; проверяем ошибку
   await page.getByTestId('toggle-adapter-outcome-btn').click();
-  await page.getByTestId('retry-generation-btn').first().click();
+  await page.getByTestId(generationTestId!).getByTestId('retry-generation-btn').click();
   await expect(page.getByTestId('generation-frame-error')).toBeVisible({ timeout: 8000 });
   await page.getByTestId('toggle-adapter-outcome-btn').click();
   await page.getByTestId('overlay-close-btn').click();

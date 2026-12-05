@@ -1,0 +1,190 @@
+{
+  "chromium": "159.0.8154.6",
+  "data": [
+    {
+      "cycle": 0,
+      "before": {
+        "activeId": "prj_mxak6n3u_jo684",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "closeClick": {
+        "target": "overlay-close-btn",
+        "className": null,
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxak6n3u_jo684"
+      },
+      "afterClose": {
+        "activeId": null,
+        "layer": "project-overlay-layer project-overlay-layer--closing",
+        "hasComposer": true,
+        "focus": "home-prompt-input"
+      },
+      "intended": {
+        "card": "project-card-prj_mxak6n3u_jo684",
+        "hit": "project-open-btn",
+        "hitClass": null
+      },
+      "delivered": {
+        "target": "project-open-btn",
+        "className": null,
+        "card": "project-card-prj_mxak6n3u_jo684",
+        "trusted": true,
+        "activeId": null
+      },
+      "immediately": {
+        "activeId": "prj_mxak6n3u_jo684",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "settled": {
+        "activeId": "prj_mxak6n3u_jo684",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      }
+    },
+    {
+      "cycle": 1,
+      "before": {
+        "activeId": "prj_mxak6ri8_u6xq4",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "closeClick": {
+        "target": "overlay-close-btn",
+        "className": null,
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxak6ri8_u6xq4"
+      },
+      "afterClose": {
+        "activeId": null,
+        "layer": "project-overlay-layer project-overlay-layer--closing",
+        "hasComposer": true,
+        "focus": "home-prompt-input"
+      },
+      "intended": {
+        "card": "project-card-prj_mxak6ri8_u6xq4",
+        "hit": "project-open-btn",
+        "hitClass": null
+      },
+      "delivered": {
+        "target": "project-open-btn",
+        "className": null,
+        "card": "project-card-prj_mxak6ri8_u6xq4",
+        "trusted": true,
+        "closing": "project-overlay-layer project-overlay-layer--closing",
+        "activeId": null
+      },
+      "immediately": {
+        "activeId": "prj_mxak6ri8_u6xq4",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "settled": {
+        "activeId": "prj_mxak6ri8_u6xq4",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      }
+    },
+    {
+      "cycle": 2,
+      "before": {
+        "activeId": "prj_mxak6v51_5v97t",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "closeClick": {
+        "target": "overlay-close-btn",
+        "className": null,
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxak6v51_5v97t"
+      },
+      "afterClose": {
+        "activeId": null,
+        "layer": "project-overlay-layer project-overlay-layer--closing",
+        "hasComposer": true,
+        "focus": "home-prompt-input"
+      },
+      "intended": {
+        "card": "project-card-prj_mxak6v51_5v97t",
+        "hit": "project-open-btn",
+        "hitClass": null
+      },
+      "delivered": {
+        "target": "project-open-btn",
+        "className": null,
+        "card": "project-card-prj_mxak6v51_5v97t",
+        "trusted": true,
+        "activeId": null
+      },
+      "immediately": {
+        "activeId": "prj_mxak6v51_5v97t",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "settled": {
+        "activeId": "prj_mxak6v51_5v97t",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      }
+    },
+    {
+      "cycle": 3,
+      "before": {
+        "activeId": "prj_mxak7024_5x8i5",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "closeClick": {
+        "target": "overlay-close-btn",
+        "className": null,
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxak7024_5x8i5"
+      },
+      "afterClose": {
+        "activeId": null,
+        "layer": "project-overlay-layer project-overlay-layer--closing",
+        "hasComposer": true,
+        "focus": "home-prompt-input"
+      },
+      "intended": {
+        "card": "project-card-prj_mxak7024_5x8i5",
+        "hit": "project-open-btn",
+        "hitClass": null
+      },
+      "delivered": {
+        "target": "project-open-btn",
+        "className": null,
+        "card": "project-card-prj_mxak7024_5x8i5",
+        "trusted": true,
+        "activeId": null
+      },
+      "immediately": {
+        "activeId": "prj_mxak7024_5x8i5",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "settled": {
+        "activeId": "prj_mxak7024_5x8i5",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowUpRight, MoreHorizontal, Pencil, Search, Trash2 } from 'lucide-react';
+import { hasActiveDialog } from '../../hooks/useFocusTrap';
 import { useAppStore } from '../../store/useAppStore';
 import { Project } from '../../types/project';
 import {
@@ -25,18 +26,20 @@ export const ProjectsSection: React.FC = () => {
   const renameProject = useAppStore(s => s.renameProject);
   const deleteProject = useAppStore(s => s.deleteProject);
 
-  const [menuState, setMenuState] = useState<{ project: Project; layout: PopoverLayout } | null>(
+  const [menuState, setMenuState] = useState<{ project: Project; layout: PopoverLayout; trigger: HTMLButtonElement } | null>(
     null
   );
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
   const [pendingDelete, setPendingDelete] = useState<Project | null>(null);
+  const deleteMenuTriggerRef = useRef<HTMLButtonElement>(null);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (projects.length === 0) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      if (hasActiveDialog()) return;
       const target = e.target as HTMLElement | null;
       const isInput = target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
       if (e.key === '/' && !isInput) {
@@ -101,7 +104,7 @@ export const ProjectsSection: React.FC = () => {
       align: 'right',
       gap: 8,
     });
-    setMenuState({ project, layout });
+    setMenuState({ project, layout, trigger: triggerEl });
   };
 
   return (
@@ -319,6 +322,7 @@ export const ProjectsSection: React.FC = () => {
                 data-testid="project-delete-action"
                 onClick={() => {
                   const target = menuState.project;
+                  deleteMenuTriggerRef.current = menuState.trigger;
                   setMenuState(null);
                   setPendingDelete(target);
                 }}
@@ -342,6 +346,9 @@ export const ProjectsSection: React.FC = () => {
         }
         confirmLabel="Удалить"
         cancelLabel="Отмена"
+        returnFocus={() => useAppStore.getState().projects.some(project => project.id === pendingDelete?.id)
+          ? deleteMenuTriggerRef.current
+          : document.querySelector<HTMLElement>('[data-testid="home-prompt-input"]')}
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => {
           if (pendingDelete) {

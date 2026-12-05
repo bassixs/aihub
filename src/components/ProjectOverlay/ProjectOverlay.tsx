@@ -27,6 +27,7 @@ import {
   MAC_SPRING_PRESS,
   MAC_SPRING_SPATIAL_WINDOW,
   macTransition,
+  useReducedDialogMotion,
 } from '../../utils/motion';
 import { getSpatialRect, SpatialRect } from '../../utils/spatialRegistry';
 import { AttachmentChip } from '../AttachmentChip/AttachmentChip';
@@ -63,6 +64,8 @@ type FlipTransformPose = {
   opacity: number;
 };
 
+const OPEN_POSE: FlipTransformPose = { x: 0, y: 0, scaleX: 1, scaleY: 1, opacity: 1 };
+
 function computeFlipDelta(fromRect: SpatialRect, toRect: SpatialRect, opacity = 1): FlipTransformPose {
   const fromCx = fromRect.left + fromRect.width / 2;
   const fromCy = fromRect.top + fromRect.height / 2;
@@ -83,7 +86,7 @@ export const ProjectOverlay: React.FC = () => {
   const projects = useAppStore(s => s.projects);
   const draftsByProjectId = useAppStore(s => s.draftsByProjectId);
   const adapterOutcomeMode = useAppStore(s => s.adapterOutcomeMode);
-  const reducedMotion = useAppStore(s => s.reducedMotion);
+  const reducedMotion = useReducedDialogMotion();
 
   const closeProject = useAppStore(s => s.closeProject);
   const clearSpatialTransition = useAppStore(s => s.clearSpatialTransition);
@@ -99,7 +102,6 @@ export const ProjectOverlay: React.FC = () => {
   const retryGeneration = useAppStore(s => s.retryGeneration);
 
   const [renderedProjectId, setRenderedProjectId] = useState<string | null>(activeProjectId);
-  const [isClosing, setIsClosing] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(Boolean(activeProjectId));
   const [windowRect, setWindowRect] = useState<SpatialRect>(() => computeWindowRect());
   const [closeTransform, setCloseTransform] = useState<FlipTransformPose | null>(null);
@@ -122,35 +124,40 @@ export const ProjectOverlay: React.FC = () => {
   const workspaceRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const closeFallbackTimerRef = useRef<number | null>(null);
+  const closingPoseRef = useRef<FlipTransformPose | null>(null);
+  const isClosing = Boolean(!activeProjectId && renderedProjectId);
 
   const renderedProjectExists = renderedProjectId
     ? projects.some(p => p.id === renderedProjectId)
     : false;
 
-  const finishCloseTransition = useCallback(() => {
+  const clearClose = useCallback(() => {
+    closingPoseRef.current = null;
     if (closeFallbackTimerRef.current !== null) {
       window.clearTimeout(closeFallbackTimerRef.current);
       closeFallbackTimerRef.current = null;
     }
-    setIsClosing(false);
+  }, []);
+
+  const finishCloseTransition = useCallback((pose: FlipTransformPose | null) => {
+    // Both Motion and the fallback can complete after another project has opened.
+    if (closingPoseRef.current !== pose || useAppStore.getState().activeProjectId) return;
+    clearClose();
     setIsTransitioning(false);
     setCloseTransform(null);
     setCloseUseCardVeil(false);
     setRenderedProjectId(null);
     clearSpatialTransition();
-  }, [clearSpatialTransition]);
+  }, [clearClose, clearSpatialTransition]);
 
   // Жизненный цикл открытия/закрытия без зависимости от обновлений сообщений внутри проекта
   useLayoutEffect(() => {
     if (activeProjectId) {
-      if (closeFallbackTimerRef.current !== null) {
-        window.clearTimeout(closeFallbackTimerRef.current);
-        closeFallbackTimerRef.current = null;
-      }
+      clearClose();
       setWindowRect(computeWindowRect());
       setRenderedProjectId(activeProjectId);
-      setIsClosing(false);
-      setIsTransitioning(!reducedMotion);
+      if (reducedMotion) setIsTransitioning(false);
+      else if (activeProjectId !== renderedProjectId) setIsTransitioning(true);
       setCloseTransform(null);
       setCloseUseCardVeil(false);
       return;
@@ -159,30 +166,29 @@ export const ProjectOverlay: React.FC = () => {
     if (!renderedProjectId) return;
 
     if (!renderedProjectExists || reducedMotion) {
-      finishCloseTransition();
+      finishCloseTransition(closingPoseRef.current);
       return;
     }
 
     const curWindowRect = computeWindowRect();
     setWindowRect(curWindowRect);
     const cardRect = getSpatialRect(`project-card-${renderedProjectId}`);
-    if (cardRect) {
-      setCloseTransform(computeFlipDelta(cardRect, curWindowRect, 0.94));
-      setCloseUseCardVeil(true);
-    } else {
-      setCloseTransform({ x: 0, y: 34, scaleX: 0.88, scaleY: 0.88, opacity: 0 });
-      setCloseUseCardVeil(false);
-    }
+    const pose = cardRect
+      ? computeFlipDelta(cardRect, curWindowRect, 0.94)
+      : { x: 0, y: 34, scaleX: 0.88, scaleY: 0.88, opacity: 0 };
+    closingPoseRef.current = pose;
+    setCloseTransform(pose);
+    setCloseUseCardVeil(Boolean(cardRect));
 
     setPopoverOpen(false);
     setConfirmDeleteOpen(false);
-    setIsClosing(true);
     setIsTransitioning(true);
 
     closeFallbackTimerRef.current = window.setTimeout(() => {
-      finishCloseTransition();
+      finishCloseTransition(pose);
     }, 680);
-  }, [activeProjectId, renderedProjectId, renderedProjectExists, reducedMotion, finishCloseTransition]);
+    return clearClose;
+  }, [activeProjectId, renderedProjectId, renderedProjectExists, reducedMotion, clearClose, finishCloseTransition]);
 
   useEffect(() => {
     const onResize = () => setWindowRect(computeWindowRect());
@@ -190,19 +196,28 @@ export const ProjectOverlay: React.FC = () => {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (closeFallbackTimerRef.current !== null) {
-        window.clearTimeout(closeFallbackTimerRef.current);
-      }
-    };
-  }, []);
-
-  const project = renderedProjectId ? projects.find(p => p.id === renderedProjectId) ?? null : null;
-  const isOpenActive = Boolean(project && !isClosing);
+  const project = projects.find(p => p.id === (activeProjectId ?? renderedProjectId));
+  const isOpenActive = Boolean(project && activeProjectId);
   const draft = project ? draftsByProjectId[project.id] ?? EMPTY_DRAFT : EMPTY_DRAFT;
 
-  useFocusTrap(overlayRef, isOpenActive);
+  useFocusTrap(overlayRef, isOpenActive, {
+    layer: 'project',
+    identity: activeProjectId,
+    onEscape: () => {
+      if (isEditingTitle) setIsEditingTitle(false);
+      else closeProject();
+    },
+    returnFocus: opener => {
+      const home = document.querySelector<HTMLElement>('[data-testid="home-prompt-input"]');
+      if (!useAppStore.getState().projects.some(item => item.id === activeProjectId)) return home;
+      if (overlayOrigin?.source === 'composer' && (!opener || opener === document.body)) return home;
+      if (opener?.matches('[data-testid="home-submit-btn"]:disabled')) return home;
+      if (opener && opener !== document.body && !opener.closest('[role="dialog"]')) return opener;
+      const card = [...document.querySelectorAll<HTMLElement>('[data-testid^="project-card-"]')]
+        .find(element => element.dataset.testid === `project-card-${activeProjectId}`);
+      return card?.querySelector<HTMLElement>('[data-testid="project-open-btn"]') ?? home;
+    },
+  });
 
   const scrollToBottom = useCallback(() => {
     const el = workspaceRef.current;
@@ -242,26 +257,6 @@ export const ProjectOverlay: React.FC = () => {
     const raf = requestAnimationFrame(scrollToBottom);
     return () => cancelAnimationFrame(raf);
   }, [project?.id, project?.messages.length, lastGenState, isClosing, scrollToBottom]);
-
-  useEffect(() => {
-    if (!isOpenActive) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (confirmDeleteOpen || useAppStore.getState().topBarOpen) {
-        return;
-      }
-      e.stopPropagation();
-      if (popoverOpen) {
-        setPopoverOpen(false);
-      } else if (isEditingTitle) {
-        setIsEditingTitle(false);
-      } else {
-        closeProject();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [isOpenActive, confirmDeleteOpen, popoverOpen, isEditingTitle, closeProject]);
 
   useEffect(() => {
     return () => recognitionRef.current?.stop();
@@ -386,21 +381,14 @@ export const ProjectOverlay: React.FC = () => {
         }
       : computeFlipDelta(originRect, windowRect, 1);
 
-  const openFlip: FlipTransformPose = {
-    x: 0,
-    y: 0,
-    scaleX: 1,
-    scaleY: 1,
-    opacity: 1,
-  };
-
-  const animateFlip = isClosing && closeTransform ? closeTransform : openFlip;
+  const animateFlip = isClosing && closeTransform ? closeTransform : OPEN_POSE;
   const cardCoverUrl = overlayOrigin?.coverUrl ?? project.coverUrl;
   const showCardVeil = isClosing ? closeUseCardVeil : overlayOrigin?.source === 'card' && Boolean(originRect);
 
   return (
     <div
       className={`project-overlay-layer ${isClosing ? 'project-overlay-layer--closing' : ''}`}
+      inert={isClosing}
       data-testid="project-overlay-backdrop"
     >
       <motion.div
@@ -409,7 +397,7 @@ export const ProjectOverlay: React.FC = () => {
         animate={{ opacity: isClosing ? 0 : 1 }}
         transition={macTransition(reducedMotion, { duration: 0.28, ease: MAC_EASE })}
         onClick={() => {
-          if (!isClosing) closeProject();
+          if (isOpenActive) closeProject();
         }}
       />
 
@@ -418,8 +406,8 @@ export const ProjectOverlay: React.FC = () => {
         ref={overlayRef}
         className={`project-overlay-motion ${isTransitioning ? 'project-overlay-motion--animating' : ''}`}
         role="dialog"
-        aria-modal="true"
         aria-label={`Проект: ${project.title}`}
+        data-project-id={project.id}
         tabIndex={-1}
         style={{
           left: windowRect.left,
@@ -432,10 +420,11 @@ export const ProjectOverlay: React.FC = () => {
         initial={initialFlip}
         animate={animateFlip}
         transition={macTransition(reducedMotion, MAC_SPRING_SPATIAL_WINDOW)}
-        onAnimationComplete={() => {
-          setIsTransitioning(false);
-          if (isClosing) {
-            finishCloseTransition();
+        onAnimationComplete={definition => {
+          if (closeTransform && definition === closeTransform) {
+            finishCloseTransition(closeTransform);
+          } else if (definition === OPEN_POSE && useAppStore.getState().activeProjectId === project.id) {
+            setIsTransitioning(false);
           }
         }}
       >
@@ -777,7 +766,7 @@ export const ProjectOverlay: React.FC = () => {
       </motion.div>
 
       <ConfirmDialog
-        open={confirmDeleteOpen}
+        open={confirmDeleteOpen && isOpenActive}
         title="Удалить проект?"
         description={`Проект «${project.title}», переписка и локальные вложения будут удалены без возможности восстановления.`}
         confirmLabel="Удалить"

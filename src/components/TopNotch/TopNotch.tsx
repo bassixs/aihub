@@ -24,6 +24,7 @@ import {
   MAC_SPRING_MICRO,
   MAC_SPRING_NOTCH,
   macTransition,
+  useReducedDialogMotion,
 } from '../../utils/motion';
 
 const MODES: Array<{
@@ -71,7 +72,8 @@ export const TopNotch: React.FC = () => {
   const topBarOpen = useAppStore(s => s.topBarOpen);
   const topBarSection = useAppStore(s => s.topBarSection);
   const activeMode = useAppStore(s => s.activeMode);
-  const reducedMotion = useAppStore(s => s.reducedMotion);
+  const minimumMotion = useAppStore(s => s.reducedMotion);
+  const reducedMotion = useReducedDialogMotion();
   const glowVariant = useAppStore(s => s.glowVariant);
   const adapterOutcomeMode = useAppStore(s => s.adapterOutcomeMode);
 
@@ -89,7 +91,12 @@ export const TopNotch: React.FC = () => {
   const [isAnimating, setIsAnimating] = useState(false);
 
   const panelRef = useRef<HTMLDivElement>(null);
-  useFocusTrap(panelRef, topBarOpen);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  useFocusTrap(panelRef, topBarOpen, {
+    layer: 'notch',
+    onEscape: () => setTopBarOpen(false),
+    returnFocus: opener => opener?.closest('[role="dialog"]') ? opener : triggerRef.current,
+  });
 
   const isShellExpandedBox = topBarOpen || isClosing;
   const isPanelMounted = topBarOpen || showClosingPanel;
@@ -166,19 +173,6 @@ export const TopNotch: React.FC = () => {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  useEffect(() => {
-    if (!topBarOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        setTopBarOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [topBarOpen, setTopBarOpen]);
-
   useLayoutEffect(() => {
     const prevOpen = prevTopBarOpenRef.current;
     prevTopBarOpenRef.current = topBarOpen;
@@ -230,28 +224,31 @@ export const TopNotch: React.FC = () => {
         return;
       }
 
-      if (measuredH !== baseHRef.current) {
+      if (reducedMotion) {
+        stopActiveAnimations();
+        baseHRef.current = measuredH;
+        if (measuredH !== panelHeight) setPanelHeight(measuredH);
+        scaleX.set(1);
+        scaleY.set(1);
+        lastVisualSizeRef.current = { w: expandedWidth, h: measuredH };
+        setIsAnimating(false);
+      } else if (measuredH !== baseHRef.current) {
         const prevVisualH = lastVisualSizeRef.current.h;
         baseHRef.current = measuredH;
         setPanelHeight(measuredH);
 
-        if (reducedMotion) {
-          scaleY.set(1);
-          lastVisualSizeRef.current = { w: baseWRef.current * scaleX.get(), h: measuredH };
-        } else {
-          const startSy = clamp(prevVisualH / Math.max(1, measuredH), 0.25, 2.5);
-          scaleY.set(startSy);
-          setIsAnimating(true);
-          const animY = animate(scaleY, 1, MAC_SPRING_MICRO);
-          activeAnimsRef.current.push(animY);
-          animY.finished
-            .then(() => {
-              if (useAppStore.getState().topBarOpen) {
-                setIsAnimating(false);
-              }
-            })
-            .catch(() => {});
-        }
+        const startSy = clamp(prevVisualH / Math.max(1, measuredH), 0.25, 2.5);
+        scaleY.set(startSy);
+        setIsAnimating(true);
+        const animY = animate(scaleY, 1, MAC_SPRING_MICRO);
+        activeAnimsRef.current.push(animY);
+        animY.finished
+          .then(() => {
+            if (useAppStore.getState().topBarOpen) {
+              setIsAnimating(false);
+            }
+          })
+          .catch(() => {});
       }
       return;
     }
@@ -289,12 +286,8 @@ export const TopNotch: React.FC = () => {
     const closingAnimations = [
       animate(scaleX, targetSx, MAC_SPRING_NOTCH),
       animate(scaleY, targetSy, MAC_SPRING_NOTCH),
+      animate(triggerOpacity, 1, PILL_FADE),
     ];
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      triggerOpacity.jump(1);
-    } else {
-      closingAnimations.push(animate(triggerOpacity, 1, PILL_FADE));
-    }
     activeAnimsRef.current = closingAnimations;
 
     Promise.all(closingAnimations.map(animation => animation.finished))
@@ -400,6 +393,7 @@ export const TopNotch: React.FC = () => {
             />
 
             <motion.button
+              ref={triggerRef}
               type="button"
               className={`top-notch-pill ${topBarOpen ? 'top-notch-pill--hidden' : ''}`}
               style={{ opacity: triggerOpacity }}
@@ -419,7 +413,7 @@ export const TopNotch: React.FC = () => {
                 className={`top-notch-panel ${!topBarOpen ? 'top-notch-panel--closing' : ''}`}
                 style={{ width: expandedWidth }}
                 role="dialog"
-                aria-modal={topBarOpen}
+                inert={!topBarOpen}
                 aria-label="Верхняя панель Nova One"
                 data-testid="top-notch-panel"
                 tabIndex={-1}
@@ -551,7 +545,7 @@ export const TopNotch: React.FC = () => {
                             { id: false, label: 'Обычно' },
                             { id: true, label: 'Минимум' },
                           ].map(item => {
-                            const active = reducedMotion === item.id;
+                            const active = minimumMotion === item.id;
                             return (
                               <button
                                 key={item.label}

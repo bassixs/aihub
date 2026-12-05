@@ -13,9 +13,8 @@ import {
 } from 'lucide-react';
 import { AI_MODELS, TIER_CAPABILITIES, TierCapability } from '../../data/models';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
-import { useAppStore } from '../../store/useAppStore';
 import { ModelTier } from '../../types/project';
-import { MAC_SPRING_MENU, MAC_SPRING_MICRO, macTransition } from '../../utils/motion';
+import { MAC_SPRING_MENU, MAC_SPRING_MICRO, macTransition, useReducedDialogMotion } from '../../utils/motion';
 import { calcPopoverPosition, PopoverLayout } from '../../utils/popoverPosition';
 
 interface CapabilitiesPopoverProps {
@@ -48,7 +47,7 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
   onSelectModel,
   onClose,
 }) => {
-  const reducedMotion = useAppStore(s => s.reducedMotion);
+  const reducedMotion = useReducedDialogMotion();
   const popoverRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<PopoverLayout>({
     top: 72,
@@ -59,7 +58,11 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
     transformOrigin: '80px 0px',
   });
 
-  useFocusTrap(popoverRef, open);
+  useFocusTrap(popoverRef, open, {
+    layer: 'popover',
+    onEscape: onClose,
+    returnFocus: () => anchorRef.current,
+  });
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -108,7 +111,6 @@ export const CapabilitiesPopover: React.FC<CapabilitiesPopoverProps> = ({
           ref={popoverRef}
           className="capabilities-popover"
           role="dialog"
-          aria-modal="true"
           aria-label="Возможности и выбор модели"
           data-testid="capabilities-popover"
           tabIndex={-1}

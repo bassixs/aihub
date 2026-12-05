@@ -1704,6 +1704,10 @@ button:focus-visible,
   backdrop-filter: blur(6px);
 }
 
+.confirm-backdrop:has(.confirm-dialog[inert]) {
+  pointer-events: none;
+}
+
 .confirm-dialog {
   width: min(400px, 100%);
   background: #ffffff;

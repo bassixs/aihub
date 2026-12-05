@@ -1,0 +1,98 @@
+{
+  "chromium": "159.0.8154.6",
+  "data": [
+    {
+      "cycle": 0,
+      "before": {
+        "activeId": "prj_mxajupt8_35mru",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "closeClick": {
+        "target": "overlay-close-btn",
+        "className": null,
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxajupt8_35mru"
+      },
+      "afterClose": {
+        "activeId": null,
+        "layer": "project-overlay-layer project-overlay-layer--closing",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "intended": {
+        "card": "project-card-prj_mxajupt8_35mru",
+        "hit": "project-open-btn",
+        "hitClass": null
+      },
+      "delivered": {
+        "target": "project-open-btn",
+        "className": null,
+        "card": "project-card-prj_mxajupt8_35mru",
+        "trusted": true,
+        "closing": "project-overlay-layer project-overlay-layer--closing",
+        "activeId": null
+      },
+      "immediately": {
+        "activeId": "prj_mxajupt8_35mru",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "settled": {
+        "activeId": "prj_mxajupt8_35mru",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      }
+    },
+    {
+      "cycle": 1,
+      "before": {
+        "activeId": "prj_mxajut75_1068z",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "closeClick": {
+        "target": "overlay-workspace",
+        "className": "overlay-workspace",
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxajut75_1068z"
+      },
+      "afterClose": {
+        "activeId": "prj_mxajut75_1068z",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "DIV"
+      },
+      "intended": {
+        "card": "project-card-prj_mxajut75_1068z",
+        "hit": "project-overlay-backdrop",
+        "hitClass": "project-overlay-scrim"
+      },
+      "delivered": {
+        "target": "project-overlay-backdrop",
+        "className": "project-overlay-scrim",
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxajut75_1068z"
+      },
+      "immediately": {
+        "activeId": null,
+        "layer": null,
+        "hasComposer": false,
+        "focus": "BODY"
+      },
+      "settled": {
+        "activeId": null,
+        "layer": null,
+        "hasComposer": false,
+        "focus": "BODY"
+      }
+    }
+  ]
+}

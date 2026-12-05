@@ -44,7 +44,17 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright E2E gate
-        run: npm run test:e2e
+        id: e2e
+        run: npm run test:e2e -- --trace retain-on-failure
+
+      - name: Upload Playwright failure diagnostics
+        if: ${{ failure() && steps.e2e.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure
+          path: test-results/
+          include-hidden-files: true
+          retention-days: 7
 
       - name: Prepare Pages static artifacts
         run: |

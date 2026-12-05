@@ -51,7 +51,7 @@ jobs:
         if: ${{ failure() && steps.e2e.outcome == 'failure' }}
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-failure
+          name: playwright-failure-${{ github.run_attempt }}
           path: test-results/
           include-hidden-files: true
           retention-days: 7

@@ -3,7 +3,7 @@
 | Поле | Состояние на 2026-12-05 |
 |---|---|
 | Ответственная роль | 00 · Chief Engineer |
-| Текущая передача | 103 и 203 интегрированы. Первая волна P1 закрыта. Ролям 10 и 50 подготовлены назначения 104 и 501. Нестабильность ProjectOverlay остаётся в очереди 201 |
+| Текущая передача | Пакет 501 → 104 интегрирован. Роли 20 подготовлена 201 по фокусу, reduced motion и ProjectOverlay. 202 остаётся в очереди |
 | Репозиторий и интеграционная ветка | [bassixs/aihub](https://github.com/bassixs/aihub), `redesign/v2` |
 | Согласованная база аудита | `4cd67b6ff08de1435a520285de505ef16c626e09` |
 | Организационный коммит | `3f48ef8ef113c90652b8dc51354db07835fe93c2` |
@@ -32,3 +32,5 @@
 11. QA воспроизвела нестабильность ProjectOverlay на базе и кандидате 203. Она учтена в NOVA-ISS-008 и передана в NOVA-016-201, которая остаётся в очереди. [Доказательства QA по ProjectOverlay](handoffs/NOVA-016-203-role-40-verdict.md#projectoverlay--сравнение-с-базой)
 12. 103 принята по 8/8 и интегрирована в 25c8871fe40c48b0202c160bc1438d32fd622d54. Закрыты NOVA-ISS-003, NOVA-016-401 и первая волна P1. [Заключение роли 30](handoffs/NOVA-016-103-role-30-review-02.md) · [Заключение QA](handoffs/NOVA-016-103-role-40-verdict.md)
 13. Назначения второй волны готовы. Роли 10 и 50 работают из отдельных веток и worktrees на общей проверенной базе. Роль 40 проверяет каждый кандидат независимо. [Назначение роли 10](handoffs/NOVA-016-104-role-10-start.md) · [Назначение роли 50](handoffs/NOVA-016-501-role-50-start.md)
+14. Интеграция 501 → 104 завершена на 2af02e6b9ae8542805e68bd89b9a664e5eb190a1. Закрыты NOVA-ISS-004 и NOVA-ISS-007. [GitHub Actions 501](https://github.com/bassixs/aihub/actions/runs/47532431917) · [GitHub Actions 104](https://github.com/bassixs/aihub/actions/runs/47533242910)
+15. Роль 20 получает 201 на общей интеграционной базе. Рабочая ветка work/nova-016-201-dialog-focus-motion, worktree C:/Users/User/Desktop/aihub/nova-worktrees/NOVA-016-201. Роль 40 проверяет кандидат независимо. 202 ждёт отдельного запуска. [Назначение роли 20](handoffs/NOVA-016-201-role-20-start.md)

@@ -1,0 +1,630 @@
+{
+  "seconds": 14.649309,
+  "measuredTimelineMs": 14280.300000000745,
+  "self": [
+    [
+      "(program)",
+      5769.423000000048
+    ],
+    [
+      "(idle)",
+      5309.484000000019
+    ],
+    [
+      "get scrollHeight",
+      247.37700000000007
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:15035 updateProperties",
+      110.87600000000009
+    ],
+    [
+      "sampleFrame",
+      96.248
+    ],
+    [
+      "node_modules/motion-dom/dist/es/projection/node/DocumentProjectionNode.mjs:6 measureScroll",
+      86.94
+    ],
+    [
+      "(garbage collector)",
+      74.52400000000002
+    ],
+    [
+      "query",
+      74.246
+    ],
+    [
+      "node_modules/motion-dom/dist/es/render/html/utils/render.mjs:1 renderHTML",
+      73.76299999999999
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/index.mjs:38 MotionDOMComponent",
+      73.553
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:4749 updateWorkInProgressHook",
+      68.47999999999996
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:10497 commitMutationEffectsOnFiber",
+      65.84999999999998
+    ],
+    [
+      "(anonymous)",
+      63.23000000000001
+    ],
+    [
+      "node_modules/motion-dom/dist/es/render/utils/animation-state.mjs:61 animateChanges",
+      63.092000000000006
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:2668 createWorkInProgress",
+      57.301
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:9218 commitHostUpdate",
+      54.20399999999999
+    ],
+    [
+      "getBoundingClientRect",
+      54.144999999999996
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:3905 reconcileChildrenArray",
+      52.945999999999984
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:111 ",
+      47.907
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:4621 areHookInputsEqual",
+      41.713000000000015
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:85 ",
+      39.608
+    ],
+    [
+      "querySelectorAll",
+      39.31000000000002
+    ],
+    [
+      "animate",
+      38.511
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:9033 commitHookEffectListUnmount",
+      37.549
+    ],
+    [
+      "node_modules/framer-motion/dist/es/render/dom/use-render.mjs:9 useRender",
+      37.52499999999999
+    ],
+    [
+      "node_modules/motion-dom/dist/es/render/VisualElement.mjs:370 update",
+      37.147000000000006
+    ],
+    [
+      "elementsFromPoint",
+      34.278
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:4627 renderWithHooks",
+      33.423
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:1457 setValueForStyles",
+      32.345
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12706 performUnitOfWork",
+      29.321000000000005
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:4078 reconcileChildFibersImpl",
+      29.305
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:15482 shouldSetTextContent",
+      26.967
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:67 ",
+      25.023
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/utils/valid-prop.mjs:48 isValidMotionProp",
+      24.775999999999996
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:11117 recursivelyTraverseLayoutEffects",
+      24.12
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:9011 commitHookEffectListMount",
+      23.966000000000005
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:7768 beginWork",
+      23.552000000000007
+    ],
+    [
+      "node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs:904 isProjecting",
+      22.009999999999994
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:8359 completeWork",
+      21.991999999999997
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/features/definitions.mjs:34 props",
+      21.322999999999993
+    ]
+  ],
+  "inclusive": [
+    [
+      "(root)",
+      14648.929
+    ],
+    [
+      "(program)",
+      5769.423000000048
+    ],
+    [
+      "(idle)",
+      5309.484000000019
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12069 performWorkOnRoot",
+      2368.3820000000037
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13574 performSyncWorkOnRoot",
+      2254.6220000000026
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13408 flushSyncWorkAcrossRoots_impl",
+      2254.6220000000026
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13579 ",
+      2109.019000000002
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13456 processRootScheduleInMicrotask",
+      2108.811000000002
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12906 commitRoot",
+      1187.8519999999987
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12867 completeRoot",
+      1187.8519999999987
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12240 completeRootWhenReady",
+      1187.8519999999987
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12522 renderRootSync",
+      1180.53
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:7768 beginWork",
+      1037.2549999999997
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12583 workLoopSync",
+      781.3879999999992
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12706 performUnitOfWork",
+      774.6849999999994
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:4627 renderWithHooks",
+      734.1719999999999
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:9011 commitHookEffectListMount",
+      659.8259999999996
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:6425 updateForwardRef",
+      547.2889999999995
+    ],
+    [
+      "node_modules/motion-dom/dist/es/frameloop/batcher.mjs:20 M",
+      541.6649999999998
+    ],
+    [
+      "node_modules/motion-dom/dist/es/frameloop/render-step.mjs:52 frameData",
+      538.9829999999997
+    ],
+    [
+      "node_modules/motion-dom/dist/es/frameloop/render-step.mjs:23 triggerCallback",
+      534.6989999999996
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13229 flushPassiveEffects",
+      477.3000000000005
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13221 flushPendingEffects",
+      460.92900000000037
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13134 flushSpawnedWork",
+      460.92900000000037
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:11411 commitPassiveMountOnFiber",
+      448.83800000000036
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:11392 recursivelyTraversePassiveMountEffects",
+      447.59300000000036
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/index.mjs:38 MotionDOMComponent",
+      434.1079999999999
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:10497 commitMutationEffectsOnFiber",
+      420.7819999999998
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12986 flushMutationEffects",
+      420.7819999999998
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:10454 recursivelyTraverseMutationEffects",
+      420.5539999999998
+    ],
+    [
+      "node_modules/motion-dom/dist/es/projection/utils/flat-tree.mjs:17 forEach",
+      302.1650000000001
+    ],
+    [
+      "(anonymous)",
+      266.1059999999998
+    ],
+    [
+      "get scrollHeight",
+      247.37700000000007
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:6791 updateFunctionComponent",
+      244.31100000000004
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:9218 commitHostUpdate",
+      225.64099999999996
+    ],
+    [
+      "node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs:170 scheduleUpdate",
+      220.86800000000008
+    ],
+    [
+      "node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs:448 update",
+      219.8350000000001
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:235 ",
+      215.53900000000004
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:249 ",
+      215.53900000000004
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:9962 commitLayoutEffectOnFiber",
+      205.07300000000006
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:11117 recursivelyTraverseLayoutEffects",
+      205.07300000000006
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13110 flushLayoutEffects",
+      205.07300000000006
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:6414 reconcileChildren",
+      204.22200000000007
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:4249 ",
+      202.16000000000008
+    ],
+    [
+      "evaluate",
+      192.7529999999999
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:4078 reconcileChildFibersImpl",
+      190.31000000000012
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:17907 dispatchEvent",
+      181.8230000000002
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13884 dispatchEventForPluginEventSystem",
+      178.4030000000002
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:1663 batchedUpdates$1",
+      177.91000000000017
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:111 ",
+      175.97799999999992
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:15035 updateProperties",
+      172.47300000000007
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:17873 dispatchDiscreteEvent",
+      168.67900000000014
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:12402 flushSyncWork$1",
+      146.11400000000012
+    ],
+    [
+      "node_modules/framer-motion/dist/es/render/dom/use-render.mjs:9 useRender",
+      144.5930000000001
+    ],
+    [
+      "querySelectorAll",
+      137.55999999999997
+    ],
+    [
+      "node_modules/scheduler/cjs/scheduler.production.js:121 performWorkUntilDeadline",
+      132.37699999999998
+    ],
+    [
+      "node_modules/motion-dom/dist/es/render/utils/animation-state.mjs:61 animateChanges",
+      131.31700000000006
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:3905 reconcileChildrenArray",
+      129.4140000000001
+    ],
+    [
+      "node_modules/motion-dom/dist/es/render/VisualElement.mjs:129 Lb.render",
+      128.31800000000007
+    ],
+    [
+      "node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:85 ",
+      126.87300000000009
+    ],
+    [
+      "queryAll",
+      125.64799999999998
+    ],
+    [
+      "_queryEngineAll",
+      125.64799999999998
+    ],
+    [
+      "node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs:1458 updateLayout",
+      121.85000000000001
+    ],
+    [
+      "node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs:562 updateLayout",
+      116.65400000000001
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:13555 performWorkOnRootViaSchedulerTask",
+      113.75999999999999
+    ],
+    [
+      "query",
+      103.72699999999998
+    ],
+    [
+      "_cached",
+      103.72699999999998
+    ],
+    [
+      "_queryCSS",
+      101.644
+    ],
+    [
+      "node_modules/react-dom/cjs/react-dom-client.production.js:9756 commitBeforeMutationEffects",
+      98.05200000000005
+    ],
+    [
+      "sampleFrame",
+      97.45600000000002
+    ]
+  ],
+  "appInclusive": [
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:235 ",
+      215.53900000000004
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:249 ",
+      215.53900000000004
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:222 ",
+      32.037000000000006
+    ],
+    [
+      "src/store/snapshotDatabase.ts:67 ",
+      26.53299999999999
+    ],
+    [
+      "src/components/ProjectOverlay/GenerationResultCard.tsx:17 gw",
+      25.663
+    ],
+    [
+      "src/hooks/useFocusTrap.ts:60 reconcileFocus",
+      24.422
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:83 vw",
+      21.766
+    ],
+    [
+      "src/store/useAppStore.ts:540 patch",
+      21.089000000000002
+    ],
+    [
+      "src/components/LuminousFrame/LuminousFrame.tsx:24 im",
+      19.107000000000003
+    ],
+    [
+      "src/hooks/useFocusTrap.ts:56 focus",
+      18.631
+    ],
+    [
+      "src/services/mockGenerationAdapter.ts:67 runMockGeneration",
+      12.452000000000004
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:723 e",
+      12.253000000000002
+    ],
+    [
+      "src/utils/organicGlow.ts:264 D",
+      11.517999999999999
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:284 e",
+      11.446000000000002
+    ],
+    [
+      "src/store/useAppStore.ts:243 ot",
+      11.192999999999998
+    ],
+    [
+      "src/utils/organicGlow.ts:113 applyLayer",
+      10.971
+    ],
+    [
+      "src/components/LuminousFrame/LuminousFrame.tsx:44 ",
+      10.411999999999999
+    ],
+    [
+      "src/store/useAppStore.ts:279 onProgress",
+      10.002
+    ],
+    [
+      "src/utils/organicGlow.ts:238 createOrganicGlowController",
+      9.372
+    ],
+    [
+      "src/store/useAppStore.ts:194 startGeneration",
+      9.367
+    ],
+    [
+      "src/store/useAppStore.ts:486 sendMessageInProject",
+      9.367
+    ],
+    [
+      "src/components/ConfirmDialog/ConfirmDialog.tsx:20 XS",
+      8.262
+    ],
+    [
+      "src/services/localDatabase.ts:30 a.onsuccess",
+      8.248
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:154 ",
+      7.451
+    ],
+    [
+      "src/store/projectPersistence.ts:124 ",
+      7.443999999999999
+    ],
+    [
+      "src/services/mediaRetention.ts:8 collectMediaIds",
+      7.071999999999999
+    ],
+    [
+      "src/utils/motion.ts:18 useReducedDialogMotion",
+      6.846
+    ],
+    [
+      "src/store/useAppStore.ts:141 state",
+      6.1659999999999995
+    ],
+    [
+      "src/components/ProjectsSection/ProjectsSection.tsx:19 mw",
+      5.843000000000001
+    ],
+    [
+      "src/store/useAppStore.ts:548 ",
+      5.702
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:601 msg",
+      5.476
+    ],
+    [
+      "src/utils/organicGlow.ts:27 fbmNoise1D",
+      5.435
+    ],
+    [
+      "src/utils/spatialRegistry.ts:26 getSpatialRect",
+      5.358
+    ],
+    [
+      "src/components/LuminousFrame/LuminousFrame.tsx:68 ",
+      5.293999999999999
+    ],
+    [
+      "src/store/projectPersistence.ts:296 save",
+      5.233999999999999
+    ],
+    [
+      "src/store/useAppStore.ts:144 ",
+      5.131
+    ],
+    [
+      "src/utils/organicGlow.ts:328 setReducedMotion",
+      4.237
+    ],
+    [
+      "src/store/useAppStore.ts:360 setProjectDraft",
+      4.215
+    ],
+    [
+      "src/components/ProjectOverlay/ProjectOverlay.tsx:717 e",
+      4.215
+    ],
+    [
+      "src/components/LuminousFrame/LuminousFrame.tsx:104 el",
+      4.148
+    ],
+    [
+      "src/hooks/useFocusTrap.ts:42 canFocus",
+      4.139
+    ],
+    [
+      "src/services/mediaRetention.ts:11 message",
+      4.077
+    ],
+    [
+      "src/hooks/useFocusTrap.ts:51 tabbable",
+      4.037
+    ],
+    [
+      "src/components/ProjectsSection/ProjectsSection.tsx:151 ",
+      3.744
+    ],
+    [
+      "src/utils/motion.ts:13 systemReducesMotion",
+      3.715
+    ]
+  ]
+}

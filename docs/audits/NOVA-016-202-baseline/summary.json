@@ -1,0 +1,1485 @@
+{
+  "sha": "aa2825efb9a54d03d9533d84acb8c527f5d8ae48",
+  "fixtureSha256": "bbaa1da956dfc846d30247fe65bcf21b988481113f339f96c3c5651b1d8d1a55",
+  "production": {
+    "1": {
+      "repeats": 5,
+      "peakConcurrent": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "results": {
+        "grid": {
+          "ms": {
+            "median": 2947,
+            "min": 2464.39999999851,
+            "max": 2956.89999999851,
+            "mad": 9.199999999254942
+          },
+          "fps": {
+            "median": 37.587503017345426,
+            "min": 36.00082287595144,
+            "max": 40.27617951668585,
+            "mad": 1.586680141393984
+          },
+          "p95FrameMs": {
+            "median": 66.59999999999991,
+            "min": 50.100000000000364,
+            "max": 66.69999999999982,
+            "mad": 4.547473508864641e-13
+          },
+          "longTasks": {
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mad": 0
+          },
+          "longTaskMs": {
+            "median": 92,
+            "min": 91,
+            "max": 96,
+            "mad": 1
+          },
+          "writes": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "requestsSucceeded": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsCompleted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsAborted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "p95SaveMs": null
+        },
+        "history": {
+          "ms": {
+            "median": 1815.699999999255,
+            "min": 1802.1000000014901,
+            "max": 1837.5,
+            "mad": 9.399999998509884
+          },
+          "fps": {
+            "median": 23.67059341627215,
+            "min": 22.223456858714368,
+            "max": 27.2237346519251,
+            "mad": 1.4471365575577835
+          },
+          "p95FrameMs": {
+            "median": 66.69999999999982,
+            "min": 66.60000000000036,
+            "max": 66.70000000000073,
+            "mad": 9.094947017729282e-13
+          },
+          "longTasks": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "longTaskMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "writes": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "requestsSucceeded": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsCompleted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsAborted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "p95SaveMs": null
+        },
+        "parallel": {
+          "ms": {
+            "median": 5515.89999999851,
+            "min": 5506,
+            "max": 5526.699999999255,
+            "mad": 1
+          },
+          "fps": {
+            "median": 40.728753772864465,
+            "min": 40.00145459834902,
+            "max": 46.54630084183349,
+            "mad": 0.7272991745154442
+          },
+          "p95FrameMs": {
+            "median": 50,
+            "min": 50,
+            "max": 50.100000000000364,
+            "mad": 0
+          },
+          "longTasks": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "longTaskMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "writes": {
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "mad": 0
+          },
+          "requestsSucceeded": {
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "mad": 0
+          },
+          "transactionsCompleted": {
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "mad": 0
+          },
+          "transactionsAborted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "p95SaveMs": {
+            "median": 6.800000000745058,
+            "min": 2,
+            "max": 12,
+            "mad": 4.800000000745058
+          }
+        },
+        "recovery": {
+          "ms": {
+            "median": 2415.800000000745,
+            "min": 2404.39999999851,
+            "max": 2416.199999999255,
+            "mad": 0.3999999985098839
+          },
+          "fps": {
+            "median": 60.00250010417102,
+            "min": 60,
+            "max": 60.00500041670141,
+            "mad": 4.973799150320701e-14
+          },
+          "p95FrameMs": {
+            "median": 16.700000000000728,
+            "min": 16.700000000000728,
+            "max": 16.799999999999272,
+            "mad": 0
+          },
+          "longTasks": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "longTaskMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "writes": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "requestsSucceeded": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsCompleted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsAborted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "p95SaveMs": null
+        }
+      },
+      "tierByRun": [
+        {
+          "grid": [
+            "high",
+            "lite"
+          ],
+          "history": [
+            "lite",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "lite"
+          ],
+          "history": [
+            "lite",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "balanced"
+          ],
+          "parallel": [
+            "balanced",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "repeats": 5,
+      "peakConcurrent": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "results": {
+        "grid": {
+          "ms": {
+            "median": 3839.599999997765,
+            "min": 3784,
+            "max": 4159.400000002235,
+            "mad": 34.19999999925494
+          },
+          "fps": {
+            "median": 25.292614018565857,
+            "min": 24.221739010762164,
+            "max": 25.960031347962385,
+            "mad": 0.6674173293965282
+          },
+          "p95FrameMs": {
+            "median": 99.89999999999964,
+            "min": 83.30000000000018,
+            "max": 100,
+            "mad": 0.1000000000003638
+          },
+          "longTasks": {
+            "median": 8,
+            "min": 8,
+            "max": 9,
+            "mad": 0
+          },
+          "longTaskMs": {
+            "median": 1225,
+            "min": 1177,
+            "max": 1326,
+            "mad": 12
+          },
+          "writes": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "requestsSucceeded": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsCompleted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsAborted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "p95SaveMs": null
+        },
+        "history": {
+          "ms": {
+            "median": 1812.1000000014901,
+            "min": 1809.2999999970198,
+            "max": 1825.5,
+            "mad": 2.8000000044703484
+          },
+          "fps": {
+            "median": 34.44635813100729,
+            "min": 31.92953481970823,
+            "max": 43.333333333333336,
+            "mad": 2.5168233112990563
+          },
+          "p95FrameMs": {
+            "median": 66.69999999999982,
+            "min": 50.100000000000364,
+            "max": 66.70000000000073,
+            "mad": 9.094947017729282e-13
+          },
+          "longTasks": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "longTaskMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "writes": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "requestsSucceeded": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsCompleted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsAborted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "p95SaveMs": null
+        },
+        "parallel": {
+          "ms": {
+            "median": 5515.800000000745,
+            "min": 5503.400000002235,
+            "max": 5516.5,
+            "mad": 0.10000000149011612
+          },
+          "fps": {
+            "median": 26.91055875775042,
+            "min": 25.81959015946324,
+            "max": 28.727795050819108,
+            "mad": 0.7268098738361886
+          },
+          "p95FrameMs": {
+            "median": 116.70000000000073,
+            "min": 116.59999999999854,
+            "max": 116.70000000000073,
+            "mad": 0
+          },
+          "longTasks": {
+            "median": 18,
+            "min": 18,
+            "max": 19,
+            "mad": 0
+          },
+          "longTaskMs": {
+            "median": 1683,
+            "min": 1676,
+            "max": 1742,
+            "mad": 7
+          },
+          "writes": {
+            "median": 14,
+            "min": 13,
+            "max": 14,
+            "mad": 0
+          },
+          "requestsSucceeded": {
+            "median": 14,
+            "min": 13,
+            "max": 14,
+            "mad": 0
+          },
+          "transactionsCompleted": {
+            "median": 14,
+            "min": 13,
+            "max": 14,
+            "mad": 0
+          },
+          "transactionsAborted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "p95SaveMs": {
+            "median": 196.09999999776483,
+            "min": 173.5,
+            "max": 239.10000000149012,
+            "mad": 22.599999997764826
+          }
+        },
+        "recovery": {
+          "ms": {
+            "median": 2426.800000000745,
+            "min": 2414.699999999255,
+            "max": 2427.199999999255,
+            "mad": 0.3999999985098839
+          },
+          "fps": {
+            "median": 60.00250010417102,
+            "min": 60,
+            "max": 60.00250010417102,
+            "mad": 0
+          },
+          "p95FrameMs": {
+            "median": 16.799999999999272,
+            "min": 16.799999999999272,
+            "max": 16.799999999999272,
+            "mad": 0
+          },
+          "longTasks": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "longTaskMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "writes": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "requestsSucceeded": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsCompleted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "transactionsAborted": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "p95SaveMs": null
+        }
+      },
+      "tierByRun": [
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "balanced",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "balanced",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        }
+      ]
+    }
+  },
+  "react": {
+    "1": {
+      "repeats": 5,
+      "peakConcurrent": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "results": {
+        "grid": {
+          "ui.commits": {
+            "median": 15,
+            "min": 14,
+            "max": 16,
+            "mad": 1
+          },
+          "ui.renderMs": {
+            "median": 62.30000000819564,
+            "min": 61.29999998211861,
+            "max": 63.30000001564622,
+            "mad": 0.599999975413084
+          },
+          "grid.commits": {
+            "median": 5,
+            "min": 5,
+            "max": 5,
+            "mad": 0
+          },
+          "grid.renderMs": {
+            "median": 22.30000000819564,
+            "min": 21.399999998509884,
+            "max": 22.599999997764826,
+            "mad": 0.29999998956918716
+          },
+          "history.commits": {
+            "median": 10,
+            "min": 10,
+            "max": 10,
+            "mad": 0
+          },
+          "history.renderMs": {
+            "median": 29.100000005215406,
+            "min": 28.399999991059303,
+            "max": 30.699999999254942,
+            "mad": 0.7000000141561031
+          }
+        },
+        "history": {
+          "ui.commits": {
+            "median": 2,
+            "min": 1,
+            "max": 2,
+            "mad": 0
+          },
+          "ui.renderMs": {
+            "median": 7,
+            "min": 6.5,
+            "max": 8.800000000745058,
+            "mad": 0.4000000022351742
+          },
+          "grid.commits": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "grid.renderMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "history.commits": {
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mad": 0
+          },
+          "history.renderMs": {
+            "median": 5.599999997764826,
+            "min": 5,
+            "max": 7.800000004470348,
+            "mad": 0.30000000819563866
+          }
+        },
+        "parallel": {
+          "ui.commits": {
+            "median": 25,
+            "min": 25,
+            "max": 26,
+            "mad": 0
+          },
+          "ui.renderMs": {
+            "median": 168.3999999910593,
+            "min": 161.59999998286366,
+            "max": 178.10000003501773,
+            "mad": 2.399999964982271
+          },
+          "grid.commits": {
+            "median": 15,
+            "min": 15,
+            "max": 15,
+            "mad": 0
+          },
+          "grid.renderMs": {
+            "median": 73.49999999254942,
+            "min": 70.40000000223517,
+            "max": 79.80000000819564,
+            "mad": 3.0999999903142452
+          },
+          "history.commits": {
+            "median": 22,
+            "min": 21,
+            "max": 22,
+            "mad": 0
+          },
+          "history.renderMs": {
+            "median": 83.79999996349216,
+            "min": 80.99999999627471,
+            "max": 87.00000001490116,
+            "mad": 2.3999999910593033
+          }
+        },
+        "recovery": {
+          "ui.commits": {
+            "median": 0,
+            "min": 0,
+            "max": 1,
+            "mad": 0
+          },
+          "ui.renderMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0.19999999925494194,
+            "mad": 0
+          },
+          "grid.commits": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "grid.renderMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "history.commits": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "history.renderMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          }
+        }
+      },
+      "tierByRun": [
+        {
+          "grid": [
+            "high",
+            "lite"
+          ],
+          "history": [
+            "lite",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "balanced"
+          ],
+          "parallel": [
+            "balanced",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "high"
+          ],
+          "history": [
+            "high",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "repeats": 5,
+      "peakConcurrent": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "results": {
+        "grid": {
+          "ui.commits": {
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "mad": 0
+          },
+          "ui.renderMs": {
+            "median": 316.7999999560416,
+            "min": 313.399999987334,
+            "max": 328.7000000476837,
+            "mad": 3.3999999687075615
+          },
+          "grid.commits": {
+            "median": 5,
+            "min": 5,
+            "max": 5,
+            "mad": 0
+          },
+          "grid.renderMs": {
+            "median": 113.50000000372529,
+            "min": 111.59999999776483,
+            "max": 117.90000001713634,
+            "mad": 1.9000000059604645
+          },
+          "history.commits": {
+            "median": 10,
+            "min": 10,
+            "max": 10,
+            "mad": 0
+          },
+          "history.renderMs": {
+            "median": 151.39999996870756,
+            "min": 148.19999999552965,
+            "max": 154.4000000357628,
+            "mad": 3.0000000596046448
+          }
+        },
+        "history": {
+          "ui.commits": {
+            "median": 1,
+            "min": 1,
+            "max": 2,
+            "mad": 0
+          },
+          "ui.renderMs": {
+            "median": 30.099999990314245,
+            "min": 26.599999997764826,
+            "max": 33.100000005215406,
+            "mad": 0.9000000059604645
+          },
+          "grid.commits": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "grid.renderMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "history.commits": {
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mad": 0
+          },
+          "history.renderMs": {
+            "median": 24.100000001490116,
+            "min": 22.599999994039536,
+            "max": 25.700000002980232,
+            "mad": 1.199999999254942
+          }
+        },
+        "parallel": {
+          "ui.commits": {
+            "median": 25,
+            "min": 23,
+            "max": 26,
+            "mad": 1
+          },
+          "ui.renderMs": {
+            "median": 801.9000000208616,
+            "min": 784.1999999880791,
+            "max": 818.2999999709427,
+            "mad": 6.999999992549419
+          },
+          "grid.commits": {
+            "median": 15,
+            "min": 15,
+            "max": 15,
+            "mad": 0
+          },
+          "grid.renderMs": {
+            "median": 351.30000000074506,
+            "min": 343.9999999925494,
+            "max": 360.50000002235174,
+            "mad": 7.300000008195639
+          },
+          "history.commits": {
+            "median": 22,
+            "min": 21,
+            "max": 22,
+            "mad": 0
+          },
+          "history.renderMs": {
+            "median": 395.80000001192093,
+            "min": 395.3999999910593,
+            "max": 410.399999961257,
+            "mad": 0.40000002086162567
+          }
+        },
+        "recovery": {
+          "ui.commits": {
+            "median": 2,
+            "min": 2,
+            "max": 2,
+            "mad": 0
+          },
+          "ui.renderMs": {
+            "median": 2,
+            "min": 1.9000000022351742,
+            "max": 2.399999998509884,
+            "mad": 0.09999999776482582
+          },
+          "grid.commits": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "grid.renderMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "history.commits": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          },
+          "history.renderMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mad": 0
+          }
+        }
+      },
+      "tierByRun": [
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "balanced",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        },
+        {
+          "grid": [
+            "high",
+            "balanced"
+          ],
+          "history": [
+            "balanced",
+            "lite"
+          ],
+          "parallel": [
+            "lite",
+            "lite"
+          ],
+          "recovery": [
+            "lite",
+            "lite"
+          ]
+        }
+      ]
+    }
+  },
+  "tracePhases": {
+    "grid": {
+      "RunTask": {
+        "count": 1010,
+        "totalMs": 3470.245
+      },
+      "FunctionCall": {
+        "count": 5134,
+        "totalMs": 1410.371
+      },
+      "FireAnimationFrame": {
+        "count": 242,
+        "totalMs": 351.931
+      },
+      "UpdateLayoutTree": {
+        "count": 131,
+        "totalMs": 259.139
+      },
+      "Layout": {
+        "count": 15,
+        "totalMs": 186.963
+      },
+      "PrePaint": {
+        "count": 156,
+        "totalMs": 151.649
+      },
+      "Paint": {
+        "count": 437,
+        "totalMs": 312.03
+      },
+      "RasterTask": {
+        "count": 2584,
+        "totalMs": 1471.699
+      },
+      "Commit": {
+        "count": 98,
+        "totalMs": 100.153
+      },
+      "V8.GC_MC": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "MinorGC": {
+        "count": 5,
+        "totalMs": 20.579
+      },
+      "MajorGC": {
+        "count": 0,
+        "totalMs": 0
+      }
+    },
+    "history": {
+      "RunTask": {
+        "count": 443,
+        "totalMs": 988.816
+      },
+      "FunctionCall": {
+        "count": 1171,
+        "totalMs": 92.421
+      },
+      "FireAnimationFrame": {
+        "count": 155,
+        "totalMs": 45.748
+      },
+      "UpdateLayoutTree": {
+        "count": 43,
+        "totalMs": 44.629
+      },
+      "Layout": {
+        "count": 2,
+        "totalMs": 2.639
+      },
+      "PrePaint": {
+        "count": 103,
+        "totalMs": 39.906
+      },
+      "Paint": {
+        "count": 78,
+        "totalMs": 75.247
+      },
+      "RasterTask": {
+        "count": 380,
+        "totalMs": 152.687
+      },
+      "Commit": {
+        "count": 71,
+        "totalMs": 83.664
+      },
+      "V8.GC_MC": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "MinorGC": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "MajorGC": {
+        "count": 0,
+        "totalMs": 0
+      }
+    },
+    "parallel": {
+      "RunTask": {
+        "count": 997,
+        "totalMs": 3843.343
+      },
+      "FunctionCall": {
+        "count": 3774,
+        "totalMs": 2129.731
+      },
+      "FireAnimationFrame": {
+        "count": 328,
+        "totalMs": 177.99
+      },
+      "UpdateLayoutTree": {
+        "count": 126,
+        "totalMs": 188.818
+      },
+      "Layout": {
+        "count": 40,
+        "totalMs": 89.409
+      },
+      "PrePaint": {
+        "count": 166,
+        "totalMs": 174.691
+      },
+      "Paint": {
+        "count": 150,
+        "totalMs": 229.848
+      },
+      "RasterTask": {
+        "count": 1160,
+        "totalMs": 654.66
+      },
+      "Commit": {
+        "count": 142,
+        "totalMs": 157.403
+      },
+      "V8.GC_MC": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "MinorGC": {
+        "count": 5,
+        "totalMs": 18.575
+      },
+      "MajorGC": {
+        "count": 0,
+        "totalMs": 0
+      }
+    },
+    "recovery": {
+      "RunTask": {
+        "count": 455,
+        "totalMs": 623.806
+      },
+      "FunctionCall": {
+        "count": 384,
+        "totalMs": 44.654
+      },
+      "FireAnimationFrame": {
+        "count": 325,
+        "totalMs": 49.287
+      },
+      "UpdateLayoutTree": {
+        "count": 36,
+        "totalMs": 12.172
+      },
+      "Layout": {
+        "count": 2,
+        "totalMs": 2.242
+      },
+      "PrePaint": {
+        "count": 147,
+        "totalMs": 19.069
+      },
+      "Paint": {
+        "count": 6,
+        "totalMs": 3.58
+      },
+      "RasterTask": {
+        "count": 2,
+        "totalMs": 0.298
+      },
+      "Commit": {
+        "count": 145,
+        "totalMs": 100.455
+      },
+      "V8.GC_MC": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "MinorGC": {
+        "count": 0,
+        "totalMs": 0
+      },
+      "MajorGC": {
+        "count": 0,
+        "totalMs": 0
+      }
+    }
+  },
+  "governor": [
+    {
+      "repeat": 1,
+      "transitions": [
+        {
+          "phase": "pressure",
+          "tier": "balanced",
+          "ms": 806.5
+        },
+        {
+          "phase": "pressure",
+          "tier": "lite",
+          "ms": 880.6000000014901
+        }
+      ],
+      "recovery": {
+        "ms": 5015,
+        "fps": 60.002400096003825,
+        "p95FrameMs": 16.799999999999272,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "writes": 0,
+        "requestsSucceeded": 0,
+        "transactionsCompleted": 0,
+        "transactionsAborted": 0,
+        "p95SaveMs": null,
+        "react": null
+      },
+      "recoveryEndTier": "lite"
+    },
+    {
+      "repeat": 2,
+      "transitions": [
+        {
+          "phase": "pressure",
+          "tier": "balanced",
+          "ms": 835.6999999992549
+        },
+        {
+          "phase": "pressure",
+          "tier": "lite",
+          "ms": 905.3000000007451
+        }
+      ],
+      "recovery": {
+        "ms": 5014.900000002235,
+        "fps": 60.00240009600384,
+        "p95FrameMs": 16.700000000000728,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "writes": 0,
+        "requestsSucceeded": 0,
+        "transactionsCompleted": 0,
+        "transactionsAborted": 0,
+        "p95SaveMs": null,
+        "react": null
+      },
+      "recoveryEndTier": "lite"
+    },
+    {
+      "repeat": 3,
+      "transitions": [
+        {
+          "phase": "pressure",
+          "tier": "balanced",
+          "ms": 809.6000000014901
+        },
+        {
+          "phase": "pressure",
+          "tier": "lite",
+          "ms": 886
+        }
+      ],
+      "recovery": {
+        "ms": 5015.5,
+        "fps": 60.00360021601298,
+        "p95FrameMs": 16.700000000000728,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "writes": 0,
+        "requestsSucceeded": 0,
+        "transactionsCompleted": 0,
+        "transactionsAborted": 0,
+        "p95SaveMs": null,
+        "react": null
+      },
+      "recoveryEndTier": "lite"
+    }
+  ]
+}

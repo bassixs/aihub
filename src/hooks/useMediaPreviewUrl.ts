@@ -1,35 +1,33 @@
 import { useEffect, useState } from 'react';
-import { getMediaBlob } from '../services/mediaStorage';
-import { MediaAttachment } from '../types/project';
+import { readMediaBlob } from '../services/mediaStorage';
+import type { MediaAttachment } from '../types/project';
 
-/**
- * Загружает локальный Blob из IndexedDB по id вложения и управляет жизненным циклом ObjectURL.
- */
-export function useMediaPreviewUrl(attachment: MediaAttachment): string | undefined {
-  const [objectUrl, setObjectUrl] = useState<string | undefined>(attachment.previewDataUrl);
+type Preview = {
+  status: 'metadata' | 'loading' | 'stored' | 'temporary' | 'missing' | 'unavailable';
+  url?: string;
+};
+
+export function useMediaPreviewUrl(attachment: MediaAttachment): Preview {
+  const { id, kind, hasBlob, previewDataUrl } = attachment;
+  const [preview, setPreview] = useState<Preview>({ status: 'loading' });
 
   useEffect(() => {
-    if (attachment.kind !== 'image') {
-      setObjectUrl(undefined);
-      return;
-    }
+    if (!hasBlob) return;
 
-    let revoked = false;
-    let createdUrl: string | undefined;
-
-    void getMediaBlob(attachment.id).then(blob => {
-      if (revoked || !blob) return;
-      createdUrl = URL.createObjectURL(blob);
-      setObjectUrl(createdUrl);
+    let disposed = false;
+    let url: string | undefined;
+    void readMediaBlob(id).then(result => {
+      if (disposed) return;
+      if ('blob' in result && kind === 'image') url = URL.createObjectURL(result.blob);
+      setPreview({ status: result.status, url });
     });
 
     return () => {
-      revoked = true;
-      if (createdUrl) {
-        URL.revokeObjectURL(createdUrl);
-      }
+      disposed = true;
+      if (url) URL.revokeObjectURL(url);
     };
-  }, [attachment.id, attachment.kind, attachment.previewDataUrl]);
+  }, [hasBlob, id, kind]);
 
-  return objectUrl;
+  const inlinePreview = kind === 'image' ? previewDataUrl : undefined;
+  return hasBlob ? { ...preview, url: preview.url ?? inlinePreview } : { status: 'metadata', url: inlinePreview };
 }

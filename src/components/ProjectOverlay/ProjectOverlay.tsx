@@ -111,6 +111,7 @@ export const ProjectOverlay: React.FC = () => {
   const [titleDraft, setTitleDraft] = useState('');
   const [isFocused, setIsFocused] = useState(false);
   const [voiceHint, setVoiceHint] = useState('');
+  const [attachmentNotice, setAttachmentNotice] = useState<{ projectId: string; text: string } | null>(null);
   const [isListening, setIsListening] = useState(false);
   const [modelError, setModelError] = useState<{ projectId: string; modelId: string; assetId?: string } | null>(null);
 
@@ -300,6 +301,7 @@ export const ProjectOverlay: React.FC = () => {
     }
     setModelError(null);
     clearProjectDraft(project.id);
+    setAttachmentNotice(null);
     setVoiceHint('');
   };
 
@@ -312,15 +314,20 @@ export const ProjectOverlay: React.FC = () => {
 
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
-    await filesToAttachments(fileList, next => {
+    const current = () => {
       const state = useAppStore.getState();
-      if (!state.projects.some(current => current.id === project.id)) return;
-      const latest = state.draftsByProjectId[project.id];
+      if (state.projects.some(item => item.id === project.id)) {
+        return state.draftsByProjectId[project.id]?.attachments ?? [];
+      }
+    };
+    const text = await filesToAttachments(fileList, project.id, current, next => {
+      const latest = useAppStore.getState().draftsByProjectId[project.id] ?? EMPTY_DRAFT;
       setProjectDraft(project.id, {
-        text: latest?.text ?? '',
-        attachments: [...(latest?.attachments ?? []), ...next].slice(0, 8),
+        text: latest.text,
+        attachments: [...latest.attachments, ...next],
       });
     });
+    setAttachmentNotice({ projectId: project.id, text });
   };
 
   const handleVoiceToggle = () => {
@@ -647,6 +654,11 @@ export const ProjectOverlay: React.FC = () => {
               </div>
 
               <footer className="overlay-footer">
+                {attachmentNotice?.projectId === project.id && attachmentNotice.text && (
+                  <p role="status" className="demo-adapter-pill" data-testid="overlay-attachment-notice">
+                    {attachmentNotice.text}
+                  </p>
+                )}
                 {!currentModel && (
                   <p
                     id="project-model-unavailable"

@@ -3,7 +3,7 @@
 | Поле | Состояние на 2026-12-05 |
 |---|---|
 | Ответственная роль | 00 · Chief Engineer |
-| Текущая передача | Пакет 501 → 104 интегрирован. Роли 20 подготовлена 201 по фокусу, reduced motion и ProjectOverlay. 202 остаётся в очереди |
+| Текущая передача | 201 принята и интегрирована. Роли 20 подготовлено назначение 202 по производительности больших проектов |
 | Репозиторий и интеграционная ветка | [bassixs/aihub](https://github.com/bassixs/aihub), `redesign/v2` |
 | Согласованная база аудита | `4cd67b6ff08de1435a520285de505ef16c626e09` |
 | Организационный коммит | `3f48ef8ef113c90652b8dc51354db07835fe93c2` |
@@ -34,3 +34,5 @@
 13. Назначения второй волны готовы. Роли 10 и 50 работают из отдельных веток и worktrees на общей проверенной базе. Роль 40 проверяет каждый кандидат независимо. [Назначение роли 10](handoffs/NOVA-016-104-role-10-start.md) · [Назначение роли 50](handoffs/NOVA-016-501-role-50-start.md)
 14. Интеграция 501 → 104 завершена на 2af02e6b9ae8542805e68bd89b9a664e5eb190a1. Закрыты NOVA-ISS-004 и NOVA-ISS-007. [GitHub Actions 501](https://github.com/bassixs/aihub/actions/runs/47532431917) · [GitHub Actions 104](https://github.com/bassixs/aihub/actions/runs/47533242910)
 15. Роль 20 получает 201 на общей интеграционной базе. Рабочая ветка work/nova-016-201-dialog-focus-motion, worktree C:/Users/User/Desktop/aihub/nova-worktrees/NOVA-016-201. Роль 40 проверяет кандидат независимо. 202 ждёт отдельного запуска. [Назначение роли 20](handoffs/NOVA-016-201-role-20-start.md)
+16. 201 принята по 5/5 и интегрирована в `aa2825efb9a54d03d9533d84acb8c527f5d8ae48`. NOVA-ISS-005 и NOVA-ISS-008 закрыты. [Заключение роли 40](handoffs/NOVA-016-201-role-40-verdict.md) · [GitHub Actions](https://github.com/bassixs/aihub/actions/runs/47539348303)
+17. 202 готова к старту от `aa2825efb9a54d03d9533d84acb8c527f5d8ae48`, ветка `work/nova-016-202-large-project-performance`, worktree `C:/Users/User/.codex/worktrees/nova-016-202-large-project-performance/aihub`. Роль 40 проверяет кандидат и результаты замеров независимо. [Назначение роли 20](handoffs/NOVA-016-202-role-20-start.md)

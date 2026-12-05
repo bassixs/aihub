@@ -1,18 +1,16 @@
-name: Deploy AIHub (redesign/v2) to GitHub Pages
+name: NOVA-016-501 isolated Pages gate proof
 
 on:
   push:
     branches:
-      - redesign/v2
-  workflow_dispatch:
+      - work/nova-016-501-ci-proof-green
+      - work/nova-016-501-ci-proof-red
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: nova-016-501-proof-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -61,21 +59,17 @@ jobs:
           touch dist/.nojekyll
           cp dist/index.html dist/404.html
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload isolated static artifact
+        uses: actions/upload-artifact@v4
         with:
+          name: isolated-pages-bundle
           path: ./dist
+          include-hidden-files: true
+          retention-days: 7
 
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Record isolated deploy marker
+        run: echo "Build passed and isolated deploy job was reached."

@@ -1,0 +1,1421 @@
+{
+  "task": "NOVA-016-201",
+  "date": "2026-12-05",
+  "revision": {
+    "base": "2af02e6b9ae8542805e68bd89b9a664e5eb190a1",
+    "candidate": "e444536685a0884296081d21f0e6048b87731b69",
+    "developerHandoff": "5803197ee49f36861fcc5c6a2bc404b4037108c0",
+    "acceptedStack": "8f60b945c257286cc9b03b1b7aea7a8cf72929f6"
+  },
+  "verdict": "PASS",
+  "issues": {
+    "NOVA-ISS-005": "PASS",
+    "NOVA-ISS-008": "PASS"
+  },
+  "criteria": {
+    "dialogHierarchy": "PASS",
+    "focusRestoration": "PASS",
+    "reducedMotion": "PASS",
+    "interruptedReopening": "PASS",
+    "designAndRegression": "PASS"
+  },
+  "environment": {
+    "os": "Windows x64",
+    "node": "22.12.0",
+    "npm": "10.9.0",
+    "vitest": "4.1.12",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "ci": true,
+    "workers": 1,
+    "retries": 0
+  },
+  "stock": {
+    "base": {
+      "checks": {
+        "node": "v22.12.0",
+        "npm": "10.9.0",
+        "install": 0,
+        "audit": 0,
+        "prodAudit": 0,
+        "tree": 0,
+        "typecheck": 0,
+        "build": 0,
+        "vitest": 0,
+        "inventory": 0,
+        "playwright": 0
+      },
+      "vitestFiles": 7,
+      "vitestPassed": 47,
+      "playwrightStats": {
+        "startTime": "2026-12-05T15:43:22.129Z",
+        "duration": 194020.87300000002,
+        "expected": 41,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "name": "NOVA-016-104 removes home attachments and releases Object URLs on repeated cycles",
+          "status": "passed",
+          "durationMs": 2159,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "name": "NOVA-016-104 validates MIME, empty files, per-file size and aggregate limits before writing",
+          "status": "passed",
+          "durationMs": 3223,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "name": "NOVA-016-104 preserves history and retries across draft removal, reload and project deletion",
+          "status": "passed",
+          "durationMs": 8994,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "name": "NOVA-016-104 distinguishes temporary previews from durable files and marks a missing saved Blob",
+          "status": "passed",
+          "durationMs": 3884,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+          "status": "passed",
+          "durationMs": 3313,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 import request success followed by abort leaves the migration retryable",
+          "status": "passed",
+          "durationMs": 1042,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+          "status": "passed",
+          "durationMs": 1432,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+          "status": "passed",
+          "durationMs": 1164,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 1845,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+          "status": "passed",
+          "durationMs": 1917,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+          "status": "passed",
+          "durationMs": 663,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 1636,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+          "status": "passed",
+          "durationMs": 2708,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+          "status": "passed",
+          "durationMs": 603,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 preserves the Web Locks failure contract: absent",
+          "status": "passed",
+          "durationMs": 1195,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 preserves the Web Locks failure contract: rejected",
+          "status": "passed",
+          "durationMs": 1268,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+          "status": "passed",
+          "durationMs": 709,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 1440×900",
+          "status": "passed",
+          "durationMs": 6721,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 1440×900",
+          "status": "passed",
+          "durationMs": 4537,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 390×844",
+          "status": "passed",
+          "durationMs": 6375,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 390×844",
+          "status": "passed",
+          "durationMs": 4037,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed",
+          "durationMs": 4331,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed",
+          "durationMs": 4628,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+          "status": "passed",
+          "durationMs": 5106,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+          "status": "passed",
+          "durationMs": 4257,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+          "status": "passed",
+          "durationMs": 16029,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: missing",
+          "status": "passed",
+          "durationMs": 1850,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+          "status": "passed",
+          "durationMs": 1620,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+          "status": "passed",
+          "durationMs": 1576,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+          "status": "passed",
+          "durationMs": 4381,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+          "status": "passed",
+          "durationMs": 4581,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+          "status": "passed",
+          "durationMs": 4225,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed",
+          "durationMs": 2548,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed",
+          "durationMs": 2875,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed",
+          "durationMs": 2106,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed",
+          "durationMs": 2665,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed",
+          "durationMs": 3032,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+          "status": "passed",
+          "durationMs": 2667,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+          "status": "passed",
+          "durationMs": 2429,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "name": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 23817,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "name": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 35185,
+          "retry": 0
+        }
+      ]
+    },
+    "candidate": {
+      "checks": {
+        "node": "v22.12.0",
+        "npm": "10.9.0",
+        "install": 0,
+        "audit": 0,
+        "prodAudit": 0,
+        "tree": 0,
+        "typecheck": 0,
+        "build": 0,
+        "vitest": 0,
+        "inventory": 0,
+        "playwright": 0
+      },
+      "vitestFiles": 7,
+      "vitestPassed": 47,
+      "playwrightStats": {
+        "startTime": "2026-12-05T15:43:35.901Z",
+        "duration": 231413.859,
+        "expected": 48,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "name": "NOVA-016-104 removes home attachments and releases Object URLs on repeated cycles",
+          "status": "passed",
+          "durationMs": 2528,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "name": "NOVA-016-104 validates MIME, empty files, per-file size and aggregate limits before writing",
+          "status": "passed",
+          "durationMs": 3620,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "name": "NOVA-016-104 preserves history and retries across draft removal, reload and project deletion",
+          "status": "passed",
+          "durationMs": 8087,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "name": "NOVA-016-104 distinguishes temporary previews from durable files and marks a missing saved Blob",
+          "status": "passed",
+          "durationMs": 4247,
+          "retry": 0
+        },
+        {
+          "spec": "dialog-focus-motion.spec.ts",
+          "name": "NOVA-016-201 restores focus across ProjectOverlay, TopNotch, model picker and confirmations",
+          "status": "passed",
+          "durationMs": 7303,
+          "retry": 0
+        },
+        {
+          "spec": "dialog-focus-motion.spec.ts",
+          "name": "NOVA-016-201 motion settings with OS reduce",
+          "status": "passed",
+          "durationMs": 4119,
+          "retry": 0
+        },
+        {
+          "spec": "dialog-focus-motion.spec.ts",
+          "name": "NOVA-016-201 motion settings with OS no-preference",
+          "status": "passed",
+          "durationMs": 3691,
+          "retry": 0
+        },
+        {
+          "spec": "dialog-focus-motion.spec.ts",
+          "name": "reopens qa-201-one through its real card during the preceding close",
+          "status": "passed",
+          "durationMs": 6803,
+          "retry": 0
+        },
+        {
+          "spec": "dialog-focus-motion.spec.ts",
+          "name": "reopens qa-201-two through its real card during the preceding close",
+          "status": "passed",
+          "durationMs": 3773,
+          "retry": 0
+        },
+        {
+          "spec": "dialog-focus-motion.spec.ts",
+          "name": "reopens qa-201-one through its real card during the preceding close",
+          "status": "passed",
+          "durationMs": 4595,
+          "retry": 0
+        },
+        {
+          "spec": "dialog-focus-motion.spec.ts",
+          "name": "reopens qa-201-two through its real card during the preceding close",
+          "status": "passed",
+          "durationMs": 3987,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+          "status": "passed",
+          "durationMs": 4250,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 import request success followed by abort leaves the migration retryable",
+          "status": "passed",
+          "durationMs": 1082,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+          "status": "passed",
+          "durationMs": 1641,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+          "status": "passed",
+          "durationMs": 1395,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 2671,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+          "status": "passed",
+          "durationMs": 3112,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+          "status": "passed",
+          "durationMs": 672,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 1897,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+          "status": "passed",
+          "durationMs": 2031,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+          "status": "passed",
+          "durationMs": 640,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 preserves the Web Locks failure contract: absent",
+          "status": "passed",
+          "durationMs": 1012,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 preserves the Web Locks failure contract: rejected",
+          "status": "passed",
+          "durationMs": 1147,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+          "status": "passed",
+          "durationMs": 624,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 1440×900",
+          "status": "passed",
+          "durationMs": 7158,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 1440×900",
+          "status": "passed",
+          "durationMs": 4927,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 390×844",
+          "status": "passed",
+          "durationMs": 6439,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 390×844",
+          "status": "passed",
+          "durationMs": 3887,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed",
+          "durationMs": 3764,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed",
+          "durationMs": 3543,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+          "status": "passed",
+          "durationMs": 3599,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+          "status": "passed",
+          "durationMs": 4323,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+          "status": "passed",
+          "durationMs": 15875,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: missing",
+          "status": "passed",
+          "durationMs": 1530,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+          "status": "passed",
+          "durationMs": 1355,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+          "status": "passed",
+          "durationMs": 1340,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+          "status": "passed",
+          "durationMs": 3793,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+          "status": "passed",
+          "durationMs": 4070,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+          "status": "passed",
+          "durationMs": 3942,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed",
+          "durationMs": 3392,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed",
+          "durationMs": 2604,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed",
+          "durationMs": 2660,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed",
+          "durationMs": 2274,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed",
+          "durationMs": 3171,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+          "status": "passed",
+          "durationMs": 3348,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "name": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+          "status": "passed",
+          "durationMs": 2714,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "name": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 26727,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "name": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 34247,
+          "retry": 0
+        }
+      ]
+    },
+    "cachedCandidate": {
+      "checks": {
+        "node": "v22.12.0",
+        "npm": "10.9.0",
+        "install": 0,
+        "audit": 0,
+        "prodAudit": 0,
+        "tree": 0,
+        "typecheck": 0,
+        "build": 0,
+        "vitest": 0,
+        "inventory": 0,
+        "playwright": 0
+      },
+      "vitestPassed": 47,
+      "playwrightStats": {
+        "startTime": "2026-12-05T15:43:55.335Z",
+        "duration": 225961.74800000002,
+        "expected": 48,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  },
+  "independent": {
+    "historicalPath": {
+      "mode": "baseline",
+      "browser": "159.0.8154.6",
+      "cases": [
+        {
+          "cycle": 0,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakyo09_j8si3"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakyo09_j8si3",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakyo09_j8si3",
+          "composer": true
+        },
+        {
+          "cycle": 1,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakyqrd_zgi0m"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakyqrd_zgi0m",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakyqrd_zgi0m",
+          "composer": true
+        },
+        {
+          "cycle": 2,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakyt7s_vkb5j"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakyt7s_vkb5j",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakyt7s_vkb5j",
+          "composer": true
+        },
+        {
+          "cycle": 3,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakyvzo_ikn8g"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakyvzo_ikn8g",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakyvzo_ikn8g",
+          "composer": true
+        },
+        {
+          "cycle": 4,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakyyfk_77guv"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakyyfk_77guv",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakyyfk_77guv",
+          "composer": true
+        },
+        {
+          "cycle": 5,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakz16k_e2pes"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakz16k_e2pes",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakz16k_e2pes",
+          "composer": true
+        },
+        {
+          "cycle": 6,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakz3yp_j78uc"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakz3yp_j78uc",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakz3yp_j78uc",
+          "composer": true
+        },
+        {
+          "cycle": 7,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakz6gj_ptt5m"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakz6gj_ptt5m",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakz6gj_ptt5m",
+          "composer": true
+        },
+        {
+          "cycle": 8,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakz9ch_ihpw0"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakz9ch_ihpw0",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakz9ch_ihpw0",
+          "composer": true
+        },
+        {
+          "cycle": 9,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakzc3n_uv60n"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakzc3n_uv60n",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakzc3n_uv60n",
+          "composer": true
+        },
+        {
+          "cycle": 10,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakzeyx_lx60c"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakzeyx_lx60c",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakzeyx_lx60c",
+          "composer": true
+        },
+        {
+          "cycle": 11,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakzhtz_9jref"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakzhtz_9jref",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakzhtz_9jref",
+          "composer": true
+        },
+        {
+          "cycle": 12,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakzkl4_vqcw4"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakzkl4_vqcw4",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakzkl4_vqcw4",
+          "composer": true
+        },
+        {
+          "cycle": 13,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakznfi_jmg6t"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakznfi_jmg6t",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakznfi_jmg6t",
+          "composer": true
+        },
+        {
+          "cycle": 14,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakzqb6_89v7h"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakzqb6_89v7h",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakzqb6_89v7h",
+          "composer": true
+        },
+        {
+          "cycle": 15,
+          "closeClick": {
+            "target": "overlay-close-btn",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "prj_mxakzsuv_ygkpo"
+          },
+          "reopenClick": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-prj_mxakzsuv_ygkpo",
+            "trusted": true,
+            "closing": true,
+            "inert": false,
+            "active": null
+          },
+          "sameProjectAfterTransition": true,
+          "settled": "prj_mxakzsuv_ygkpo",
+          "composer": true
+        }
+      ]
+    },
+    "isolatedCausalControl": {
+      "mode": "baseline-trace-control",
+      "browser": "159.0.8154.6",
+      "cases": [
+        {
+          "firstClick": {
+            "target": "overlay-workspace",
+            "scrim": false,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "qa-201-one"
+          },
+          "secondClick": {
+            "target": "project-overlay-backdrop",
+            "scrim": true,
+            "trusted": true,
+            "closing": false,
+            "inert": false,
+            "active": "qa-201-one"
+          },
+          "activeAfterTransition": null,
+          "composerAfterTransition": false
+        }
+      ]
+    },
+    "indexedDbInputControl": {
+      "mode": "indexeddb-input-control",
+      "browser": "159.0.8154.6",
+      "cases": [
+        {
+          "legacyEnterTarget": "overlay-close-btn",
+          "pointerOpenedNotch": true,
+          "settingsActivatedByKeyboard": true,
+          "projectStayedOpenWithPointer": true
+        }
+      ]
+    },
+    "candidate": {
+      "mode": "candidate",
+      "browser": "159.0.8154.6",
+      "cases": [
+        {
+          "scenario": "reopen",
+          "width": 1440,
+          "rate": 1,
+          "target": "qa-201-one",
+          "focusOnPreviousOpener": true,
+          "delivery": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-qa-201-one",
+            "trusted": true,
+            "closing": true,
+            "inert": true,
+            "active": null
+          },
+          "settledId": "qa-201-one",
+          "passed": true
+        },
+        {
+          "scenario": "reopen",
+          "width": 1440,
+          "rate": 1,
+          "target": "qa-201-two",
+          "focusOnPreviousOpener": true,
+          "delivery": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-qa-201-two",
+            "trusted": true,
+            "closing": true,
+            "inert": true,
+            "active": null
+          },
+          "settledId": "qa-201-two",
+          "passed": true
+        },
+        {
+          "scenario": "reopen",
+          "width": 1440,
+          "rate": 4,
+          "target": "qa-201-one",
+          "focusOnPreviousOpener": true,
+          "delivery": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-qa-201-one",
+            "trusted": true,
+            "closing": true,
+            "inert": true,
+            "active": null
+          },
+          "settledId": "qa-201-one",
+          "passed": true
+        },
+        {
+          "scenario": "reopen",
+          "width": 1440,
+          "rate": 4,
+          "target": "qa-201-two",
+          "focusOnPreviousOpener": true,
+          "delivery": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-qa-201-two",
+            "trusted": true,
+            "closing": true,
+            "inert": true,
+            "active": null
+          },
+          "settledId": "qa-201-two",
+          "passed": true
+        },
+        {
+          "scenario": "focus-motion",
+          "width": 1440,
+          "notchGeometry": {
+            "width": "134px",
+            "height": "28px",
+            "borderRadius": "0px 0px 15px 15px"
+          },
+          "passed": true
+        },
+        {
+          "scenario": "reopen",
+          "width": 390,
+          "rate": 1,
+          "target": "qa-201-one",
+          "focusOnPreviousOpener": true,
+          "delivery": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-qa-201-one",
+            "trusted": true,
+            "closing": true,
+            "inert": true,
+            "active": null
+          },
+          "settledId": "qa-201-one",
+          "passed": true
+        },
+        {
+          "scenario": "reopen",
+          "width": 390,
+          "rate": 1,
+          "target": "qa-201-two",
+          "focusOnPreviousOpener": true,
+          "delivery": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-qa-201-two",
+            "trusted": true,
+            "closing": true,
+            "inert": true,
+            "active": null
+          },
+          "settledId": "qa-201-two",
+          "passed": true
+        },
+        {
+          "scenario": "reopen",
+          "width": 390,
+          "rate": 4,
+          "target": "qa-201-one",
+          "focusOnPreviousOpener": true,
+          "delivery": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-qa-201-one",
+            "trusted": true,
+            "closing": true,
+            "inert": true,
+            "active": null
+          },
+          "settledId": "qa-201-one",
+          "passed": true
+        },
+        {
+          "scenario": "reopen",
+          "width": 390,
+          "rate": 4,
+          "target": "qa-201-two",
+          "focusOnPreviousOpener": true,
+          "delivery": {
+            "target": "project-open-btn",
+            "scrim": false,
+            "card": "project-card-qa-201-two",
+            "trusted": true,
+            "closing": true,
+            "inert": true,
+            "active": null
+          },
+          "settledId": "qa-201-two",
+          "passed": true
+        },
+        {
+          "scenario": "focus-motion",
+          "width": 390,
+          "notchGeometry": {
+            "width": "134px",
+            "height": "28px",
+            "borderRadius": "0px 0px 15px 15px"
+          },
+          "passed": true
+        }
+      ]
+    },
+    "identicalGeometry": true,
+    "geometry": [
+      {
+        "width": 1440,
+        "notch": {
+          "width": "134px",
+          "height": "28px",
+          "borderRadius": "0px 0px 15px 15px",
+          "backgroundColor": "rgb(8, 9, 12)",
+          "transform": "none"
+        },
+        "window": {
+          "width": "1060px",
+          "height": "760px",
+          "borderRadius": "28px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "transform": "none"
+        },
+        "surface": {
+          "width": "1046px",
+          "height": "746px",
+          "borderRadius": "28px",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "transform": "none"
+        }
+      },
+      {
+        "width": 390,
+        "notch": {
+          "width": "134px",
+          "height": "28px",
+          "borderRadius": "0px 0px 15px 15px",
+          "backgroundColor": "rgb(8, 9, 12)",
+          "transform": "none"
+        },
+        "window": {
+          "width": "374px",
+          "height": "790px",
+          "borderRadius": "28px",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "transform": "none"
+        },
+        "surface": {
+          "width": "360px",
+          "height": "776px",
+          "borderRadius": "28px",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "transform": "none"
+        }
+      }
+    ]
+  },
+  "developerTraces": {
+    "beforeSha256": "c7dcc9b37e56a2a2b3bd483e20a03d26e230af445a23192fff92584323c9d9ac",
+    "afterSha256": "bdb8df387913577cc8e96e02b8206a7d0b0034e0cfa68cc5cc7d3661044e28d8",
+    "baselineFailure": {
+      "cycle": 1,
+      "before": {
+        "activeId": "prj_mxajut75_1068z",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "overlay-close-btn"
+      },
+      "closeClick": {
+        "target": "overlay-workspace",
+        "className": "overlay-workspace",
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxajut75_1068z"
+      },
+      "afterClose": {
+        "activeId": "prj_mxajut75_1068z",
+        "layer": "project-overlay-layer ",
+        "hasComposer": true,
+        "focus": "DIV"
+      },
+      "intended": {
+        "card": "project-card-prj_mxajut75_1068z",
+        "hit": "project-overlay-backdrop",
+        "hitClass": "project-overlay-scrim"
+      },
+      "delivered": {
+        "target": "project-overlay-backdrop",
+        "className": "project-overlay-scrim",
+        "trusted": true,
+        "closing": "project-overlay-layer ",
+        "activeId": "prj_mxajut75_1068z"
+      },
+      "immediately": {
+        "activeId": null,
+        "layer": null,
+        "hasComposer": false,
+        "focus": "BODY"
+      },
+      "settled": {
+        "activeId": null,
+        "layer": null,
+        "hasComposer": false,
+        "focus": "BODY"
+      }
+    }
+  }
+}

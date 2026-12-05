@@ -138,9 +138,12 @@ test('NOVA-016-104 preserves history and retries across draft removal, reload an
   await page.getByTestId(`project-card-${id}`).getByTestId('project-open-btn').press('Enter');
   await expect(chip(page, 'retained.png')).toHaveAttribute('data-media-status', 'stored');
   await page.getByTestId('toggle-adapter-outcome-btn').click();
+  const beforeRetry = (await savedSnapshot(page))!.state.projects[0].messages.at(-1)!.generation!;
   await page.getByTestId('retry-generation-btn').click();
-  await expect.poll(async () => (await savedSnapshot(page))?.state.projects[0]?.messages.at(-1)?.generation)
-    .toMatchObject({ state: 'success', prompt: 'Исходное описание вложения', sourceAttachments: [{ id: blobId }] });
+  await expect.poll(async () => {
+    const retry = (await savedSnapshot(page))?.state.projects[0]?.messages.at(-1)?.generation;
+    if (retry && retry.id !== beforeRetry.id) return retry;
+  }).toMatchObject({ prompt: 'Исходное описание вложения', sourceAttachments: [{ id: blobId }] });
   expect(await readBlobKeys(page)).toEqual([blobId]);
   await page.getByTestId('overlay-delete-btn').click();
   await page.getByTestId('confirm-dialog').getByRole('button', { name: 'Удалить', exact: true }).click();

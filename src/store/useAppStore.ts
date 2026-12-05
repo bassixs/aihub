@@ -16,7 +16,7 @@ import {
 } from '../types/project';
 import { DEFAULT_MODEL_ID, resolveModel } from '../data/models';
 import { runMockGeneration, type RunMockGenerationParams } from '../services/mockGenerationAdapter';
-import { collectMediaIds, trackLiveMedia } from '../services/mediaRetention';
+import { collectMediaIds, discardUnreferencedMedia, trackLiveMedia } from '../services/mediaRetention';
 import { getSpatialRect, SpatialRect } from '../utils/spatialRegistry';
 import { createProjectPersistence } from './projectPersistence';
 
@@ -350,7 +350,12 @@ export function createAppStore(browserLifecycle = false) {
         setStepDelayMs: stepDelayMs => set({ stepDelayMs }),
         dismissStorageWarning: () => setStorageWarning(null),
         loadProjects,
-        setComposerAttachments: composerAttachments => set({ composerAttachments }),
+        setComposerAttachments: composerAttachments => {
+          const retained = new Set(composerAttachments.map(item => item.id));
+          const removed = get().composerAttachments.filter(item => item.hasBlob && !retained.has(item.id));
+          set({ composerAttachments });
+          void discardUnreferencedMedia(removed.map(item => item.id));
+        },
 
         setProjectDraft: (projectId, draft) =>
           set(state => ({

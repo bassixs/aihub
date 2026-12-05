@@ -1,5 +1,6 @@
 import { deleteMediaBlobs, forgetMediaFallback, listMediaIds } from './mediaStorage';
 import type { Project, ProjectDraft } from '../types/project';
+import { readSnapshot, storageKey } from '../store/snapshotDatabase';
 
 const mediaLock = (id: string) => `aihub-media:${id}`;
 const pins = new Map<string, { count: number; ready: Promise<void>; release: () => void }>();
@@ -74,4 +75,16 @@ export async function collectUnusedMedia(savedIds: Set<string>, candidates?: str
   await Promise.all(ids.filter(id => !savedIds.has(id) && !pins.has(id)).map(id =>
     navigator.locks.request(mediaLock(id), { ifAvailable: true }, lock => lock ? deleteMediaBlobs([id]) : undefined)
   ));
+}
+
+export async function discardUnreferencedMedia(ids: string[]) {
+  if (ids.length === 0 || !navigator.locks || typeof indexedDB === 'undefined') return;
+  try {
+    await navigator.locks.request(storageKey, { ifAvailable: true }, async lock => {
+      if (!lock) return;
+      const { state } = await readSnapshot();
+      const saved = new Set(state.projects.flatMap(project => collectMediaIds(project, state.draftsByProjectId[project.id])));
+      await collectUnusedMedia(saved, ids);
+    });
+  } catch { /* The existing maintenance pass retries on a later opportunity. */ }
 }

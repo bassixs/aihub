@@ -1,0 +1,937 @@
+{
+  "task": "NOVA-016-104",
+  "date": "2026-12-05",
+  "base": "25c8871fe40c48b0202c160bc1438d32fd622d54",
+  "candidate": "fafa4bea5187112c98698b64090ed40d48bc28b1",
+  "developerHandoff": "216b4bd91b2aaf05b096a68c69efdbe34cd26ea3",
+  "verdict": "PASS",
+  "criteria": {
+    "blobLifecycle": "PASS",
+    "preWriteValidation": "PASS",
+    "availabilityAndMemory": "PASS",
+    "regressionCoverage": "PASS"
+  },
+  "environment": {
+    "os": "Windows",
+    "node": "v24.22.3",
+    "playwright": "Version 1.65.2",
+    "browser": "Playwright Chromium revision 1255, headless",
+    "workers": 1,
+    "retries": 0,
+    "lockfileBlob": "893a421a0bf2d875d87daf3b357094bd0b967ce1"
+  },
+  "checks": {
+    "exit": {
+      "typecheck": 0,
+      "build": 0,
+      "vitest": 0
+    },
+    "vitestFiles": 7,
+    "vitestPassed": 47,
+    "stockModelCases": 4,
+    "stockStorageCases": 31,
+    "stockStorage101Cases": 6,
+    "stockTopNotchCases": 1
+  },
+  "browserRuns": {
+    "base-full": {
+      "exit": 0,
+      "passed": 37,
+      "failed": 0,
+      "cases": [
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+          "status": "passed",
+          "durationMs": 2755,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 import request success followed by abort leaves the migration retryable",
+          "status": "passed",
+          "durationMs": 662,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+          "status": "passed",
+          "durationMs": 1024,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+          "status": "passed",
+          "durationMs": 1004,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 1741,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+          "status": "passed",
+          "durationMs": 1818,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+          "status": "passed",
+          "durationMs": 523,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 1537,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+          "status": "passed",
+          "durationMs": 1720,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+          "status": "passed",
+          "durationMs": 621,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 preserves the Web Locks failure contract: absent",
+          "status": "passed",
+          "durationMs": 871,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 preserves the Web Locks failure contract: rejected",
+          "status": "passed",
+          "durationMs": 876,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+          "status": "passed",
+          "durationMs": 633,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 1440×900",
+          "status": "passed",
+          "durationMs": 6650,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 1440×900",
+          "status": "passed",
+          "durationMs": 4278,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 390×844",
+          "status": "passed",
+          "durationMs": 5938,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 390×844",
+          "status": "passed",
+          "durationMs": 3294,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed",
+          "durationMs": 3378,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed",
+          "durationMs": 3115,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+          "status": "passed",
+          "durationMs": 5250,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+          "status": "passed",
+          "durationMs": 2635,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+          "status": "passed",
+          "durationMs": 16252,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: missing",
+          "status": "passed",
+          "durationMs": 1366,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+          "status": "passed",
+          "durationMs": 1102,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+          "status": "passed",
+          "durationMs": 1107,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+          "status": "passed",
+          "durationMs": 3317,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+          "status": "passed",
+          "durationMs": 3847,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+          "status": "passed",
+          "durationMs": 5756,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed",
+          "durationMs": 2199,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed",
+          "durationMs": 2222,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed",
+          "durationMs": 1985,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed",
+          "durationMs": 2081,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed",
+          "durationMs": 2833,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+          "status": "passed",
+          "durationMs": 2191,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+          "status": "passed",
+          "durationMs": 2413,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "title": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 25034,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "title": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 42547,
+          "retry": 0
+        }
+      ]
+    },
+    "candidate-full": {
+      "exit": 0,
+      "passed": 41,
+      "failed": 0,
+      "cases": [
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "title": "NOVA-016-104 removes home attachments and releases Object URLs on repeated cycles",
+          "status": "passed",
+          "durationMs": 4172,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "title": "NOVA-016-104 validates MIME, empty files, per-file size and aggregate limits before writing",
+          "status": "passed",
+          "durationMs": 3607,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "title": "NOVA-016-104 preserves history and retries across draft removal, reload and project deletion",
+          "status": "passed",
+          "durationMs": 7417,
+          "retry": 0
+        },
+        {
+          "spec": "attachment-lifecycle.spec.ts",
+          "title": "NOVA-016-104 distinguishes temporary previews from durable files and marks a missing saved Blob",
+          "status": "passed",
+          "durationMs": 3881,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+          "status": "passed",
+          "durationMs": 2237,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 import request success followed by abort leaves the migration retryable",
+          "status": "passed",
+          "durationMs": 604,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+          "status": "passed",
+          "durationMs": 1037,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+          "status": "passed",
+          "durationMs": 917,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 1890,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+          "status": "passed",
+          "durationMs": 1644,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+          "status": "passed",
+          "durationMs": 478,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 1448,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+          "status": "passed",
+          "durationMs": 1426,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+          "status": "passed",
+          "durationMs": 442,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 preserves the Web Locks failure contract: absent",
+          "status": "passed",
+          "durationMs": 795,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 preserves the Web Locks failure contract: rejected",
+          "status": "passed",
+          "durationMs": 950,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+          "status": "passed",
+          "durationMs": 469,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 1440×900",
+          "status": "passed",
+          "durationMs": 5969,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 1440×900",
+          "status": "passed",
+          "durationMs": 3864,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 390×844",
+          "status": "passed",
+          "durationMs": 5583,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 390×844",
+          "status": "passed",
+          "durationMs": 3554,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed",
+          "durationMs": 3415,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed",
+          "durationMs": 3098,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+          "status": "passed",
+          "durationMs": 2755,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+          "status": "passed",
+          "durationMs": 2157,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+          "status": "passed",
+          "durationMs": 15945,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: missing",
+          "status": "passed",
+          "durationMs": 1108,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+          "status": "passed",
+          "durationMs": 1181,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+          "status": "passed",
+          "durationMs": 1363,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+          "status": "passed",
+          "durationMs": 3328,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+          "status": "passed",
+          "durationMs": 4314,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+          "status": "passed",
+          "durationMs": 3557,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed",
+          "durationMs": 2425,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed",
+          "durationMs": 2410,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed",
+          "durationMs": 2265,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed",
+          "durationMs": 2313,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed",
+          "durationMs": 3787,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+          "status": "passed",
+          "durationMs": 3568,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+          "status": "passed",
+          "durationMs": 3189,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "title": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 24184,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "title": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 38462,
+          "retry": 0
+        }
+      ]
+    },
+    "base-probe": {
+      "exit": 0,
+      "passed": 6,
+      "failed": 0,
+      "cases": [
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 1440",
+          "status": "passed",
+          "durationMs": 9489,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 1440,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 547,
+              "processing: Тестовый адаптер: построение композиции…": 939,
+              "processing: Тестовый адаптер: световая проработка…": 1391,
+              "processing: Тестовый адаптер: подготовка превью…": 1833,
+              "success: Готово (тестовый адаптер)": 2275
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 1440",
+          "status": "passed",
+          "durationMs": 9303,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 1440,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 440,
+              "processing: Тестовый адаптер: построение композиции…": 829,
+              "processing: Тестовый адаптер: световая проработка…": 1301,
+              "processing: Тестовый адаптер: подготовка превью…": 1742,
+              "success: Готово (тестовый адаптер)": 2185
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 1440",
+          "status": "passed",
+          "durationMs": 9263,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 1440,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 520,
+              "processing: Тестовый адаптер: построение композиции…": 918,
+              "processing: Тестовый адаптер: световая проработка…": 1360,
+              "processing: Тестовый адаптер: подготовка превью…": 1799,
+              "success: Готово (тестовый адаптер)": 2250
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 390",
+          "status": "passed",
+          "durationMs": 8389,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 390,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 193,
+              "processing: Тестовый адаптер: построение композиции…": 727,
+              "processing: Тестовый адаптер: световая проработка…": 1166,
+              "processing: Тестовый адаптер: подготовка превью…": 1616,
+              "success: Готово (тестовый адаптер)": 2062
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 390",
+          "status": "passed",
+          "durationMs": 8172,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 390,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 171,
+              "processing: Тестовый адаптер: построение композиции…": 699,
+              "processing: Тестовый адаптер: световая проработка…": 1145,
+              "processing: Тестовый адаптер: подготовка превью…": 1582,
+              "success: Готово (тестовый адаптер)": 2044
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 390",
+          "status": "passed",
+          "durationMs": 8139,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 390,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 198,
+              "processing: Тестовый адаптер: построение композиции…": 704,
+              "processing: Тестовый адаптер: световая проработка…": 1140,
+              "processing: Тестовый адаптер: подготовка превью…": 1576,
+              "success: Готово (тестовый адаптер)": 2031
+            },
+            "events": []
+          }
+        }
+      ]
+    },
+    "candidate-probe": {
+      "exit": 0,
+      "passed": 6,
+      "failed": 0,
+      "cases": [
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 1440",
+          "status": "passed",
+          "durationMs": 9711,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 1440,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 575,
+              "processing: Тестовый адаптер: построение композиции…": 971,
+              "processing: Тестовый адаптер: световая проработка…": 1423,
+              "processing: Тестовый адаптер: подготовка превью…": 1855,
+              "success: Готово (тестовый адаптер)": 2306
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 1440",
+          "status": "passed",
+          "durationMs": 9093,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 1440,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 454,
+              "processing: Тестовый адаптер: построение композиции…": 852,
+              "processing: Тестовый адаптер: световая проработка…": 1309,
+              "processing: Тестовый адаптер: подготовка превью…": 1755,
+              "success: Готово (тестовый адаптер)": 2221
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 1440",
+          "status": "passed",
+          "durationMs": 9301,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 1440,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 494,
+              "processing: Тестовый адаптер: построение композиции…": 902,
+              "processing: Тестовый адаптер: световая проработка…": 1345,
+              "processing: Тестовый адаптер: подготовка превью…": 1789,
+              "success: Готово (тестовый адаптер)": 2236
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 390",
+          "status": "passed",
+          "durationMs": 8221,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 390,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 195,
+              "processing: Тестовый адаптер: построение композиции…": 720,
+              "processing: Тестовый адаптер: световая проработка…": 1162,
+              "processing: Тестовый адаптер: подготовка превью…": 1608,
+              "success: Готово (тестовый адаптер)": 2057
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 390",
+          "status": "passed",
+          "durationMs": 8281,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 390,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 174,
+              "processing: Тестовый адаптер: построение композиции…": 699,
+              "processing: Тестовый адаптер: световая проработка…": 1142,
+              "processing: Тестовый адаптер: подготовка превью…": 1576,
+              "success: Готово (тестовый адаптер)": 2034
+            },
+            "events": []
+          }
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "retry terminal state with original Blob at 390",
+          "status": "passed",
+          "durationMs": 8007,
+          "retry": 0,
+          "retryObservation": {
+            "kind": "retry",
+            "viewport": 390,
+            "terminalWithin12s": true,
+            "states": {
+              "processing: Тестовый адаптер: анализ замысла…": 183,
+              "processing: Тестовый адаптер: построение композиции…": 693,
+              "processing: Тестовый адаптер: световая проработка…": 1138,
+              "processing: Тестовый адаптер: подготовка превью…": 1584,
+              "success: Готово (тестовый адаптер)": 2045
+            },
+            "events": []
+          }
+        }
+      ]
+    },
+    "candidate-lifecycle": {
+      "exit": 0,
+      "passed": 4,
+      "failed": 0,
+      "cases": [
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "mixed limits and overlapping selections do not issue rejected Blob puts",
+          "status": "passed",
+          "durationMs": 1648,
+          "retry": 0
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "a committed upload interrupted by tab close is collected by another real tab",
+          "status": "passed",
+          "durationMs": 16383,
+          "retry": 0
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "Blob transaction abort after request success preserves the durable draft and releases the temporary preview",
+          "status": "passed",
+          "durationMs": 3895,
+          "retry": 0
+        },
+        {
+          "spec": "nova-016-104-independent.spec.ts",
+          "title": "temporary budget is shared by the draft and home and is restored after removal",
+          "status": "passed",
+          "durationMs": 4111,
+          "retry": 0
+        }
+      ]
+    },
+    "candidate-original": {
+      "exit": 0,
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        {
+          "spec": "nova-016-104-original-assertion.spec.ts",
+          "title": "NOVA-016-104 preserves history and retries across draft removal, reload and project deletion",
+          "status": "passed",
+          "durationMs": 9598,
+          "retry": 0
+        },
+        {
+          "spec": "nova-016-104-original-assertion.spec.ts",
+          "title": "NOVA-016-104 preserves history and retries across draft removal, reload and project deletion",
+          "status": "passed",
+          "durationMs": 8693,
+          "retry": 0
+        },
+        {
+          "spec": "nova-016-104-original-assertion.spec.ts",
+          "title": "NOVA-016-104 preserves history and retries across draft removal, reload and project deletion",
+          "status": "passed",
+          "durationMs": 8792,
+          "retry": 0
+        }
+      ]
+    },
+    "base-control": {
+      "exit": 1,
+      "passed": 0,
+      "failed": 1,
+      "cases": [
+        {
+          "spec": "nova-016-104-author-control.spec.ts",
+          "title": "NOVA-016-104 validates MIME, empty files, per-file size and aggregate limits before writing",
+          "status": "failed",
+          "durationMs": 5839,
+          "retry": 0
+        }
+      ]
+    }
+  },
+  "expectedBaseControlFailure": "No MIME rejection notice at home-attachment-notice",
+  "reportedTimeouts": {
+    "reportedAt": "7f9fcf718dae19461aa0f3ff306ff98c0ba23518",
+    "reproduced": false,
+    "rootCause": "undetermined",
+    "originalAssertionOnCandidatePassed": 3,
+    "strictIndependentCasesPerRevision": 6
+  }
+}

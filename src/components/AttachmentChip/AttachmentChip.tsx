@@ -12,7 +12,10 @@ interface AttachmentChipProps {
 }
 
 export const AttachmentChip: React.FC<AttachmentChipProps> = ({ attachment, onRemove }) => {
-  const previewUrl = useMediaPreviewUrl(attachment);
+  const { url: previewUrl, status } = useMediaPreviewUrl(attachment);
+  const availability = status === 'temporary' ? 'Только в этой вкладке'
+    : status === 'missing' ? 'Файл отсутствует'
+    : status === 'unavailable' ? 'Файл недоступен' : null;
   const reducedMotion = useAppStore(s => s.reducedMotion);
 
   return (
@@ -20,6 +23,7 @@ export const AttachmentChip: React.FC<AttachmentChipProps> = ({ attachment, onRe
       layout={!reducedMotion}
       className="attachment-chip"
       data-testid={`attachment-chip-${attachment.id}`}
+      data-media-status={status}
       initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88, y: 4 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.86 }}
@@ -41,6 +45,7 @@ export const AttachmentChip: React.FC<AttachmentChipProps> = ({ attachment, onRe
       <span className="attachment-name" title={attachment.name}>
         {attachment.name}
       </span>
+      {availability && <small>{availability}</small>}
       {onRemove && (
         <motion.button
           type="button"

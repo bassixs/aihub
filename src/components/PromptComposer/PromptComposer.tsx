@@ -45,6 +45,7 @@ export const PromptComposer: React.FC = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState<string>('');
   const [creationError, setCreationError] = useState('');
+  const [attachmentNotice, setAttachmentNotice] = useState('');
   const [isListening, setIsListening] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -84,10 +85,10 @@ export const PromptComposer: React.FC = () => {
 
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
-    await filesToAttachments(fileList, next => {
-      const current = useAppStore.getState().composerAttachments;
-      setAttachments([...current, ...next].slice(0, 8));
-    });
+    const current = () => useAppStore.getState().composerAttachments;
+    setAttachmentNotice(await filesToAttachments(fileList, 'home', current, next => {
+      setAttachments([...current(), ...next]);
+    }));
   };
 
   const submitProject = (params: Parameters<typeof createProject>[0]) => {
@@ -100,6 +101,7 @@ export const PromptComposer: React.FC = () => {
     setAttachments([]);
     setVoiceStatus('');
     setCreationError('');
+    setAttachmentNotice('');
   };
 
   const handleSubmit = (e?: React.FormEvent) => {
@@ -269,7 +271,10 @@ export const PromptComposer: React.FC = () => {
                         <AttachmentChip
                           key={att.id}
                           attachment={att}
-                          onRemove={() => setAttachments(attachments.filter(x => x.id !== att.id))}
+                          onRemove={() => {
+                            setAttachments(useAppStore.getState().composerAttachments.filter(x => x.id !== att.id));
+                            setAttachmentNotice('');
+                          }}
                         />
                       ))}
                     </AnimatePresence>
@@ -343,17 +348,17 @@ export const PromptComposer: React.FC = () => {
         </motion.div>
 
         <AnimatePresence>
-          {(creationError || voiceStatus) && (
+          {(creationError || attachmentNotice || voiceStatus) && (
             <motion.div
               className="voice-status-banner"
               role={creationError ? 'alert' : 'status'}
-              data-testid={creationError ? 'home-creation-error' : 'voice-status'}
+              data-testid={creationError ? 'home-creation-error' : attachmentNotice ? 'home-attachment-notice' : 'voice-status'}
               initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={macTransition(reducedMotion, { duration: 0.2, ease: MAC_EASE })}
             >
-              {creationError || voiceStatus}
+              {creationError || attachmentNotice || voiceStatus}
             </motion.div>
           )}
         </AnimatePresence>

@@ -275,7 +275,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 
         // A separate persisted setting triggers the next save without re-entering either edit.
         await page.evaluate(() => Reflect.get(window, 'resumeSnapshotWrite')());
-        await page.getByTestId('top-notch-trigger').press('Enter');
+        // The active project traps keyboard focus, but the notch remains available to the pointer.
+        await page.getByTestId('top-notch-trigger').click();
         await page.getByTestId('notch-tab-settings').press('Enter');
         await page.getByTestId('glow-variant-soft').press('Enter');
         await expect.poll(() => counters(page)).toEqual({ attempts: 3, requestsSucceeded: 1, committed: 1, aborted: 2 });

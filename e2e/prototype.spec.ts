@@ -198,12 +198,18 @@ test('Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 re
   await expect(page.getByTestId('project-overlay')).toBeVisible();
   await expect(page.getByTestId('overlay-prompt-input')).toHaveValue('');
 
-  // Быстрое прерывание открытия/закрытия окна и нотча не оставляет зависших элементов (Stage 01.3)
-  await page.getByTestId('overlay-close-btn').click({ force: true });
-  await page.waitForTimeout(160);
-  await page.getByTestId('project-open-btn').first().click({ force: true });
-  await expect(page.getByTestId('project-overlay')).toBeVisible();
-  await page.waitForTimeout(620);
+  // Прерываем реальный выход окна и проверяем именно заново открытый проект.
+  const projectWindow = page.locator('.project-overlay-motion');
+  const reopenedId = await projectWindow.getAttribute('data-project-id');
+  expect(reopenedId).toBeTruthy();
+  await page.getByTestId('overlay-close-btn').click();
+  const layer = page.getByTestId('project-overlay-backdrop');
+  await expect(layer).toHaveClass(/project-overlay-layer--closing/);
+  await page.getByTestId(`project-card-${reopenedId}`).getByTestId('project-open-btn').click();
+  await expect(layer).not.toHaveClass(/project-overlay-layer--closing/);
+  await expect(projectWindow).not.toHaveClass(/project-overlay-motion--animating/);
+  await expect(projectWindow).toHaveAttribute('data-project-id', reopenedId!);
+  await expect(page.getByTestId('overlay-prompt-input')).toBeEditable();
 
   // Запускаем генерацию и перезагружаем страницу во время processing -> V2-001
   await page.getByTestId('overlay-prompt-input').fill('Проверка прерывания при F5');

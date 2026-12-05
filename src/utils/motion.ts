@@ -1,4 +1,25 @@
+import { useSyncExternalStore } from 'react';
 import type { Transition } from 'motion/react';
+import { useAppStore } from '../store/useAppStore';
+
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
+function subscribeToMotionPreference(update: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
+}
+
+function systemReducesMotion() {
+  return window.matchMedia(reducedMotionQuery).matches;
+}
+
+// «Минимум» always reduces motion. «Обычно» follows the operating system.
+export function useReducedDialogMotion() {
+  const minimum = useAppStore(state => state.reducedMotion);
+  const system = useSyncExternalStore(subscribeToMotionPreference, systemReducesMotion, () => false);
+  return minimum || system;
+}
 
 /**
  * Пространственная система motion-токенов (Stage 01.3 — Spatial Motion).

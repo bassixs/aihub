@@ -1,0 +1,1438 @@
+{
+  "task": "NOVA-016-501",
+  "date": "2026-12-05",
+  "base": "25c8871fe40c48b0202c160bc1438d32fd622d54",
+  "candidate": "8f60b945c257286cc9b03b1b7aea7a8cf72929f6",
+  "checks": {
+    "base": {
+      "node": "v22.12.0",
+      "npm": "10.9.0",
+      "install": 0,
+      "audit": 1,
+      "prodAudit": 0,
+      "tree": 0,
+      "typecheck": 0,
+      "build": 0,
+      "vitest": 0,
+      "inventory": 0,
+      "playwright": 0
+    },
+    "candidate": {
+      "node": "v22.12.0",
+      "npm": "10.9.0",
+      "install": 0,
+      "audit": 0,
+      "prodAudit": 0,
+      "tree": 0,
+      "typecheck": 0,
+      "build": 0,
+      "vitest": 0,
+      "inventory": 0,
+      "playwright": 0
+    }
+  },
+  "browser": "159.0.8154.6",
+  "directVitest": {
+    "before": "3.2.7",
+    "after": "4.1.12"
+  },
+  "productionPackages": [
+    {
+      "name": "@types/react",
+      "version": "19.3.3"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.4"
+    },
+    {
+      "name": "framer-motion",
+      "version": "12.43.0"
+    },
+    {
+      "name": "lucide-react",
+      "version": "0.511.0"
+    },
+    {
+      "name": "motion",
+      "version": "12.43.0"
+    },
+    {
+      "name": "motion-dom",
+      "version": "12.43.0"
+    },
+    {
+      "name": "motion-utils",
+      "version": "12.39.0"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0"
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1"
+    },
+    {
+      "name": "zustand",
+      "version": "5.1.0"
+    }
+  ],
+  "immutable": {
+    "src": "c231ab72415b5ef41ef82e5c3226a7e2d8a93502",
+    "e2e": "1f7618b7836bfa396e2743344f123a626e139dc0",
+    "public": "612d1f39d8c6c53acf1de9602d2ac54a6183a5e1",
+    "index.html": "6d97006f74298c71840e4c9a1eaf4326ae4adcf5",
+    "vite.config.ts": "5f49280e7af196c420e2e159601ff02ea83db183",
+    "vitest.config.ts": "e5de841cbb3290b5f89d3814635e06c85634c3af",
+    "tsconfig.json": "c4eab10f4927c489aef70de3e8b00c210e9cbbd6"
+  },
+  "lockChanges": [
+    {
+      "package": "@standard-schema/spec",
+      "before": null,
+      "after": "1.1.0"
+    },
+    {
+      "package": "@vitest/expect",
+      "before": "3.2.7",
+      "after": "4.1.12"
+    },
+    {
+      "package": "@vitest/mocker",
+      "before": "3.2.7",
+      "after": "4.1.12"
+    },
+    {
+      "package": "@vitest/pretty-format",
+      "before": "3.2.7",
+      "after": "4.1.12"
+    },
+    {
+      "package": "@vitest/runner",
+      "before": "3.2.7",
+      "after": "4.1.12"
+    },
+    {
+      "package": "@vitest/snapshot",
+      "before": "3.2.7",
+      "after": "4.1.12"
+    },
+    {
+      "package": "@vitest/spy",
+      "before": "3.2.7",
+      "after": "4.1.12"
+    },
+    {
+      "package": "@vitest/utils",
+      "before": "3.2.7",
+      "after": "4.1.12"
+    },
+    {
+      "package": "cac",
+      "before": "6.7.14",
+      "after": null
+    },
+    {
+      "package": "chai",
+      "before": "5.3.3",
+      "after": "6.3.0"
+    },
+    {
+      "package": "check-error",
+      "before": "2.1.3",
+      "after": null
+    },
+    {
+      "package": "deep-eql",
+      "before": "5.0.2",
+      "after": null
+    },
+    {
+      "package": "es-module-lexer",
+      "before": "1.7.0",
+      "after": "2.3.2"
+    },
+    {
+      "package": "loupe",
+      "before": "3.2.1",
+      "after": null
+    },
+    {
+      "package": "obug",
+      "before": null,
+      "after": "2.2.1"
+    },
+    {
+      "package": "pathval",
+      "before": "2.0.1",
+      "after": null
+    },
+    {
+      "package": "std-env",
+      "before": "3.10.0",
+      "after": "4.3.0"
+    },
+    {
+      "package": "strip-literal",
+      "before": "3.1.0",
+      "after": null
+    },
+    {
+      "package": "strip-literal/node_modules/js-tokens",
+      "before": "9.0.1",
+      "after": null
+    },
+    {
+      "package": "tinyexec",
+      "before": "0.3.2",
+      "after": "1.4.0"
+    },
+    {
+      "package": "tinypool",
+      "before": "1.1.1",
+      "after": null
+    },
+    {
+      "package": "tinyrainbow",
+      "before": "2.0.0",
+      "after": "3.2.0"
+    },
+    {
+      "package": "tinyspy",
+      "before": "4.0.6",
+      "after": null
+    },
+    {
+      "package": "vite-node",
+      "before": "3.2.4",
+      "after": null
+    },
+    {
+      "package": "vitest",
+      "before": "3.2.7",
+      "after": "4.1.12"
+    }
+  ],
+  "distSha256": {
+    "assets/favicon.svg": "43c855079fcf90db5afa839d038805fbf3151a387eabc61ff4d6f0e0b737c4c7",
+    "assets/gallery/fuji-pagoda.webp": "5832bd519127658a31589b5900fc8042a79a8419e7ec43c9a484e65fde2e2061",
+    "assets/gallery/sakura-lake.webp": "eeb6df9f812ccba9f88c1d46e6323ffac92175c6f67e94b02ae3675daae366d8",
+    "assets/gallery/y2k-girl.webp": "c6a5dfab3e1ff1a9e02652dee76295718be484b91967b6ae371d7921ba133698",
+    "assets/gallery/y2k-mustang.webp": "e2d1df03058d44f446866e0b88e7aea244f52505361b1e828b60575db5fe5b9d",
+    "assets/icons/crystal.svg": "79517f071a725c3ab6e564a03a76d274bd0130db2dcfd26bf286b7bae58d64e0",
+    "assets/icons/folder.svg": "3e408f285696f1d78e935b79bffe483518cc2a8876a879890fcdc498e8e2a74b",
+    "assets/icons/globe.svg": "abe62b43a8a70a866c46e1cc3fa61191f12ac5be9f6480ab36d8bd0ad77727df",
+    "assets/icons/info.svg": "23785bdb5586bfb94a1d595078b7a92b5a32f0e5f8e4b0dccae31563c014ab80",
+    "assets/icons/search.svg": "3ec5736a23a06005fd9d1b4d5c3722542052f390108ef14f8550ceb213482bbb",
+    "assets/icons/upload-device.svg": "b9c477a97f8940f34eb496b4eb42311d424a59663c475c1ffab1dc3a22608916",
+    "assets/icons/upload-library.svg": "740c64cdee81c54bc6cb1841254d7947f6cd460161fee83009706b238f575a66",
+    "assets/index-CJHez9p7.css": "620f1eab84a7d5ab4313fb280ad0e821404262ecaf16a05777b4e8fe18e8297e",
+    "assets/index-D_kBuXMM.js": "8a9e239021d0f915cd037b3c80027b04efb13abfc96da051a290fba2f07b7999",
+    "assets/model-icons/bytedance.svg": "f7ae0a574bd2e28b17258e6e65061c564f764d807cba65d6d1013f50cbfdd7f5",
+    "assets/model-icons/claude.svg": "365a70a7eb3956d9b9a96086058ebe04e1dbd8e291a756ad964e8a283fbd6d38",
+    "assets/model-icons/elevenlabs.svg": "152a4a89fd5228924b6ccc91a72675966df35e3b69d1cf93a67b6866cf846584",
+    "assets/model-icons/flux.svg": "c7d557466f39a895b1cd0d233a64c092ef61ba052160af7db20af37464a9138a",
+    "assets/model-icons/gemini.svg": "87d5b3c4be75a66f54c1936482a263df68185545b741129badd1b7c2449c18d3",
+    "assets/model-icons/google.svg": "c4bb45d362cb0a98b33b1f2fb424db2a5cd95a90e1043ae4e387de81a5e64951",
+    "assets/model-icons/grok.svg": "9175fc90c22655160231976c849f25a03b888d7cc0e04c5f1b987b659bb07c95",
+    "assets/model-icons/happyhorse.svg": "17f1181512a9ccd963696b99787100dae9540abbe92afadcb3efebc685a45a81",
+    "assets/model-icons/kling.svg": "9af7c7182a2b784259618f0d5243c433e52cbc6b4de10a8f7c5a9126dc1f24d0",
+    "assets/model-icons/midjourney.svg": "e09640ccbf6f643b4624e540f198cd704a6bf3d75dc43b0938628caf4e98c30b",
+    "assets/model-icons/minimax.svg": "bb96e2005081494716de6af5fd030701ae551ee68393ad61b325c07325607848",
+    "assets/model-icons/nanobanana.svg": "e861e5f0923dfb324ff420860fba461d5a2b681a6a7dc6b10e5ec9c773aa6a12",
+    "assets/model-icons/openai.svg": "a595df6b423920c67a7f8f73c063e4bfb72d415948097b6cac063a2366bb5186",
+    "assets/model-icons/qwen.svg": "dcb3ba2f2b55ccbacbade0ca0bf98921fbaf8a07848972974b4a9bf8077376cf",
+    "assets/model-icons/recraft.svg": "ccb97a588aebf55a78bbc6ef6416cb0d9c5862a180dfada2713e0b6fc3245d08",
+    "assets/model-icons/sora.svg": "460932aa52f25ecf16fcb58c2e1cf247e0a67372c065946516b401598ffc0a87",
+    "assets/model-icons/suno.svg": "591debb0ed912ff6cb89fc66a05f58e3291eb383c691c9dbf717927559d4eafc",
+    "assets/model-icons/topazlabs.svg": "f02f3efa2649aafb29fe153bdef7091ba78a88218b3e64c4957a045beffda2eb",
+    "assets/node-icons/assets.svg": "0665436664de4ab14dcc325919f238abdef08559095e7f4bffdb116347889602",
+    "assets/node-icons/folder.svg": "05f06b67a510ada4fe8d3c799f112a7572b1071e0fe9646a3c6407358a2c20f2",
+    "assets/node-icons/image.svg": "77d96d55ef68db1a44197416e208a62d7d46de8af6ec2a90f508fad6365c2fc8",
+    "assets/node-icons/llm.svg": "f8ec0d4a7f25538b4c02f382d70a12a435732d0b03444d70f2390a8ae7957aca",
+    "assets/node-icons/prompt.svg": "6e15037ce822a7348e7c41543368346f225d1f79f07de9abadf57c4612d88782",
+    "assets/node-icons/upload.svg": "4250ad06c9cb2932f525a53acafc6a963198049ae8c607fcdbca23cfefc82d2e",
+    "assets/node-icons/video.svg": "183697b53bfa81e7f63c1a9da01de22c2d3f2949a28e26411a63642216a8cd81",
+    "assets/node-icons/voice.svg": "a508085bda0f88fdf3a821b8036a6e6af903a00cfef39c19fd1cf6ab4c300621",
+    "index.html": "d98115ce1979bdaeeeaf95b4d7ca1da47d130f158d75d816f440daead638af51"
+  },
+  "audits": {
+    "base": {
+      "all": {
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 1,
+            "high": 0,
+            "critical": 2,
+            "total": 3
+          },
+          "dependencies": {
+            "prod": 13,
+            "dev": 211,
+            "optional": 53,
+            "peer": 8,
+            "peerOptional": 0,
+            "total": 223
+          }
+        },
+        "packages": [
+          {
+            "name": "@vitest/mocker",
+            "severity": "moderate",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1193684,
+                "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9",
+                "severity": "moderate"
+              },
+              {
+                "source": 1242767,
+                "url": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8",
+                "severity": "moderate"
+              }
+            ]
+          },
+          {
+            "name": "tinypool",
+            "severity": "critical",
+            "isDirect": false,
+            "via": [
+              {
+                "source": 1241260,
+                "url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3",
+                "severity": "critical"
+              },
+              {
+                "source": 1241261,
+                "url": "https://github.com/advisories/GHSA-85c8-ppgw-ccpr",
+                "severity": "critical"
+              }
+            ]
+          },
+          {
+            "name": "vitest",
+            "severity": "critical",
+            "isDirect": true,
+            "via": [
+              "@vitest/mocker",
+              {
+                "source": 1193683,
+                "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9",
+                "severity": "moderate"
+              },
+              "tinypool"
+            ]
+          }
+        ]
+      },
+      "production": {
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 13,
+            "dev": 211,
+            "optional": 53,
+            "peer": 8,
+            "peerOptional": 0,
+            "total": 223
+          }
+        },
+        "packages": []
+      }
+    },
+    "candidate": {
+      "all": {
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 13,
+            "dev": 203,
+            "optional": 53,
+            "peer": 8,
+            "peerOptional": 0,
+            "total": 215
+          }
+        },
+        "packages": []
+      },
+      "production": {
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 13,
+            "dev": 203,
+            "optional": 53,
+            "peer": 8,
+            "peerOptional": 0,
+            "total": 215
+          }
+        },
+        "packages": []
+      }
+    }
+  },
+  "unitCoverage": {
+    "files": 6,
+    "cases": [
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions hides \"Мои проекты\" completely when there are zero projects",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions renders 3 selectable glow variants in TopNotch settings and compact horizontal mode pills",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions renders unified PromptComposer without divider strip and switches frame to focus",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions V2-005 & V2-010: requires confirmation before deleting project and respects Escape layering",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions V2-009: quick action preserves typed prompt and attached files",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) renders state \"cancelled\" with 2 liquid orbs and 1 caustic bezel veil",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) renders state \"error\" with 2 liquid orbs and 1 caustic bezel veil",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) renders state \"focus\" with 2 liquid orbs and 1 caustic bezel veil",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) renders state \"hover\" with 2 liquid orbs and 1 caustic bezel veil",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) renders state \"idle\" with 2 liquid orbs and 1 caustic bezel veil",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) renders state \"processing\" with 2 liquid orbs and 1 caustic bezel veil",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) renders state \"success\" with 2 liquid orbs and 1 caustic bezel veil",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) renders unified liquid processing surface only in processing state",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) shares a single rAF loop across multiple mounted LuminousFrame instances with zero React re-renders",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) stops shared rAF when all frames are paused or reducedMotion is enabled",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/mockGenerationAdapter.test.ts",
+        "name": "mockGenerationAdapter aborts cleanly with AbortError when cancelled",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/mockGenerationAdapter.test.ts",
+        "name": "mockGenerationAdapter progresses through honest stages without fake percentages and resolves with gallery preview",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/mockGenerationAdapter.test.ts",
+        "name": "mockGenerationAdapter requires a model ID in the adapter request contract",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/mockGenerationAdapter.test.ts",
+        "name": "mockGenerationAdapter throws controlled error when outcomeMode is error",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/PromptComposer.test.tsx",
+        "name": "NOVA-016-103 main composer creation rejection keeps the input after 'home-submit-btn' is rejected and clears it after a successful retry",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/PromptComposer.test.tsx",
+        "name": "NOVA-016-103 main composer creation rejection keeps the input after 'quick-action-video' is rejected and clears it after a successful retry",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/TopNotch.test.tsx",
+        "name": "TopNotch — Stage 01.5 Notch Polish & Motion Stability closes TopNotch first on Escape and outside click when opened over ProjectOverlay",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/TopNotch.test.tsx",
+        "name": "TopNotch — Stage 01.5 Notch Polish & Motion Stability completes 35 consecutive open/close cycles across tabs and close triggers without stuck black block",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/TopNotch.test.tsx",
+        "name": "TopNotch — Stage 01.5 Notch Polish & Motion Stability maintains collapsed size and Nova One label across high, balanced, lite tiers and reduced-motion",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/TopNotch.test.tsx",
+        "name": "TopNotch — Stage 01.5 Notch Polish & Motion Stability removes top horizontal hairline bar and renders compact rounded central pill with Nova One",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-102: asks again when the version approved in the conflict dialog is superseded",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-102: does not persist a delayed full view or resurrect a deleted project",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-102: keeps a draft in memory when media verification fails",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 applies the explicit creation default and canonicalizes the known legacy alias",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 keeps canonical model eleven-v3",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 keeps canonical model flux-2",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 keeps canonical model gpt-image-2",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 keeps canonical model kling-3",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 keeps canonical model nano-banana-pro",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 keeps canonical model nova-core-1",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 keeps canonical model seedance-2",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 rejects explicit unknown creation ID \" aihub-core-1 \" without changing state",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 rejects explicit unknown creation ID \"\" without changing state",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 rejects explicit unknown creation ID \"AIHUB-CORE-1\" without changing state",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 rejects explicit unknown creation ID \"constructor\" without changing state",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 rejects explicit unknown creation ID \"qa-unavailable\" without changing state",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 rejects unknown selection for sending and rejects an unknown historical retry independently",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests NOVA-016-103 retries the original model and keeps the original prompt bytes and attachment references",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests V2-001: normalizes stuck processing generations to cancelled on rehydrate",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests V2-002: isolates unsent drafts and attachments between projects",
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests V2-004: retryGeneration preserves original prompt, modelId and attachments",
+        "status": "passed"
+      }
+    ],
+    "discovered": [
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions > hides \"Мои проекты\" completely when there are zero projects"
+      },
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions > renders 3 selectable glow variants in TopNotch settings and compact horizontal mode pills"
+      },
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions > renders unified PromptComposer without divider strip and switches frame to focus"
+      },
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions > V2-005 & V2-010: requires confirmation before deleting project and respects Escape layering"
+      },
+      {
+        "file": "src/__tests__/App.test.tsx",
+        "name": "App — Stage 01.2 Unified Composer, Glow Presets & Regressions > V2-009: quick action preserves typed prompt and attached files"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > renders state \"cancelled\" with 2 liquid orbs and 1 caustic bezel veil"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > renders state \"error\" with 2 liquid orbs and 1 caustic bezel veil"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > renders state \"focus\" with 2 liquid orbs and 1 caustic bezel veil"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > renders state \"hover\" with 2 liquid orbs and 1 caustic bezel veil"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > renders state \"idle\" with 2 liquid orbs and 1 caustic bezel veil"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > renders state \"processing\" with 2 liquid orbs and 1 caustic bezel veil"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > renders state \"success\" with 2 liquid orbs and 1 caustic bezel veil"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > renders unified liquid processing surface only in processing state"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > shares a single rAF loop across multiple mounted LuminousFrame instances with zero React re-renders"
+      },
+      {
+        "file": "src/__tests__/LuminousFrame.test.tsx",
+        "name": "LuminousFrame 2.0 (Stage 01.4 Zero-Blur & Shared Scheduler) > stops shared rAF when all frames are paused or reducedMotion is enabled"
+      },
+      {
+        "file": "src/__tests__/mockGenerationAdapter.test.ts",
+        "name": "mockGenerationAdapter > aborts cleanly with AbortError when cancelled"
+      },
+      {
+        "file": "src/__tests__/mockGenerationAdapter.test.ts",
+        "name": "mockGenerationAdapter > progresses through honest stages without fake percentages and resolves with gallery preview"
+      },
+      {
+        "file": "src/__tests__/mockGenerationAdapter.test.ts",
+        "name": "mockGenerationAdapter > requires a model ID in the adapter request contract"
+      },
+      {
+        "file": "src/__tests__/mockGenerationAdapter.test.ts",
+        "name": "mockGenerationAdapter > throws controlled error when outcomeMode is error"
+      },
+      {
+        "file": "src/__tests__/PromptComposer.test.tsx",
+        "name": "NOVA-016-103 main composer creation rejection > keeps the input after 'home-submit-btn' is rejected and clears it after a successful retry"
+      },
+      {
+        "file": "src/__tests__/PromptComposer.test.tsx",
+        "name": "NOVA-016-103 main composer creation rejection > keeps the input after 'quick-action-video' is rejected and clears it after a successful retry"
+      },
+      {
+        "file": "src/__tests__/TopNotch.test.tsx",
+        "name": "TopNotch — Stage 01.5 Notch Polish & Motion Stability > closes TopNotch first on Escape and outside click when opened over ProjectOverlay"
+      },
+      {
+        "file": "src/__tests__/TopNotch.test.tsx",
+        "name": "TopNotch — Stage 01.5 Notch Polish & Motion Stability > completes 35 consecutive open/close cycles across tabs and close triggers without stuck black block"
+      },
+      {
+        "file": "src/__tests__/TopNotch.test.tsx",
+        "name": "TopNotch — Stage 01.5 Notch Polish & Motion Stability > maintains collapsed size and Nova One label across high, balanced, lite tiers and reduced-motion"
+      },
+      {
+        "file": "src/__tests__/TopNotch.test.tsx",
+        "name": "TopNotch — Stage 01.5 Notch Polish & Motion Stability > removes top horizontal hairline bar and renders compact rounded central pill with Nova One"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-102: asks again when the version approved in the conflict dialog is superseded"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-102: does not persist a delayed full view or resurrect a deleted project"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-102: keeps a draft in memory when media verification fails"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 applies the explicit creation default and canonicalizes the known legacy alias"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 keeps canonical model eleven-v3"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 keeps canonical model flux-2"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 keeps canonical model gpt-image-2"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 keeps canonical model kling-3"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 keeps canonical model nano-banana-pro"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 keeps canonical model nova-core-1"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 keeps canonical model seedance-2"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 rejects explicit unknown creation ID \" aihub-core-1 \" without changing state"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 rejects explicit unknown creation ID \"\" without changing state"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 rejects explicit unknown creation ID \"AIHUB-CORE-1\" without changing state"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 rejects explicit unknown creation ID \"constructor\" without changing state"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 rejects explicit unknown creation ID \"qa-unavailable\" without changing state"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 rejects unknown selection for sending and rejects an unknown historical retry independently"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > NOVA-016-103 retries the original model and keeps the original prompt bytes and attachment references"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > V2-001: normalizes stuck processing generations to cancelled on rehydrate"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > V2-002: isolates unsent drafts and attachments between projects"
+      },
+      {
+        "file": "src/__tests__/useAppStore.test.ts",
+        "name": "useAppStore & Storage Regression Tests > V2-004: retryGeneration preserves original prompt, modelId and attachments"
+      }
+    ]
+  },
+  "playwrightCoverage": {
+    "base": {
+      "stats": {
+        "startTime": "2026-12-05T14:35:04.784Z",
+        "duration": 158854.06399999998,
+        "expected": 37,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 import request success followed by abort leaves the migration retryable",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 preserves the Web Locks failure contract: absent",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 preserves the Web Locks failure contract: rejected",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+          "status": "passed"
+        },
+        {
+          "file": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 1440×900",
+          "status": "passed"
+        },
+        {
+          "file": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 390×844",
+          "status": "passed"
+        },
+        {
+          "file": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 1440×900",
+          "status": "passed"
+        },
+        {
+          "file": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 390×844",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: missing",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed"
+        },
+        {
+          "file": "prototype.spec.ts",
+          "name": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed"
+        },
+        {
+          "file": "prototype.spec.ts",
+          "name": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed"
+        }
+      ]
+    },
+    "candidate": {
+      "stats": {
+        "startTime": "2026-12-05T14:34:56.025Z",
+        "duration": 160313.972,
+        "expected": 37,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 import request success followed by abort leaves the migration retryable",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 preserves the Web Locks failure contract: absent",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 preserves the Web Locks failure contract: rejected",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+          "status": "passed"
+        },
+        {
+          "file": "indexeddb-storage.spec.ts",
+          "name": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+          "status": "passed"
+        },
+        {
+          "file": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 1440×900",
+          "status": "passed"
+        },
+        {
+          "file": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 390×844",
+          "status": "passed"
+        },
+        {
+          "file": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 1440×900",
+          "status": "passed"
+        },
+        {
+          "file": "model-identifiers.spec.ts",
+          "name": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 390×844",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: missing",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed"
+        },
+        {
+          "file": "multi-tab-storage.spec.ts",
+          "name": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed"
+        },
+        {
+          "file": "prototype.spec.ts",
+          "name": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed"
+        },
+        {
+          "file": "prototype.spec.ts",
+          "name": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "actions": {
+    "green": {
+      "run": 47527206554,
+      "sha": "f8c33992f5ac68873130dede864b39997a6dbf56",
+      "conclusion": "success",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 145696812119,
+          "name": "build",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Node.js",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success"
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build Vite bundle",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Playwright Chromium",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run Playwright E2E gate",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload Playwright failure diagnostics",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Prepare Pages static artifacts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload isolated static artifact",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Node.js",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145697909295,
+          "name": "deploy",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record isolated deploy marker",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15935806927,
+          "name": "isolated-pages-bundle",
+          "bytes": 542902,
+          "digest": "sha256:c0209a2b84d03beb01f1c428b9cf24b2eaab92bd011e27659b328e8834702bf5",
+          "expired": false
+        }
+      ],
+      "content": {
+        "nojekyll": true,
+        "indexAnd404Sha256": "2580c9d92fb5c585abcf6aa9a5d044ab2a78a90501109c11aca830736a8e226b"
+      }
+    },
+    "red": {
+      "run": 47527207119,
+      "sha": "8ddb100562ccd07edadc540f441d1a406c393510",
+      "conclusion": "failure",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 145696295726,
+          "name": "build",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Node.js",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Typecheck",
+              "conclusion": "success"
+            },
+            {
+              "name": "Unit tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build Vite bundle",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Playwright Chromium",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run Playwright E2E gate",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Upload Playwright failure diagnostics",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare Pages static artifacts",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload isolated static artifact",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Setup Node.js",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145697169246,
+          "name": "deploy",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15935273990,
+          "name": "playwright-failure-1",
+          "bytes": 27997,
+          "digest": "sha256:95d57857467381aebcdf891f6157e0fe29d2a63da1affb5f360bbdeb6ab1ea00",
+          "expired": false
+        }
+      ],
+      "content": {
+        "files": [
+          ".last-run.json",
+          "error-context.md",
+          "trace.zip"
+        ],
+        "marker": {
+          "status": "failed",
+          "failedTests": [
+            "ca5d0dac26c71f73e35f-afb78a962edc53efcc21"
+          ]
+        },
+        "traceSHA256": "e8fd0592a6d0bc0563cda7583a2da2fa52c04293248fba3dc6e7bcf359b7f4a4",
+        "failedScenario": "NOVA-016-501 isolated Pages gate deliberately fails"
+      }
+    }
+  }
+}

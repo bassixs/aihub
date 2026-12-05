@@ -1,0 +1,1072 @@
+{
+  "task": "NOVA-016-103",
+  "date": "2026-12-04",
+  "revision": {
+    "base": "78d0c67486e16b26f33389ae15a7c0ca94ac7eab",
+    "candidate": "b88b3248e15e294793a87449eb2c1ca41a8df000",
+    "rejectedCandidate": "31941511da7233fae3931e2ef201dc451c023225",
+    "developerHandoff": "4e36dcd97c25448a39f98fcc5c0ae35b37f68d5b",
+    "architectureReview": "7bec408855f171c751a563d284c79eba0592bf54"
+  },
+  "verdict": "PASS",
+  "criteria": {
+    "canonicalModelIds": "PASS",
+    "historicalAlias": "PASS",
+    "existingProjectData": "PASS",
+    "originalRequestRetry": "PASS",
+    "explicitUnknownRejection": "PASS",
+    "composerInputRetention": "PASS",
+    "adapterTypeAndRuntimeId": "PASS",
+    "priorStorageGuarantees": "PASS"
+  },
+  "commands": {
+    "typecheckExit": 0,
+    "productionBuildExit": 0,
+    "vitestExit": 0,
+    "vitestPassed": 46,
+    "vitestFiles": 6,
+    "vitestWarning": "React act warning in LuminousFrame"
+  },
+  "stockPlaywright": {
+    "workers": 1,
+    "retries": 0,
+    "base": {
+      "exitCode": 0,
+      "summary": {
+        "startTime": "2026-12-04T08:42:41.576Z",
+        "duration": 150300.027,
+        "expected": 33,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+          "status": "passed",
+          "durationMs": 9619,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 import request success followed by abort leaves the migration retryable",
+          "status": "passed",
+          "durationMs": 866,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+          "status": "passed",
+          "durationMs": 1270,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+          "status": "passed",
+          "durationMs": 1647,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 2616,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+          "status": "passed",
+          "durationMs": 2299,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+          "status": "passed",
+          "durationMs": 780,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 2064,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+          "status": "passed",
+          "durationMs": 1894,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+          "status": "passed",
+          "durationMs": 608,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 preserves the Web Locks failure contract: absent",
+          "status": "passed",
+          "durationMs": 1084,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 preserves the Web Locks failure contract: rejected",
+          "status": "passed",
+          "durationMs": 1270,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+          "status": "passed",
+          "durationMs": 679,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed",
+          "durationMs": 4060,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed",
+          "durationMs": 4122,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+          "status": "passed",
+          "durationMs": 3125,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+          "status": "passed",
+          "durationMs": 2669,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+          "status": "passed",
+          "durationMs": 16340,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: missing",
+          "status": "passed",
+          "durationMs": 1404,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+          "status": "passed",
+          "durationMs": 1428,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+          "status": "passed",
+          "durationMs": 1451,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+          "status": "passed",
+          "durationMs": 3665,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+          "status": "passed",
+          "durationMs": 3916,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+          "status": "passed",
+          "durationMs": 3522,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed",
+          "durationMs": 2261,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed",
+          "durationMs": 2292,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed",
+          "durationMs": 2402,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed",
+          "durationMs": 2304,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed",
+          "durationMs": 2970,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+          "status": "passed",
+          "durationMs": 2410,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+          "status": "passed",
+          "durationMs": 2077,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "title": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 21653,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "title": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 33509,
+          "retry": 0
+        }
+      ]
+    },
+    "candidate": {
+      "exitCode": 0,
+      "summary": {
+        "startTime": "2026-12-04T08:42:41.779Z",
+        "duration": 172489.203,
+        "expected": 37,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 concurrent startup imports the version 1 database once and never reinstates deleted projects",
+          "status": "passed",
+          "durationMs": 10334,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 import request success followed by abort leaves the migration retryable",
+          "status": "passed",
+          "durationMs": 738,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 retry of IndexedDB read failure prefers the authoritative snapshot",
+          "status": "passed",
+          "durationMs": 1310,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 snapshot put success before abort rolls back and keeps the edit dirty",
+          "status": "passed",
+          "durationMs": 1610,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 2494,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 SecurityError",
+          "status": "passed",
+          "durationMs": 2347,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 1440×900 damaged",
+          "status": "passed",
+          "durationMs": 769,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 QuotaExceededError",
+          "status": "passed",
+          "durationMs": 2070,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 SecurityError",
+          "status": "passed",
+          "durationMs": 1900,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "NOVA-016-101 IndexedDB matrix 390×844 damaged",
+          "status": "passed",
+          "durationMs": 652,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 preserves the Web Locks failure contract: absent",
+          "status": "passed",
+          "durationMs": 1143,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 preserves the Web Locks failure contract: rejected",
+          "status": "passed",
+          "durationMs": 1282,
+          "retry": 0
+        },
+        {
+          "spec": "indexeddb-storage.spec.ts",
+          "title": "DEC-009 blocked version upgrade is recoverable after the legacy connection closes",
+          "status": "passed",
+          "durationMs": 691,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 1440×900",
+          "status": "passed",
+          "durationMs": 7500,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 1440×900",
+          "status": "passed",
+          "durationMs": 4675,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 legacy alias survives IndexedDB hydration, send and retry at 390×844",
+          "status": "passed",
+          "durationMs": 6009,
+          "retry": 0
+        },
+        {
+          "spec": "model-identifiers.spec.ts",
+          "title": "NOVA-016-103 unknown IDs refuse dispatch and preserve draft and history at 390×844",
+          "status": "passed",
+          "durationMs": 3347,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 TopNotch preserves the stored snapshot at 1440×900",
+          "status": "passed",
+          "durationMs": 3481,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 TopNotch preserves the stored snapshot at 390×844",
+          "status": "passed",
+          "durationMs": 3202,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: save",
+          "status": "passed",
+          "durationMs": 2910,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: discard",
+          "status": "passed",
+          "durationMs": 2516,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects shared Blob across deferred conflict: close",
+          "status": "passed",
+          "durationMs": 16473,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: missing",
+          "status": "passed",
+          "durationMs": 1410,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: read-abort",
+          "status": "passed",
+          "durationMs": 1488,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework refuses unavailable attachment: write-abort",
+          "status": "passed",
+          "durationMs": 1391,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a queued edit when the user stays",
+          "status": "passed",
+          "durationMs": 3747,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a conflict edit when the user stays",
+          "status": "passed",
+          "durationMs": 4339,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rework protects navigation and keeps a denied edit when the user stays",
+          "status": "passed",
+          "durationMs": 3875,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 preserves independent queued edits A then B",
+          "status": "passed",
+          "durationMs": 2686,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 preserves independent queued edits B then A",
+          "status": "passed",
+          "durationMs": 2526,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 same project retains input until explicit choice 1",
+          "status": "passed",
+          "durationMs": 2394,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 same project retains input until explicit choice 2",
+          "status": "passed",
+          "durationMs": 2270,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "NOVA-016-102 rejects a delayed stale edit after a newer write and a deletion",
+          "status": "passed",
+          "durationMs": 3109,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: commit",
+          "status": "passed",
+          "durationMs": 2197,
+          "retry": 0
+        },
+        {
+          "spec": "multi-tab-storage.spec.ts",
+          "title": "DEC-009 coordinates Blob cleanup with an active snapshot transaction: abort",
+          "status": "passed",
+          "durationMs": 2423,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "title": "Stage 01.1 full polish, 3 glow variants, 7 viewports and V2-001..V2-011 regressions",
+          "status": "passed",
+          "durationMs": 22331,
+          "retry": 0
+        },
+        {
+          "spec": "prototype.spec.ts",
+          "title": "Stage 01.5 TopNotch 32-cycle close stability, rapid interruptions, overlay layering, perf tiers & mobile",
+          "status": "passed",
+          "durationMs": 33339,
+          "retry": 0
+        }
+      ]
+    },
+    "candidateStorageCases": 31,
+    "candidateNova016101Cases": 6
+  },
+  "independentBoundary": {
+    "candidateTypecheckExit": 0,
+    "rejectedCandidateTypecheckExit": 2,
+    "rejectedCandidateDiagnostic": "TS2344: modelId is missing from keyof RunMockGenerationParams",
+    "cases": [
+      {
+        "title": "requires a string modelId at compile time in the actual adapter parameter",
+        "status": "passed",
+        "durationMs": 1.0088000000000648
+      },
+      {
+        "title": "dispatches every canonical ID in reversed catalog order, with an explicit default and the exact alias",
+        "status": "passed",
+        "durationMs": 50.76690000000008
+      },
+      {
+        "title": "replays the original aliased ID, exact text and references under a different selected model",
+        "status": "passed",
+        "durationMs": 46.55709999999999
+      },
+      {
+        "title": "rejects invalid explicit IDs, saved project IDs and historical retries without an adapter call",
+        "status": "passed",
+        "durationMs": 1.2800999999999476
+      }
+    ]
+  },
+  "independentBrowser": {
+    "base": {
+      "revision": "78d0c67486e16b26f33389ae15a7c0ca94ac7eab",
+      "url": "http://127.0.0.1:5594/aihub/",
+      "environment": {
+        "chromium": "158.0.8127.89",
+        "playwright": "1.65.2",
+        "node": "v24.22.3"
+      },
+      "results": [
+        {
+          "scenario": "fallback-before-fix",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "shown": "Nova Core 1.0",
+          "sentDespiteUnknown": {
+            "modelId": "nova-core-1",
+            "modelName": "Nova Core 1.0",
+            "prompt": "QA черновик для нового запроса",
+            "state": "success",
+            "attachments": [
+              "qa-103-draft-qa"
+            ]
+          },
+          "retriedDespiteUnknown": {
+            "modelId": "nova-core-1",
+            "modelName": "Nova Core 1.0",
+            "prompt": "QA повтор: исходный промт с пробелами",
+            "state": "success",
+            "attachments": [
+              "qa-103-original-qa"
+            ]
+          },
+          "alerts": [],
+          "defectConfirmed": true,
+          "errors": [],
+          "pass": true
+        }
+      ]
+    },
+    "rejectedCandidate": {
+      "revision": "31941511da7233fae3931e2ef201dc451c023225",
+      "url": "http://127.0.0.1:5593/aihub/",
+      "environment": {
+        "chromium": "158.0.8127.89",
+        "playwright": "1.65.2",
+        "node": "v24.22.3"
+      },
+      "results": [
+        {
+          "scenario": "composer-submit-before-fix",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "quick": false,
+          "requested": "nova-core-1",
+          "inputCleared": true,
+          "attachmentRemovedFromComposer": true,
+          "defectConfirmed": true,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "scenario": "composer-quick-before-fix",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "quick": true,
+          "requested": "seedance-2",
+          "inputCleared": true,
+          "attachmentRemovedFromComposer": true,
+          "defectConfirmed": true,
+          "errors": [],
+          "pass": true
+        }
+      ]
+    },
+    "candidate": {
+      "revision": "b88b3248e15e294793a87449eb2c1ca41a8df000",
+      "url": "http://127.0.0.1:5592/aihub/",
+      "environment": {
+        "chromium": "158.0.8127.89",
+        "playwright": "1.65.2",
+        "node": "v24.22.3"
+      },
+      "results": [
+        {
+          "scenario": "legacy",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "initial": {
+            "state": {
+              "projects": [
+                {
+                  "id": "qa-103-project",
+                  "title": "QA совместимость моделей",
+                  "initialPrompt": "QA история до обновления",
+                  "modelId": "aihub-core-1",
+                  "tier": "lite",
+                  "createdAt": 1,
+                  "updatedAt": 1,
+                  "messages": [
+                    {
+                      "id": "qa-user",
+                      "role": "user",
+                      "text": "QA исходное сообщение",
+                      "createdAt": 1,
+                      "attachments": [
+                        {
+                          "id": "qa-103-original-qa",
+                          "name": "original-qa.png",
+                          "size": 68,
+                          "mimeType": "image/png",
+                          "kind": "image",
+                          "hasBlob": true
+                        }
+                      ]
+                    },
+                    {
+                      "id": "qa-assistant",
+                      "role": "assistant",
+                      "text": "QA исторический текст результата",
+                      "createdAt": 2,
+                      "generation": {
+                        "id": "qa-history-failed",
+                        "prompt": "  QA повтор: исходный промт с пробелами  \n",
+                        "modelId": "aihub-core-1",
+                        "modelName": "QA архивное имя модели",
+                        "state": "error",
+                        "stageLabel": "QA прежняя ошибка",
+                        "sourceAttachments": [
+                          {
+                            "id": "qa-103-original-qa",
+                            "name": "original-qa.png",
+                            "size": 68,
+                            "mimeType": "image/png",
+                            "kind": "image",
+                            "hasBlob": true
+                          }
+                        ],
+                        "isDemoAdapter": true,
+                        "createdAt": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "draftsByProjectId": {
+                "qa-103-project": {
+                  "text": "QA черновик для нового запроса",
+                  "attachments": [
+                    {
+                      "id": "qa-103-draft-qa",
+                      "name": "draft-qa.png",
+                      "size": 68,
+                      "mimeType": "image/png",
+                      "kind": "image",
+                      "hasBlob": true
+                    }
+                  ]
+                }
+              },
+              "reducedMotion": true
+            },
+            "version": 0,
+            "revision": 12,
+            "projectRevisions": {
+              "qa-103-project": 12
+            }
+          },
+          "sent": {
+            "modelId": "nova-core-1",
+            "modelName": "Nova Core 1.0",
+            "prompt": "QA черновик для нового запроса",
+            "state": "success",
+            "attachments": [
+              "qa-103-draft-qa"
+            ]
+          },
+          "replayed": {
+            "modelId": "nova-core-1",
+            "modelName": "Nova Core 1.0",
+            "prompt": "  QA повтор: исходный промт с пробелами  \n",
+            "state": "success",
+            "attachments": [
+              "qa-103-original-qa"
+            ]
+          },
+          "persistedSelection": "flux-2",
+          "historicBytes": 68,
+          "draftBytes": 68,
+          "originalHistoryEqual": true,
+          "legacyKeyUnchanged": true,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "scenario": "unknown",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "rejectedProject": [
+            "Модель «qa-obsolete-project» отсутствует в каталоге. Выберите доступную модель, чтобы отправить запрос."
+          ],
+          "rejectedHistory": [
+            "Повтор недоступен. Исходная модель «qa-obsolete-history» отсутствует в каталоге."
+          ],
+          "rejectedActionsKeptSnapshots": true,
+          "accepted": {
+            "modelId": "flux-2",
+            "modelName": "FLUX.2",
+            "prompt": "QA черновик для нового запроса",
+            "state": "success",
+            "attachments": [
+              "qa-103-draft-qa"
+            ]
+          },
+          "historyAndBytesAfterReload": true,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "scenario": "composer-submit",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "quick": false,
+          "requested": "nova-core-1",
+          "warning": [
+            "Модель «nova-core-1» недоступна. Повторите отправку или выберите другой сценарий."
+          ],
+          "draftRetainedOnRefusal": true,
+          "noProjectOnRefusal": true,
+          "accepted": {
+            "modelId": "nova-core-1",
+            "modelName": "Nova Core 1.0",
+            "prompt": "QA Тихая гавань",
+            "state": "success",
+            "attachments": [
+              "att_mx8qnv6i_7htbe"
+            ]
+          },
+          "unchangedBytes": 68,
+          "cleanedOnlyAfterSuccess": true,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "scenario": "composer-quick",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "quick": true,
+          "requested": "seedance-2",
+          "warning": [
+            "Модель «seedance-2» недоступна. Повторите отправку или выберите другой сценарий."
+          ],
+          "draftRetainedOnRefusal": true,
+          "noProjectOnRefusal": true,
+          "accepted": {
+            "modelId": "seedance-2",
+            "modelName": "Seedance 2.0",
+            "prompt": "Создать видео: QA Тихая гавань",
+            "state": "success",
+            "attachments": [
+              "att_mx8qnx7e_xcj9c"
+            ]
+          },
+          "unchangedBytes": 68,
+          "cleanedOnlyAfterSuccess": true,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "scenario": "legacy",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "initial": {
+            "state": {
+              "projects": [
+                {
+                  "id": "qa-103-project",
+                  "title": "QA совместимость моделей",
+                  "initialPrompt": "QA история до обновления",
+                  "modelId": "aihub-core-1",
+                  "tier": "lite",
+                  "createdAt": 1,
+                  "updatedAt": 1,
+                  "messages": [
+                    {
+                      "id": "qa-user",
+                      "role": "user",
+                      "text": "QA исходное сообщение",
+                      "createdAt": 1,
+                      "attachments": [
+                        {
+                          "id": "qa-103-original-qa",
+                          "name": "original-qa.png",
+                          "size": 68,
+                          "mimeType": "image/png",
+                          "kind": "image",
+                          "hasBlob": true
+                        }
+                      ]
+                    },
+                    {
+                      "id": "qa-assistant",
+                      "role": "assistant",
+                      "text": "QA исторический текст результата",
+                      "createdAt": 2,
+                      "generation": {
+                        "id": "qa-history-failed",
+                        "prompt": "  QA повтор: исходный промт с пробелами  \n",
+                        "modelId": "aihub-core-1",
+                        "modelName": "QA архивное имя модели",
+                        "state": "error",
+                        "stageLabel": "QA прежняя ошибка",
+                        "sourceAttachments": [
+                          {
+                            "id": "qa-103-original-qa",
+                            "name": "original-qa.png",
+                            "size": 68,
+                            "mimeType": "image/png",
+                            "kind": "image",
+                            "hasBlob": true
+                          }
+                        ],
+                        "isDemoAdapter": true,
+                        "createdAt": 2
+                      }
+                    }
+                  ]
+                }
+              ],
+              "draftsByProjectId": {
+                "qa-103-project": {
+                  "text": "QA черновик для нового запроса",
+                  "attachments": [
+                    {
+                      "id": "qa-103-draft-qa",
+                      "name": "draft-qa.png",
+                      "size": 68,
+                      "mimeType": "image/png",
+                      "kind": "image",
+                      "hasBlob": true
+                    }
+                  ]
+                }
+              },
+              "reducedMotion": true
+            },
+            "version": 0,
+            "revision": 12,
+            "projectRevisions": {
+              "qa-103-project": 12
+            }
+          },
+          "sent": {
+            "modelId": "nova-core-1",
+            "modelName": "Nova Core 1.0",
+            "prompt": "QA черновик для нового запроса",
+            "state": "success",
+            "attachments": [
+              "qa-103-draft-qa"
+            ]
+          },
+          "replayed": {
+            "modelId": "nova-core-1",
+            "modelName": "Nova Core 1.0",
+            "prompt": "  QA повтор: исходный промт с пробелами  \n",
+            "state": "success",
+            "attachments": [
+              "qa-103-original-qa"
+            ]
+          },
+          "persistedSelection": "flux-2",
+          "historicBytes": 68,
+          "draftBytes": 68,
+          "originalHistoryEqual": true,
+          "legacyKeyUnchanged": true,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "scenario": "unknown",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "rejectedProject": [
+            "Модель «qa-obsolete-project» отсутствует в каталоге. Выберите доступную модель, чтобы отправить запрос."
+          ],
+          "rejectedHistory": [
+            "Повтор недоступен. Исходная модель «qa-obsolete-history» отсутствует в каталоге."
+          ],
+          "rejectedActionsKeptSnapshots": true,
+          "accepted": {
+            "modelId": "flux-2",
+            "modelName": "FLUX.2",
+            "prompt": "QA черновик для нового запроса",
+            "state": "success",
+            "attachments": [
+              "qa-103-draft-qa"
+            ]
+          },
+          "historyAndBytesAfterReload": true,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "scenario": "composer-submit",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "quick": false,
+          "requested": "nova-core-1",
+          "warning": [
+            "Модель «nova-core-1» недоступна. Повторите отправку или выберите другой сценарий."
+          ],
+          "draftRetainedOnRefusal": true,
+          "noProjectOnRefusal": true,
+          "accepted": {
+            "modelId": "nova-core-1",
+            "modelName": "Nova Core 1.0",
+            "prompt": "QA Тихая гавань",
+            "state": "success",
+            "attachments": [
+              "att_mx8qo5e0_h9axe"
+            ]
+          },
+          "unchangedBytes": 68,
+          "cleanedOnlyAfterSuccess": true,
+          "errors": [],
+          "pass": true
+        },
+        {
+          "scenario": "composer-quick",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "quick": true,
+          "requested": "seedance-2",
+          "warning": [
+            "Модель «seedance-2» недоступна. Повторите отправку или выберите другой сценарий."
+          ],
+          "draftRetainedOnRefusal": true,
+          "noProjectOnRefusal": true,
+          "accepted": {
+            "modelId": "seedance-2",
+            "modelName": "Seedance 2.0",
+            "prompt": "Создать видео: QA Тихая гавань",
+            "state": "success",
+            "attachments": [
+              "att_mx8qo7d3_f1sn6"
+            ]
+          },
+          "unchangedBytes": 68,
+          "cleanedOnlyAfterSuccess": true,
+          "errors": [],
+          "pass": true
+        }
+      ]
+    }
+  },
+  "storage": {
+    "identicalBlobs": {
+      "src/store/projectPersistence.ts": "50df2c64eb7e5a1901e48677d342ee27e5c8f608",
+      "src/store/snapshotDatabase.ts": "fbcf2e1c92f5083298a1d23101c80f96c29c2f94",
+      "src/services/localDatabase.ts": "ed3b908f54fafc4a4e37fa05b51c58e996fc1431",
+      "src/services/mediaStorage.ts": "1d93f5c3f96c538163373b11c65680f0ad0aaf66",
+      "src/services/mediaRetention.ts": "9402b7d3c07823e2f6221b639fc2dd2e8f1199d6",
+      "package-lock.json": "893a421a0bf2d875d87daf3b357094bd0b967ce1",
+      "playwright.config.ts": "e710af4d13e0b6085a5cc2263716c8eaeb293f4e",
+      "e2e/prototype.spec.ts": "d01b90862ca36f1b0cb589824fb33a844b540e5b",
+      "e2e/indexeddb-storage.spec.ts": "e855c43ee9e619183857d2f28b083448f5dca6f6",
+      "e2e/multi-tab-storage.spec.ts": "ecd2c3050f52c149d689d41d6e9a6640da84a03d"
+    },
+    "priorAcceptedCompetitiveRepeats": 108,
+    "competitiveSeriesRerun": false
+  }
+}

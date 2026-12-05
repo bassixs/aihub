@@ -12,7 +12,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { AI_MODELS } from '../../data/models';
+import { resolveModel } from '../../data/models';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAppStore } from '../../store/useAppStore';
 import { LuminousState } from '../../types/project';
@@ -112,6 +112,7 @@ export const ProjectOverlay: React.FC = () => {
   const [isFocused, setIsFocused] = useState(false);
   const [voiceHint, setVoiceHint] = useState('');
   const [isListening, setIsListening] = useState(false);
+  const [modelError, setModelError] = useState<{ projectId: string; modelId: string; assetId?: string } | null>(null);
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const modelBtnRef = useRef<HTMLButtonElement>(null);
@@ -269,7 +270,7 @@ export const ProjectOverlay: React.FC = () => {
     return null;
   }
 
-  const currentModel = AI_MODELS.find(m => m.id === project.modelId) ?? AI_MODELS[0];
+  const currentModel = resolveModel(project.modelId);
   const hasProcessing = project.messages.some(m => m.generation?.state === 'processing');
   const overlayGlowState: LuminousState = hasProcessing
     ? 'processing'
@@ -288,13 +289,25 @@ export const ProjectOverlay: React.FC = () => {
     e?.preventDefault();
     if (!draft.text.trim() && draft.attachments.length === 0) return;
 
-    sendMessageInProject({
+    const result = sendMessageInProject({
       projectId: project.id,
       prompt: draft.text.trim() || 'Прикреплённые материалы для обработки',
       attachments: draft.attachments,
     });
+    if (!result.ok) {
+      if (result.reason === 'model-unavailable') setModelError({ projectId: project.id, modelId: result.modelId });
+      return;
+    }
+    setModelError(null);
     clearProjectDraft(project.id);
     setVoiceHint('');
+  };
+
+  const handleRetry = (assetId: string) => {
+    const result = retryGeneration(project.id, assetId);
+    setModelError(!result.ok && result.reason === 'model-unavailable'
+      ? { projectId: project.id, assetId, modelId: result.modelId }
+      : null);
   };
 
   const handleFiles = async (fileList: FileList | null) => {
@@ -523,14 +536,15 @@ export const ProjectOverlay: React.FC = () => {
                     type="button"
                     className={`model-pill-btn ${popoverOpen ? 'model-pill-btn--open' : ''}`}
                     aria-expanded={popoverOpen}
+                    aria-describedby={currentModel ? undefined : 'project-model-unavailable'}
                     data-testid="model-selector-btn"
                     whileTap={reducedMotion ? undefined : { scale: 0.96 }}
                     transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
                     onClick={() => setPopoverOpen(prev => !prev)}
                   >
                     <Brain size={15} />
-                    <span>{currentModel.name}</span>
-                    <span className="model-status-dot" aria-hidden="true" />
+                    <span>{currentModel?.name ?? 'Модель недоступна'}</span>
+                    {currentModel && <span className="model-status-dot" aria-hidden="true" />}
                     <ChevronDown size={13} className="model-pill-chevron" />
                   </motion.button>
 
@@ -538,7 +552,7 @@ export const ProjectOverlay: React.FC = () => {
                     open={popoverOpen && !isClosing}
                     anchorRef={modelBtnRef}
                     tier={project.tier}
-                    selectedModelId={project.modelId}
+                    selectedModelId={currentModel?.id}
                     onSelectTier={tier => setProjectTier(project.id, tier)}
                     onSelectModel={modelId => setProjectModel(project.id, modelId)}
                     onClose={() => setPopoverOpen(false)}
@@ -617,9 +631,14 @@ export const ProjectOverlay: React.FC = () => {
                             asset={msg.generation}
                             paused={isTransitioning}
                             onCancel={() => cancelGeneration(project.id, msg.generation!.id)}
-                            onRetry={() => retryGeneration(project.id, msg.generation!.id)}
+                            onRetry={() => handleRetry(msg.generation!.id)}
                             onMediaLoad={scrollToBottom}
                           />
+                        )}
+                        {modelError?.projectId === project.id && modelError.assetId && modelError.assetId === msg.generation?.id && (
+                          <p role="alert" className="chat-bubble-assistant">
+                            Повтор недоступен. Исходная модель «{modelError.modelId}» отсутствует в каталоге.
+                          </p>
                         )}
                       </>
                     )}
@@ -628,6 +647,16 @@ export const ProjectOverlay: React.FC = () => {
               </div>
 
               <footer className="overlay-footer">
+                {!currentModel && (
+                  <p
+                    id="project-model-unavailable"
+                    role={modelError?.projectId === project.id && !modelError.assetId && modelError.modelId === project.modelId
+                      ? 'alert' : 'status'}
+                    className="demo-adapter-pill"
+                  >
+                    Модель «{project.modelId}» отсутствует в каталоге. Выберите доступную модель, чтобы отправить запрос.
+                  </p>
+                )}
                 {draft.attachments.length > 0 && (
                   <div
                     className="attachments-strip overlay-attachments-strip"

@@ -44,6 +44,7 @@ export const PromptComposer: React.FC = () => {
   const [isFocused, setIsFocused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState<string>('');
+  const [creationError, setCreationError] = useState('');
   const [isListening, setIsListening] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -89,18 +90,26 @@ export const PromptComposer: React.FC = () => {
     });
   };
 
+  const submitProject = (params: Parameters<typeof createProject>[0]) => {
+    const result = createProject(params);
+    if (typeof result !== 'string') {
+      setCreationError(`Модель «${result.modelId}» недоступна. Повторите отправку или выберите другой сценарий.`);
+      return;
+    }
+    setPrompt('');
+    setAttachments([]);
+    setVoiceStatus('');
+    setCreationError('');
+  };
+
   const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();
     if (!prompt.trim() && attachments.length === 0) return;
 
-    createProject({
+    submitProject({
       prompt: prompt.trim() || 'Работа с прикреплёнными материалами',
       attachments,
-      modelId: 'nova-core-1',
     });
-    setPrompt('');
-    setAttachments([]);
-    setVoiceStatus('');
   };
 
   // V2-009: сохраняет уже введённый текст и прикреплённые медиа при клике на быстрые действия
@@ -108,16 +117,13 @@ export const PromptComposer: React.FC = () => {
     const userText = prompt.trim();
     const finalPrompt = userText ? `${action.label}: ${userText}` : action.seedPrompt;
 
-    createProject({
+    submitProject({
       prompt: finalPrompt,
       attachments,
       modelId: action.defaultModelId,
       actionTag: action.id,
       title: userText ? undefined : action.label,
     });
-    setPrompt('');
-    setAttachments([]);
-    setVoiceStatus('');
   };
 
   const handleVoiceToggle = () => {
@@ -337,18 +343,17 @@ export const PromptComposer: React.FC = () => {
         </motion.div>
 
         <AnimatePresence>
-          {voiceStatus && (
+          {(creationError || voiceStatus) && (
             <motion.div
               className="voice-status-banner"
-              role="status"
-              aria-live="polite"
-              data-testid="voice-status"
+              role={creationError ? 'alert' : 'status'}
+              data-testid={creationError ? 'home-creation-error' : 'voice-status'}
               initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={macTransition(reducedMotion, { duration: 0.2, ease: MAC_EASE })}
             >
-              {voiceStatus}
+              {creationError || voiceStatus}
             </motion.div>
           )}
         </AnimatePresence>

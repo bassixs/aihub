@@ -119,3 +119,29 @@ it('restores full light cadence after sustained headroom or a manual override', 
   setPerformanceTier('high');
   expect(glowFrameStride()).toBe(1);
 });
+
+it('spreads paced glow across visible frames while retaining every layer and full-rate high', () => {
+  const { frames, pending } = clock();
+  const lights = [glow(), glow(), glow(), glow()];
+  try {
+    lights[1].controller.setPaused(true);
+    const draws = lights.map(({ orb }) => vi.spyOn(orb.style, 'transform', 'set'));
+    for (let i = 0; i < 28; i++) recordFrameSample(28);
+    expect(glowFrameStride()).toBe(3);
+    const counts = () => draws.map(draw => draw.mock.calls.length);
+    for (let i = 1; i <= 6; i++) {
+      frames(1, 16.67);
+      expect(counts().reduce((a, b) => a + b)).toBe(i);
+    }
+    expect(counts()).toEqual([2, 0, 2, 2]);
+    lights[1].controller.setPaused(false);
+    frames(3, 16.67);
+    expect(counts()).toEqual([3, 1, 3, 3]);
+    setPerformanceTier('high');
+    frames(2, 16.67);
+    expect(counts()).toEqual([5, 3, 5, 5]);
+  } finally {
+    for (const { controller } of lights) controller.destroy();
+  }
+  expect(pending.size).toBe(0);
+});

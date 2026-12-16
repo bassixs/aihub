@@ -133,6 +133,7 @@ function applyLayer(
 }
 
 interface GlowInstance {
+  elapsed: number;
   step: (dtSec: number, staticMode: boolean) => void;
   isActive: () => boolean;
 }
@@ -141,8 +142,7 @@ interface GlowInstance {
 const activeInstances = new Set<GlowInstance>();
 let sharedRafId: number | null = null;
 let sharedLastTs: number | null = null;
-let pendingSeconds = 0;
-let pendingFrames = 0;
+let frameIndex = 0;
 let visibilityBound = false;
 
 function hasAnyActiveInstance(): boolean {
@@ -161,8 +161,8 @@ function stopSharedLoop() {
   }
   sharedRafId = null;
   sharedLastTs = null;
-  pendingSeconds = 0;
-  pendingFrames = 0;
+  frameIndex = 0;
+  for (const instance of activeInstances) instance.elapsed = 0;
 }
 
 function sharedTick(ts: number) {
@@ -179,18 +179,21 @@ function sharedTick(ts: number) {
   // The tier listener paints the static frame once on entry to lite.
   // Keep the single clock running so the governor can observe recovery.
   if (tier !== 'lite') {
-    pendingSeconds += dtSec;
-    pendingFrames++;
-  }
-  const stride = Math.max(glowFrameStride(), tier === 'balanced' ? 2 : 1);
-  if (tier !== 'lite' && pendingFrames >= stride) {
-    const stepDt = Math.min(0.1, pendingSeconds);
-    pendingSeconds = 0;
-    pendingFrames = 0;
+    // Update the layers of one frame together, but stagger independent
+    // frames. Otherwise the overlay and all visible results invalidate
+    // the same compositor frame even when the governor paces the glow.
+    const stride = Math.max(glowFrameStride(), tier === 'balanced' ? 2 : 1);
+    const slot = frameIndex++ % stride;
+    let visibleIndex = 0;
     for (const inst of activeInstances) {
-      if (inst.isActive()) {
-        inst.step(stepDt, false);
+      if (!inst.isActive()) {
+        inst.elapsed = 0;
+        continue;
       }
+      inst.elapsed += dtSec;
+      if (visibleIndex++ % stride !== slot) continue;
+      inst.step(Math.min(0.1, inst.elapsed), false);
+      inst.elapsed = 0;
     }
   }
 
@@ -211,9 +214,9 @@ function ensureSharedLoop() {
     });
     onPerformanceTierChange(tier => {
       if (tier === 'lite') {
-        pendingSeconds = 0;
-        pendingFrames = 0;
+        frameIndex = 0;
         for (const inst of activeInstances) {
+          inst.elapsed = 0;
           if (inst.isActive()) inst.step(0.016, true);
         }
       }
@@ -286,6 +289,7 @@ export function createOrganicGlowController(
   };
 
   const instance: GlowInstance = {
+    elapsed: 0,
     step: renderStep,
     isActive: () => !isDestroyed && !paused && isVisible && !isReducedActive(),
   };

@@ -851,6 +851,12 @@ button:focus-visible,
   color: var(--text-muted);
 }
 
+/* Keep the stationary grid composited separately while the glass above it
+   moves. Release the layer as soon as the closing overlay unmounts. */
+.app-shell:has(.project-overlay-layer) .projects-grid {
+  will-change: transform;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(194px, 214px));

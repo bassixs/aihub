@@ -11,11 +11,12 @@ import { SourceMapConsumer } from 'source-map-js';
 const mode = process.argv[2] ?? 'production';
 assert(['production', 'react', 'trace', 'governor'].includes(mode));
 const output = resolve(process.argv[3] ?? 'test-results/nova-016-202');
+const high = process.env.NOVA_HIGH === '1';
 const port = Number(process.env.NOVA_PROFILE_PORT ?? 5622);
 const repeats = Number(process.env.NOVA_PROFILE_REPEATS ?? (mode === 'governor' ? 3 : mode === 'trace' ? 1 : 5));
 assert(Number.isInteger(repeats) && repeats > 0);
 const baseURL = `http://127.0.0.1:${port}/aihub/`;
-const viewport = { width: 1440, height: 900 };
+const viewport = process.env.NOVA_MOBILE === '1' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
 const sha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const phaseMs = { grid: 1800, history: 1800, parallel: 5500, recovery: 2400 };
 const focusId = 'bench-001';
@@ -61,6 +62,10 @@ function profilingPlugin() {
         return wrap(source, /<ProjectsSection \/>/, '<React.Profiler id="grid" onRender={window.__novaMeasureCommit}><ProjectsSection /></React.Profiler>');
       }
       if (id.endsWith('/src/components/ProjectOverlay/ProjectOverlay.tsx')) {
+        if (source.includes('function MessageHistory')) {
+          return wrap(source, /\{messages\.map\(msg => \([\s\S]*?^ {6}\)\)\}/m,
+            '<React.Profiler id="history" onRender={window.__novaMeasureCommit}>$&</React.Profiler>');
+        }
         return wrap(source, /\{project\.messages\.map\(msg => \([\s\S]*?^ {16}\)\)\}/m,
           '<React.Profiler id="history" onRender={window.__novaMeasureCommit}>$&</React.Profiler>');
       }
@@ -68,7 +73,7 @@ function profilingPlugin() {
   };
 }
 
-function installObservers(snapshot) {
+function installObservers({ snapshot, recordStates }) {
   localStorage.setItem('aihub_v2_state', JSON.stringify(snapshot));
   const data = { phases: {}, tiers: [], writes: [], commits: [], parallelPeak: 0 };
   let phase;
@@ -103,6 +108,15 @@ function installObservers(snapshot) {
     IDBObjectStore.prototype[method] = function (...args) {
       if (this.name !== 'projectSnapshots') return original.apply(this, args);
       const event = { phase, method, at: performance.now(), revision: args[0]?.revision ?? null };
+      // Only the three new exchanges, never scan the existing history.
+      if (phase === 'parallel' && recordStates) {
+        const state = args[0].state;
+        const project = state.projects[0];
+        event.messages = project.messages.length;
+        event.draft = state.draftsByProjectId[project.id]?.text;
+        event.changes = project.messages.slice(240).map(m => m.generation
+          ? [m.generation.prompt, m.generation.state, m.generation.stageLabel] : m.text);
+      }
       data.writes.push(event);
       const request = original.apply(this, args);
       request.addEventListener('success', () => { event.requestSuccess = performance.now(); });
@@ -174,9 +188,11 @@ async function scroll(page, target, deltas) {
 async function workload(page) {
   await waitForPhase(page, 'grid', phaseMs.grid, async () => {
     await scroll(page, null, [680, 680, 680, -680, -680, -680]);
+    await page.evaluate(() => { window.__novaMeasure.data.switchStart = performance.now(); });
     await open(page, neighbourId);
     await close(page);
     await open(page, focusId);
+    await page.evaluate(() => { window.__novaMeasure.data.switchEnd = performance.now(); });
   });
   const workspace = testId(page, 'overlay-workspace');
   assert.equal(await workspace.locator('.chat-row').count(), 240);
@@ -199,7 +215,19 @@ async function workload(page) {
   });
   await waitForPhase(page, 'recovery', phaseMs.recovery, async () => {});
 
-  const saved = await page.evaluate(() => new Promise((resolve, reject) => {
+  const saved = await readSnapshot(page);
+  assert.equal(saved.state.projects.length, 100);
+  const messages = saved.state.projects.find(project => project.id === focusId).messages;
+  assert.equal(messages.length, 246);
+  for (let index = 1; index <= 3; index++) {
+    assert(messages.some(({ generation }) => generation?.prompt === prompt(index) && generation.state === 'success'));
+  }
+  for (let index = 1; index <= 3; index++) assert(messages.some(m => m.role === 'user' && m.text === prompt(index)));
+  return { successes: 3, revision: saved.revision, projects: saved.state.projects.length, messages: messages.length };
+}
+
+async function readSnapshot(page) {
+  return page.evaluate(() => new Promise((resolve, reject) => {
     const request = indexedDB.open('aihub_media_v2');
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
@@ -210,30 +238,65 @@ async function workload(page) {
       tx.onabort = () => { db.close(); reject(tx.error); };
     };
   }));
-  assert.equal(saved.state.projects.length, 100);
-  const messages = saved.state.projects.find(project => project.id === focusId).messages;
-  assert.equal(messages.length, 246);
-  for (let index = 1; index <= 3; index++) {
-    assert(messages.some(({ generation }) => generation?.prompt === prompt(index) && generation.state === 'success'));
-  }
-  return { revision: saved.revision, projects: saved.state.projects.length, messages: messages.length };
+}
+
+async function draftProbe(page) {
+  const input = testId(page, 'overlay-prompt-input');
+  const workspace = testId(page, 'overlay-workspace');
+  const height = () => input.evaluate(el => el.clientHeight);
+  const single = await height();
+  await workspace.evaluate(el => { el.scrollTop = 500; });
+  const draft = Array(14).fill('Проверка черновика').join('\n');
+  await waitForPhase(page, 'draft', 500, async () => {
+    await input.fill(draft);
+    await page.waitForFunction(() => window.__novaMeasure.data.writes.some(w => w.phase === 'draft' && w.complete));
+  });
+  const expanded = await height();
+  assert(expanded > single && expanded <= 136);
+  const saved = await readSnapshot(page);
+  assert.equal(saved.state.draftsByProjectId[focusId].text, draft);
+  const scrollTop = await workspace.evaluate(el => el.scrollTop);
+  assert(Math.abs(scrollTop - 500) < 2);
+  await input.fill('Снова одна строка');
+  await page.waitForFunction(h => document.querySelector('.overlay-composer-textarea').clientHeight === h, single);
+  await testId(page, 'overlay-file-input').setInputFiles({
+    name: 'probe.png', mimeType: 'image/png',
+    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lSgAAAAASUVORK5CYII=', 'base64'),
+  });
+  await page.locator('[data-media-status="stored"]').first().waitFor();
+  await page.waitForFunction(() => window.__novaMeasure.data.writes.at(-1)?.complete);
+  const final = await readSnapshot(page);
+  const latest = final.state.draftsByProjectId[focusId];
+  assert.equal(latest.text, 'Снова одна строка');
+  assert.equal(latest.attachments[0].name, 'probe.png');
+  assert.equal(final.state.projects.find(p => p.id === focusId).messages.length, 246);
+  return { single, expanded, scrollTop, stored: latest.attachments[0].name };
 }
 
 async function governor(page) {
   await open(page, focusId);
   await activeWindow(page).and(page.locator(':not(.project-overlay-motion--animating)')).waitFor();
-  await page.evaluate(() => window.__AIHUB_SET_PERF_TIER__('high'));
-  await waitForPhase(page, 'pressure', 2800, () => page.evaluate(() => new Promise(resolve => {
-    const until = performance.now() + 2600;
-    function load() {
-      const start = performance.now();
-      while (performance.now() - start < 56) { /* Controlled main-thread pressure. */ }
-      if (performance.now() < until) requestAnimationFrame(load);
-      else resolve();
-    }
-    requestAnimationFrame(load);
-  })));
-  await waitForPhase(page, 'recovery', 5000, async () => {});
+  const cycles = process.env.NOVA_CONTINUOUS === '1' ? 3 : 1;
+  if (cycles > 1) await page.waitForFunction(() => document.querySelector('.app-shell').dataset.perfTier === 'high');
+  for (let cycle = 0; cycle < cycles; cycle++) {
+    if (!cycle && cycles === 1) await page.evaluate(() => window.__AIHUB_SET_PERF_TIER__('high'));
+    const suffix = cycles === 1 ? '' : String(cycle + 1);
+    await waitForPhase(page, 'pressure' + suffix, 2800, () => page.evaluate(() => new Promise(resolve => {
+      const until = performance.now() + 2600;
+      function load() {
+        const start = performance.now();
+        while (performance.now() - start < 56) { /* Controlled main-thread pressure. */ }
+        if (performance.now() < until) requestAnimationFrame(load);
+        else {
+          window.__novaMeasure.data.releases ??= [];
+          window.__novaMeasure.data.releases.push(performance.now());
+          resolve();
+        }
+      }
+      requestAnimationFrame(load);
+    })));
+    await waitForPhase(page, 'recovery' + suffix, 5000, async () => {});
+  }
 }
 
 function percentile(samples, ratio) {
@@ -253,6 +316,8 @@ function statistics(data) {
       longTasks: phase.longTasks.length,
       longTaskMs: phase.longTasks.reduce((sum, [, ms]) => sum + ms, 0),
       writes: writes.length,
+      puts: writes.filter(event => event.method === 'put').length,
+      adds: writes.filter(event => event.method === 'add').length,
       requestsSucceeded: writes.filter(write => write.requestSuccess !== undefined).length,
       transactionsCompleted: writes.filter(write => write.complete !== undefined).length,
       transactionsAborted: writes.filter(write => write.abort !== undefined).length,
@@ -319,9 +384,14 @@ async function analyzeCpu(profile, data, path) {
 }
 
 await mkdir(output, { recursive: true });
-const outDir = resolve(output, 'dist-' + mode);
+const reuseProfile = high && mode === 'react';
+const outDir = resolve(output, reuseProfile ? '../react/dist-react' : 'dist-' + mode);
 let sourceMap;
-if (mode === 'react') {
+if (reuseProfile) {
+  const paired = JSON.parse(await readFile(resolve(output, '../react/react.json'), 'utf8'));
+  assert.equal(paired.sha, sha);
+  assert(!paired.high);
+} else if (mode === 'react') {
   await build({
     plugins: [profilingPlugin()],
     resolve: { alias: [{ find: /^react-dom\/client$/, replacement: 'react-dom/profiling' }] },
@@ -347,12 +417,12 @@ const browser = await chromium.launch();
 const browserCdp = await browser.newBrowserCDPSession();
 const gpu = await browserCdp.send('SystemInfo.getInfo');
 const report = {
-  sha, mode, node: process.version, osRelease: release(), cpu: cpus()[0]?.model, logicalCpus: cpus().length,
+  sha, mode, high, node: process.version, osRelease: release(), cpu: cpus()[0]?.model, logicalCpus: cpus().length,
   chromium: browser.version(), headless: true, gpu: gpu.gpu, viewport,
   profile: 'fresh headless Chromium process; new isolated BrowserContext per pass',
   phaseMs, fixtureSha256: createHash('sha256').update(JSON.stringify(fixture)).digest('hex'),
   fixtures: { projects: 100, messages: 240, completedCards: 60, concurrentGenerations: 3 },
-  runs: [],
+  runs: [], rejected: [],
 };
 try {
   for (const cpu of mode === 'trace' ? [4] : mode === 'governor' ? [1] : [1, 4]) {
@@ -361,7 +431,14 @@ try {
       const context = await browser.newContext({ viewport, reducedMotion: 'no-preference', deviceScaleFactor: 1 });
       const errors = [];
       try {
-        await context.addInitScript(installObservers, fixture);
+        await context.addInitScript(installObservers, { snapshot: fixture, recordStates: mode === 'trace' });
+        if (high) await context.addInitScript(() => {
+          // Reset the existing diagnostic override before each frame in both revisions.
+          requestAnimationFrame(function pin() {
+            window.__AIHUB_SET_PERF_TIER__?.('high');
+            requestAnimationFrame(pin);
+          });
+        });
         const page = await context.newPage();
         page.setDefaultTimeout(15000);
         page.on('pageerror', error => errors.push(error.message));
@@ -380,6 +457,7 @@ try {
           await cdp.send('Profiler.start');
         }
         const saved = mode === 'governor' ? await governor(page) : await workload(page);
+        if (mode === 'react' && process.env.NOVA_DRAFT === '1') saved.probe = await draftProbe(page);
         const data = await page.evaluate(() => window.__novaMeasure.data);
         if (finishTrace) {
           const { profile } = await cdp.send('Profiler.stop');
@@ -387,11 +465,21 @@ try {
           await writeFile(resolve(output, 'cpu-cpu4.json'), JSON.stringify(await analyzeCpu(profile, data, sourceMap), null, 2));
         }
         assert.deepEqual(errors, []);
+        if (high) assert(data.tiers.length && data.tiers.every(event => event.tier === 'high'));
         if (mode === 'react') assert(data.commits.length > 0, 'Production React Profiler did not report commits');
         const metrics = statistics(data);
+        if (metrics.draft) assert.equal(metrics.draft.react.history.commits, 0);
         report.runs.push({ cpu, repeat, warmup: repeat === 0, saved, metrics, data });
         console.log(mode, cpu, repeat, data.parallelPeak, JSON.stringify(metrics));
         await writeFile(resolve(output, mode + '.json'), JSON.stringify(report));
+      } catch (error) {
+        assert.deepEqual(errors, []);
+        if (process.env.NOVA_BASELINE !== '1' || error.name !== 'TimeoutError' || report.rejected.length >= 5) throw error;
+        const data = await context.pages()[0].evaluate(() => window.__novaMeasure?.data);
+        if (!data || data.parallelPeak !== 2 || data.phases.parallel?.end) throw error;
+        report.rejected.push({ cpu, repeat, reason: error.message, data });
+        console.warn('Invalid overlap', cpu, repeat);
+        repeat--;
       } finally {
         await context.close();
       }

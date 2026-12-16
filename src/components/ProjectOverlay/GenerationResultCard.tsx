@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { AlertCircle, RefreshCw, Sparkles, Square, XCircle } from 'lucide-react';
-import { useAppStore } from '../../store/useAppStore';
 import { GeneratedAsset } from '../../types/project';
-import { MAC_EASE, MAC_SPRING_PRESS, macTransition } from '../../utils/motion';
+import { MAC_SPRING_PRESS, macTransition, useReducedDialogMotion } from '../../utils/motion';
 import { LuminousFrame } from '../LuminousFrame/LuminousFrame';
 
 interface GenerationResultCardProps {
@@ -11,7 +10,6 @@ interface GenerationResultCardProps {
   paused?: boolean;
   onCancel: () => void;
   onRetry: () => void;
-  onMediaLoad?: () => void;
 }
 
 export const GenerationResultCard: React.FC<GenerationResultCardProps> = ({
@@ -19,18 +17,15 @@ export const GenerationResultCard: React.FC<GenerationResultCardProps> = ({
   paused = false,
   onCancel,
   onRetry,
-  onMediaLoad,
 }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
-  const reducedMotion = useAppStore(s => s.reducedMotion);
+  const reducedMotion = useReducedDialogMotion();
 
   return (
-    <motion.div
+    <div
       className="gen-result-wrapper"
+      data-enter={reducedMotion ? undefined : true}
       data-testid={`generation-card-${asset.id}`}
-      initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={macTransition(reducedMotion, { duration: 0.28, ease: MAC_EASE })}
     >
       <LuminousFrame
         state={asset.state}
@@ -75,29 +70,17 @@ export const GenerationResultCard: React.FC<GenerationResultCardProps> = ({
               </div>
             )}
 
-            <AnimatePresence initial={false}>
-              {asset.state === 'success' && asset.imageUrl && (
-                <motion.div
-                  key="gen-image"
-                  className="gen-result-img-wrap"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={macTransition(reducedMotion, { duration: 0.25, ease: MAC_EASE })}
-                >
-                  <img
-                    src={asset.imageUrl}
-                    alt={`Тестовый результат: ${asset.prompt}`}
-                    className={`gen-result-img ${imageLoaded ? 'gen-result-img--loaded' : ''}`}
-                    data-testid="generation-result-image"
-                    onLoad={() => {
-                      setImageLoaded(true);
-                      onMediaLoad?.();
-                    }}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {asset.state === 'success' && asset.imageUrl && (
+              <div className="gen-result-img-wrap" data-enter={reducedMotion ? undefined : true}>
+                <img
+                  src={asset.imageUrl}
+                  alt={`Тестовый результат: ${asset.prompt}`}
+                  className={`gen-result-img ${imageLoaded ? 'gen-result-img--loaded' : ''}`}
+                  data-testid="generation-result-image"
+                  onLoad={() => setImageLoaded(true)}
+                />
+              </div>
+            )}
           </div>
 
           <div className="gen-result-meta">
@@ -135,6 +118,6 @@ export const GenerationResultCard: React.FC<GenerationResultCardProps> = ({
           </div>
         </div>
       </LuminousFrame>
-    </motion.div>
+    </div>
   );
 };

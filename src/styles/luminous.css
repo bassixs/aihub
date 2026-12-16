@@ -35,6 +35,15 @@
     0 0 44px -10px var(--lum-blue-a);
 }
 
+/* The overlay is large. Keep its two moving groups composited independently
+   of the opaque workspace, without promoting every historical card. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reduced-motion='false']:not([data-perf-tier='lite']) .luminous-frame--overlay > .luminous-ambient,
+  [data-reduced-motion='false'][data-perf-tier='high'] .luminous-frame--overlay > .luminous-sheen-mask {
+    will-change: transform;
+  }
+}
+
 .luminous-frame--result {
   --luminous-rim: 5px;
 }

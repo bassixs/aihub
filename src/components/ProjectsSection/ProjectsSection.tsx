@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, MoreHorizontal, Pencil, Search, Trash2 } from 'lucide-react';
 import { hasActiveDialog } from '../../hooks/useFocusTrap';
 import { useAppStore } from '../../store/useAppStore';
@@ -16,22 +16,175 @@ import { calcPopoverPosition, PopoverLayout } from '../../utils/popoverPosition'
 import { registerSpatialElement } from '../../utils/spatialRegistry';
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog';
 
-export const ProjectsSection: React.FC = () => {
-  const projects = useAppStore(s => s.projects);
-  const searchQuery = useAppStore(s => s.searchQuery);
+type CardData = Pick<Project, 'id' | 'title' | 'initialPrompt' | 'coverUrl'>;
+
+// Keep only presentation fields. A progress update replaces the project, but
+// does not change the grid snapshot unless order or a visible field changes.
+function createCardSelector() {
+  let previous: CardData[] = [];
+  let source: Project[] | undefined;
+  return ({ projects }: { projects: Project[] }) => {
+    if (source === projects) return previous;
+    source = projects;
+    const next = projects.map(({ id, title, initialPrompt, coverUrl }, index) => {
+      const old = previous[index];
+      return old?.id === id && old.title === title && old.initialPrompt === initialPrompt && old.coverUrl === coverUrl
+        ? old : { id, title, initialPrompt, coverUrl };
+    });
+    if (next.length !== previous.length || next.some((card, i) => card !== previous[i])) previous = next;
+    return previous;
+  };
+}
+
+interface CardProps {
+  project: CardData;
+  index: number;
+  isMenuOpen: boolean;
+  renameDraft?: string;
+  setRenameDraft: (value: string) => void;
+  setRenamingId: (id: string | null) => void;
+  toggleMenu: (project: CardData, trigger: HTMLButtonElement) => void;
+}
+
+const ProjectCard = React.memo(React.forwardRef<HTMLElement, CardProps>(function ProjectCard(
+  { project, index, isMenuOpen, renameDraft, setRenameDraft, setRenamingId, toggleMenu }, ref
+) {
+  const isRenaming = renameDraft !== undefined;
+  const isMorphedOut = useAppStore(s => s.hiddenCardProjectId === project.id);
   const reducedMotion = useAppStore(s => s.reducedMotion);
-  const hiddenCardProjectId = useAppStore(s => s.hiddenCardProjectId);
-  const setSearchQuery = useAppStore(s => s.setSearchQuery);
   const openProject = useAppStore(s => s.openProject);
   const renameProject = useAppStore(s => s.renameProject);
+  const register = React.useCallback((el: HTMLElement | null) => {
+    registerSpatialElement(`project-card-${project.id}`, el);
+    if (typeof ref === 'function') ref(el);
+    else if (ref) ref.current = el;
+  }, [project.id, ref]);
+  const commitRename = (id: string) => {
+    if (renameDraft?.trim()) renameProject(id, renameDraft);
+    setRenamingId(null);
+  };
+
+  return (
+    <motion.article
+      ref={register}
+      layoutDependency={index}
+      layout={!reducedMotion}
+      className={`project-card ${isMorphedOut ? 'project-card--morphed-out' : ''}`}
+      data-testid={`project-card-${project.id}`}
+      initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.96 }}
+      animate={{
+        opacity: isMorphedOut ? 0 : 1,
+        y: 0,
+        scale: isMorphedOut ? 0.96 : 1,
+      }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+      transition={macTransition(reducedMotion, {
+        ...MAC_SPRING_MICRO,
+        delay: reducedMotion || isMorphedOut ? 0 : Math.min(index, 6) * 0.03,
+      })}
+    >
+      {project.coverUrl && (
+        <img src={project.coverUrl} alt="" className="project-card-bg" />
+      )}
+
+      <div
+        className="project-card-hit-area"
+        role="button"
+        tabIndex={0}
+        aria-label={`Открыть проект ${project.title}`}
+        onClick={() => {
+          if (!isRenaming && !isMenuOpen) openProject(project.id);
+        }}
+        onKeyDown={e => {
+          if ((e.key === 'Enter' || e.key === ' ') && !isRenaming) {
+            e.preventDefault();
+            openProject(project.id);
+          }
+        }}
+      />
+
+      <div className="project-card-top">
+        <span />
+        <span className="project-card-brand">Nova</span>
+      </div>
+
+      <div className="project-card-bottom">
+        {isRenaming ? (
+          <input
+            type="text"
+            className="project-card-rename-input"
+            aria-label="Новое название проекта"
+            data-testid="project-rename-input"
+            value={renameDraft}
+            autoFocus
+            onChange={e => setRenameDraft(e.target.value)}
+            onBlur={() => commitRename(project.id)}
+            onKeyDown={e => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                commitRename(project.id);
+              } else if (e.key === 'Escape') {
+                e.stopPropagation();
+                setRenamingId(null);
+              }
+            }}
+          />
+        ) : (
+          <h3
+            className="project-card-title"
+            title={project.title}
+            data-testid="project-card-title"
+          >
+            {project.title}
+          </h3>
+        )}
+
+        <div className="project-card-actions">
+          <motion.button
+            type="button"
+            className="project-open-btn"
+            data-testid="project-open-btn"
+            whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+            transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+            onClick={() => openProject(project.id)}
+          >
+            <ArrowUpRight size={14} />
+            <span>Открыть</span>
+          </motion.button>
+
+          <motion.button
+            type="button"
+            className="project-menu-btn"
+            aria-label={`Действия для проекта ${project.title}`}
+            aria-haspopup="menu"
+            aria-expanded={isMenuOpen}
+            data-testid="project-menu-btn"
+            whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+            transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
+            onClick={e => toggleMenu(project, e.currentTarget)}
+          >
+            <MoreHorizontal size={16} />
+          </motion.button>
+        </div>
+      </div>
+    </motion.article>
+  );
+}));
+
+export const ProjectsSection = React.memo(function ProjectsSection() {
+  const selectCards = React.useMemo(createCardSelector, []);
+  const projects = useAppStore(selectCards);
+  const searchQuery = useAppStore(s => s.searchQuery);
+  const reducedMotion = useAppStore(s => s.reducedMotion);
+  const setSearchQuery = useAppStore(s => s.setSearchQuery);
   const deleteProject = useAppStore(s => s.deleteProject);
 
-  const [menuState, setMenuState] = useState<{ project: Project; layout: PopoverLayout; trigger: HTMLButtonElement } | null>(
+  const [menuState, setMenuState] = useState<{ project: CardData; layout: PopoverLayout; trigger: HTMLButtonElement } | null>(
     null
   );
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
-  const [pendingDelete, setPendingDelete] = useState<Project | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<CardData | null>(null);
   const deleteMenuTriggerRef = useRef<HTMLButtonElement>(null);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -73,25 +226,7 @@ export const ProjectsSection: React.FC = () => {
     };
   }, [projects.length, menuState, renamingId]);
 
-  if (projects.length === 0) {
-    return null;
-  }
-
-  const q = searchQuery.trim().toLowerCase();
-  const filtered = q
-    ? projects.filter(
-        p => p.title.toLowerCase().includes(q) || p.initialPrompt.toLowerCase().includes(q)
-      )
-    : projects;
-
-  const commitRename = (id: string) => {
-    if (renameDraft.trim()) {
-      renameProject(id, renameDraft);
-    }
-    setRenamingId(null);
-  };
-
-  const toggleMenu = (project: Project, triggerEl: HTMLButtonElement) => {
+  const toggleMenu = React.useCallback((project: CardData, triggerEl: HTMLButtonElement) => {
     if (menuState?.project.id === project.id) {
       setMenuState(null);
       return;
@@ -105,7 +240,18 @@ export const ProjectsSection: React.FC = () => {
       gap: 8,
     });
     setMenuState({ project, layout, trigger: triggerEl });
-  };
+  }, [menuState]);
+
+  if (projects.length === 0) {
+    return null;
+  }
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = q
+    ? projects.filter(
+        p => p.title.toLowerCase().includes(q) || p.initialPrompt.toLowerCase().includes(q)
+      )
+    : projects;
 
   return (
     <motion.section
@@ -145,123 +291,22 @@ export const ProjectsSection: React.FC = () => {
           По запросу «{searchQuery}» проекты не найдены.
         </p>
       ) : (
-        <LayoutGroup>
-          <div className="projects-grid">
-            <AnimatePresence mode="popLayout" initial={false}>
-              {filtered.map((project, index) => {
-                const isRenaming = renamingId === project.id;
-                const isMenuOpen = menuState?.project.id === project.id;
-                const isMorphedOut = hiddenCardProjectId === project.id;
-
-                return (
-                  <motion.article
-                    key={project.id}
-                    ref={el => registerSpatialElement(`project-card-${project.id}`, el)}
-                    layout={!reducedMotion}
-                    className={`project-card ${isMorphedOut ? 'project-card--morphed-out' : ''}`}
-                    data-testid={`project-card-${project.id}`}
-                    initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.96 }}
-                    animate={{
-                      opacity: isMorphedOut ? 0 : 1,
-                      y: 0,
-                      scale: isMorphedOut ? 0.96 : 1,
-                    }}
-                    exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
-                    transition={macTransition(reducedMotion, {
-                      ...MAC_SPRING_MICRO,
-                      delay: reducedMotion || isMorphedOut ? 0 : Math.min(index, 6) * 0.03,
-                    })}
-                  >
-                    {project.coverUrl && (
-                      <img src={project.coverUrl} alt="" className="project-card-bg" />
-                    )}
-
-                    <div
-                      className="project-card-hit-area"
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Открыть проект ${project.title}`}
-                      onClick={() => {
-                        if (!isRenaming && !isMenuOpen) openProject(project.id);
-                      }}
-                      onKeyDown={e => {
-                        if ((e.key === 'Enter' || e.key === ' ') && !isRenaming) {
-                          e.preventDefault();
-                          openProject(project.id);
-                        }
-                      }}
-                    />
-
-                    <div className="project-card-top">
-                      <span />
-                      <span className="project-card-brand">Nova</span>
-                    </div>
-
-                    <div className="project-card-bottom">
-                      {isRenaming ? (
-                        <input
-                          type="text"
-                          className="project-card-rename-input"
-                          aria-label="Новое название проекта"
-                          data-testid="project-rename-input"
-                          value={renameDraft}
-                          autoFocus
-                          onChange={e => setRenameDraft(e.target.value)}
-                          onBlur={() => commitRename(project.id)}
-                          onKeyDown={e => {
-                            if (e.key === 'Enter') {
-                              e.preventDefault();
-                              commitRename(project.id);
-                            } else if (e.key === 'Escape') {
-                              e.stopPropagation();
-                              setRenamingId(null);
-                            }
-                          }}
-                        />
-                      ) : (
-                        <h3
-                          className="project-card-title"
-                          title={project.title}
-                          data-testid="project-card-title"
-                        >
-                          {project.title}
-                        </h3>
-                      )}
-
-                      <div className="project-card-actions">
-                        <motion.button
-                          type="button"
-                          className="project-open-btn"
-                          data-testid="project-open-btn"
-                          whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-                          transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                          onClick={() => openProject(project.id)}
-                        >
-                          <ArrowUpRight size={14} />
-                          <span>Открыть</span>
-                        </motion.button>
-
-                        <motion.button
-                          type="button"
-                          className="project-menu-btn"
-                          aria-label={`Действия для проекта ${project.title}`}
-                          aria-haspopup="menu"
-                          aria-expanded={isMenuOpen}
-                          data-testid="project-menu-btn"
-                          whileTap={reducedMotion ? undefined : { scale: 0.92 }}
-                          transition={macTransition(reducedMotion, MAC_SPRING_PRESS)}
-                          onClick={e => toggleMenu(project, e.currentTarget)}
-                        >
-                          <MoreHorizontal size={16} />
-                        </motion.button>
-                      </div>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-        </LayoutGroup>
+        <div className="projects-grid">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {filtered.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                isMenuOpen={menuState?.project.id === project.id}
+                renameDraft={renamingId === project.id ? renameDraft : undefined}
+                setRenameDraft={setRenameDraft}
+                setRenamingId={setRenamingId}
+                toggleMenu={toggleMenu}
+              />
+            ))}
+          </AnimatePresence>
+        </div>
       )}
 
       {createPortal(
@@ -359,4 +404,4 @@ export const ProjectsSection: React.FC = () => {
       />
     </motion.section>
   );
-};
+});

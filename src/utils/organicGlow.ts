@@ -1,5 +1,5 @@
 import { LuminousState } from '../types/project';
-import { getPerformanceTier, onPerformanceTierChange, recordFrameSample } from './performanceGovernor';
+import { getPerformanceTier, onPerformanceTierChange, recordFrameSample, glowFrameStride } from './performanceGovernor';
 
 /**
  * C2-гладкий одномерный шум (Stage 01.4 — Zero-Blur, Unified Single-rAF Scheduler).
@@ -141,7 +141,8 @@ interface GlowInstance {
 const activeInstances = new Set<GlowInstance>();
 let sharedRafId: number | null = null;
 let sharedLastTs: number | null = null;
-let balancedTickToggle = false;
+let pendingSeconds = 0;
+let pendingFrames = 0;
 let visibilityBound = false;
 
 function hasAnyActiveInstance(): boolean {
@@ -160,6 +161,8 @@ function stopSharedLoop() {
   }
   sharedRafId = null;
   sharedLastTs = null;
+  pendingSeconds = 0;
+  pendingFrames = 0;
 }
 
 function sharedTick(ts: number) {
@@ -173,19 +176,17 @@ function sharedTick(ts: number) {
   const tier = recordFrameSample(rawDtMs);
   const dtSec = clamp(rawDtMs / 1000, 0.001, 0.05);
 
-  if (tier === 'lite') {
-    for (const inst of activeInstances) {
-      if (inst.isActive()) inst.step(dtSec, true);
-    }
-    stopSharedLoop();
-    return;
+  // The tier listener paints the static frame once on entry to lite.
+  // Keep the single clock running so the governor can observe recovery.
+  if (tier !== 'lite') {
+    pendingSeconds += dtSec;
+    pendingFrames++;
   }
-
-  balancedTickToggle = !balancedTickToggle;
-  const shouldDrawThisFrame = tier === 'high' || balancedTickToggle;
-
-  if (shouldDrawThisFrame) {
-    const stepDt = tier === 'balanced' ? Math.min(0.05, dtSec * 2) : dtSec;
+  const stride = Math.max(glowFrameStride(), tier === 'balanced' ? 2 : 1);
+  if (tier !== 'lite' && pendingFrames >= stride) {
+    const stepDt = Math.min(0.1, pendingSeconds);
+    pendingSeconds = 0;
+    pendingFrames = 0;
     for (const inst of activeInstances) {
       if (inst.isActive()) {
         inst.step(stepDt, false);
@@ -210,22 +211,18 @@ function ensureSharedLoop() {
     });
     onPerformanceTierChange(tier => {
       if (tier === 'lite') {
+        pendingSeconds = 0;
+        pendingFrames = 0;
         for (const inst of activeInstances) {
           if (inst.isActive()) inst.step(0.016, true);
         }
-        stopSharedLoop();
-      } else {
-        ensureSharedLoop();
       }
+      ensureSharedLoop();
     });
   }
 
   if (!hasAnyActiveInstance()) {
     stopSharedLoop();
-    return;
-  }
-
-  if (getPerformanceTier() === 'lite') {
     return;
   }
 
@@ -310,34 +307,37 @@ export function createOrganicGlowController(
   }
 
   const onMqlChange = () => {
-    renderStep(0.016, isReducedActive());
+    renderStep(0.016, isReducedActive() || getPerformanceTier() === 'lite');
     ensureSharedLoop();
   };
   mql?.addEventListener?.('change', onMqlChange);
 
-  renderStep(0.016, isReducedActive());
+  renderStep(0.016, isReducedActive() || getPerformanceTier() === 'lite');
   ensureSharedLoop();
 
   return {
     setState(next: LuminousState) {
+      if (currentState === next) return;
       currentState = next;
       if (isReducedActive() || paused || getPerformanceTier() === 'lite') {
         renderStep(0.016, true);
       }
     },
     setReducedMotion(next: boolean) {
+      if (next === reducedMotion) return;
       reducedMotion = next;
-      renderStep(0.016, isReducedActive());
+      renderStep(0.016, isReducedActive() || getPerformanceTier() === 'lite');
       ensureSharedLoop();
     },
     setPaused(nextPaused: boolean) {
+      if (paused === nextPaused) return;
       paused = nextPaused;
       ensureSharedLoop();
     },
     setFlows(nextFlows: Array<HTMLElement | null>) {
       flows = nextFlows;
       if (nextFlows.some(Boolean)) {
-        renderStep(0.016, isReducedActive());
+        renderStep(0.016, isReducedActive() || getPerformanceTier() === 'lite');
       }
     },
     destroy() {

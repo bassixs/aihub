@@ -6,6 +6,14 @@ const sampleBuffer: number[] = [];
 const tierListeners = new Set<PerformanceTierListener>();
 let currentTier: PerformanceTier = 'high';
 let goodStreak = 0;
+// Separate the decorative update rate from the set of visible layers.
+// On a missed frame budget restore all layers before probing full cadence.
+let stride = 1;
+let headroom = 0;
+
+export function glowFrameStride(): number {
+  return stride;
+}
 
 declare global {
   interface Window {
@@ -42,6 +50,8 @@ export function getPerformanceTier(): PerformanceTier {
 export function setPerformanceTier(tier: PerformanceTier): void {
   const prev = currentTier;
   sampleBuffer.length = 0;
+  stride = 1;
+  headroom = 0;
   currentTier = tier;
   goodStreak = 0;
   if (prev !== tier) {
@@ -52,15 +62,7 @@ export function setPerformanceTier(tier: PerformanceTier): void {
 }
 
 export function resetPerformanceGovernor(): void {
-  const prev = currentTier;
-  sampleBuffer.length = 0;
-  currentTier = 'high';
-  goodStreak = 0;
-  if (prev !== 'high') {
-    notifyTierChange('high');
-  } else {
-    applyTierToDom('high');
-  }
+  setPerformanceTier('high');
 }
 
 if (typeof window !== 'undefined') {
@@ -98,8 +100,21 @@ export function recordFrameSample(dtMs: number): PerformanceTier {
   }
   const avg = sum / sampleBuffer.length;
 
+  // Back off only the slow decorative drift when the renderer misses
+  // vsync. Interactive motion and the set of light layers are independent.
+  if (avg > 20 || currentTier === 'lite') {
+    stride = Math.max(stride, avg > 25 ? 3 : 2);
+    headroom = 0;
+  } else {
+    headroom = avg < 18.5 ? headroom + 1 : 0;
+    if (headroom >= 180) {
+      stride = Math.max(1, stride - 1);
+      headroom = 0;
+    }
+  }
+
   if (currentTier === 'high') {
-    if (avg > 26 || over34 >= 6) {
+    if (avg > 32 || over34 >= 8) {
       currentTier = 'balanced';
       goodStreak = 0;
       notifyTierChange(currentTier);
@@ -109,7 +124,7 @@ export function recordFrameSample(dtMs: number): PerformanceTier {
       currentTier = 'lite';
       goodStreak = 0;
       notifyTierChange(currentTier);
-    } else if (avg < 18.5 && over34 === 0) {
+    } else if (avg < 20 && over34 <= 1) {
       goodStreak += 1;
       if (goodStreak >= 90) {
         currentTier = 'high';

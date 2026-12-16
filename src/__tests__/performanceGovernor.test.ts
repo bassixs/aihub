@@ -1,0 +1,121 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import { createOrganicGlowController } from '../utils/organicGlow';
+import {
+  getPerformanceTier, glowFrameStride, onPerformanceTierChange, recordFrameSample,
+  resetPerformanceGovernor, setPerformanceTier,
+} from '../utils/performanceGovernor';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  resetPerformanceGovernor();
+});
+
+function clock() {
+  let id = 0;
+  let time = 0;
+  const pending = new Map<number, FrameRequestCallback>();
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    pending.set(++id, callback);
+    return id;
+  });
+  vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(key => { pending.delete(key); });
+  return {
+    pending,
+    frames(count: number, dt: number) {
+      for (let i = 0; i < count; i++) {
+        expect(pending.size).toBe(1);
+        const [[key, run]] = pending;
+        pending.delete(key);
+        run(time += dt);
+      }
+    },
+  };
+}
+
+function glow() {
+  const orb = document.createElement('span');
+  const controller = createOrganicGlowController({
+    container: null, orbs: [orb], caustics: [], flows: [],
+  }, 'idle', false);
+  return { orb, controller };
+}
+
+it('samples lite without drawing and recovers three times on the same clock', () => {
+  const { frames, pending } = clock();
+  const { orb, controller } = glow();
+  const tiers: string[] = [];
+  const unsubscribe = onPerformanceTierChange(tier => tiers.push(tier));
+  try {
+    for (let n = 0; n < 3; n++) {
+      frames(22, 65);
+      expect(getPerformanceTier()).toBe('lite');
+      const frozen = orb.style.cssText;
+      frames(25, 65);
+      expect(orb.style.cssText).toBe(frozen);
+      frames(50, 16.67);
+      expect(getPerformanceTier()).toBe('lite');
+      frames(120, 16.67);
+      expect(getPerformanceTier()).toBe('balanced');
+      frames(120, 16.67);
+      expect(getPerformanceTier()).toBe('high');
+      expect(orb.style.cssText).not.toBe(frozen);
+    }
+    expect(tiers).toEqual(Array(3).fill(['balanced', 'lite', 'balanced', 'high']).flat());
+  } finally {
+    unsubscribe();
+    controller.destroy();
+  }
+  expect(pending.size).toBe(0);
+});
+
+it('pauses in hidden documents and respects explicit and system motion preferences', () => {
+  const { frames, pending } = clock();
+  const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+  const media = Object.assign(new EventTarget(), { matches: false });
+  vi.spyOn(window, 'matchMedia').mockReturnValue(media as MediaQueryList);
+  const { controller } = glow();
+  try {
+    setPerformanceTier('lite');
+    frames(1, 17);
+    visibility.mockReturnValue('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(pending.size).toBe(0);
+    visibility.mockReturnValue('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
+    frames(1, 10000);
+    controller.setReducedMotion(true);
+    expect(pending.size).toBe(0);
+    media.matches = true;
+    media.dispatchEvent(new Event('change'));
+    controller.setReducedMotion(false);
+    expect(pending.size).toBe(0);
+    media.matches = false;
+    media.dispatchEvent(new Event('change'));
+    frames(1, 17);
+    setPerformanceTier('balanced');
+    expect(getPerformanceTier()).toBe('balanced');
+    setPerformanceTier('high');
+    expect(getPerformanceTier()).toBe('high');
+  } finally {
+    controller.destroy();
+  }
+});
+
+it('ignores a tab gap and isolated slow frames without switching quality', () => {
+  for (let i = 0; i < 300; i++) {
+    recordFrameSample(i % 40 === 0 ? 80 : 16.67);
+    recordFrameSample(2000);
+    expect(getPerformanceTier()).toBe('high');
+  }
+});
+
+it('restores full light cadence after sustained headroom or a manual override', () => {
+  for (let i = 0; i < 40; i++) recordFrameSample(24);
+  expect(glowFrameStride()).toBe(2);
+  for (let i = 0; i < 220; i++) recordFrameSample(16.67);
+  expect(glowFrameStride()).toBe(1);
+  for (let i = 0; i < 40; i++) recordFrameSample(60);
+  expect(glowFrameStride()).toBe(3);
+  setPerformanceTier('high');
+  expect(glowFrameStride()).toBe(1);
+});

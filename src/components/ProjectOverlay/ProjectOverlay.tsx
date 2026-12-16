@@ -15,7 +15,7 @@ import {
 import { resolveModel } from '../../data/models';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAppStore } from '../../store/useAppStore';
-import { LuminousState } from '../../types/project';
+import { LuminousState, ProjectMessage } from '../../types/project';
 import {
   filesToAttachments,
   getSpeechRecognitionCtor,
@@ -23,7 +23,6 @@ import {
 } from '../../utils/fileAttachments';
 import {
   MAC_EASE,
-  MAC_SPRING_MICRO,
   MAC_SPRING_PRESS,
   MAC_SPRING_SPATIAL_WINDOW,
   macTransition,
@@ -80,11 +79,77 @@ function computeFlipDelta(fromRect: SpatialRect, toRect: SpatialRect, opacity = 
   };
 }
 
+type ModelError = { projectId: string; modelId: string; assetId?: string };
+
+interface HistoryProps {
+  projectId: string;
+  messages: ProjectMessage[];
+  reducedMotion: boolean;
+  isTransitioning: boolean;
+  modelError: ModelError | null;
+  handleRetry: (assetId: string) => void;
+  cancelGeneration: (projectId: string, assetId: string) => void;
+}
+
+const MessageRow = React.memo(function MessageRow({
+  projectId, msg, reducedMotion, isTransitioning, modelError, handleRetry, cancelGeneration,
+}: Omit<HistoryProps, 'messages'> & { msg: ProjectMessage }) {
+  return (
+    <div
+      data-enter={reducedMotion ? undefined : true}
+      className={`chat-row ${msg.role === 'user' ? 'chat-row--user' : 'chat-row--assistant'}`}
+    >
+      <span className="chat-author">{msg.role === 'user' ? 'Вы' : 'Nova One'}</span>
+
+      {msg.role === 'user' ? (
+        <div className="chat-bubble-user">
+          <div>{msg.text}</div>
+          {msg.attachments && msg.attachments.length > 0 && (
+            <div className="chat-attachments">
+              {msg.attachments.map(att => (
+                <AttachmentChip key={att.id} attachment={att} />
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+          <div className="chat-bubble-assistant">{msg.text}</div>
+          {msg.generation && (
+            <GenerationResultCard
+              asset={msg.generation}
+              paused={isTransitioning}
+              onCancel={() => cancelGeneration(projectId, msg.generation!.id)}
+              onRetry={() => handleRetry(msg.generation!.id)}
+            />
+          )}
+          {modelError?.projectId === projectId && modelError.assetId && modelError.assetId === msg.generation?.id && (
+            <p role="alert" className="chat-bubble-assistant">
+              Повтор недоступен. Исходная модель «{modelError.modelId}» отсутствует в каталоге.
+            </p>
+          )}
+        </>
+      )}
+    </div>
+  );
+});
+
+const MessageHistory = React.memo(function MessageHistory({ messages, ...props }: HistoryProps) {
+  return (
+    <>
+      {messages.map(msg => (
+        <MessageRow key={msg.id} {...props} msg={msg}
+          isTransitioning={Boolean(msg.generation) && props.isTransitioning}
+          modelError={props.modelError?.assetId === msg.generation?.id ? props.modelError : null}
+        />
+      ))}
+    </>
+  );
+});
+
 export const ProjectOverlay: React.FC = () => {
   const activeProjectId = useAppStore(s => s.activeProjectId);
   const overlayOrigin = useAppStore(s => s.overlayOrigin);
-  const projects = useAppStore(s => s.projects);
-  const draftsByProjectId = useAppStore(s => s.draftsByProjectId);
   const adapterOutcomeMode = useAppStore(s => s.adapterOutcomeMode);
   const reducedMotion = useReducedDialogMotion();
 
@@ -115,7 +180,7 @@ export const ProjectOverlay: React.FC = () => {
   const [voiceHint, setVoiceHint] = useState('');
   const [attachmentNotice, setAttachmentNotice] = useState<{ projectId: string; text: string } | null>(null);
   const [isListening, setIsListening] = useState(false);
-  const [modelError, setModelError] = useState<{ projectId: string; modelId: string; assetId?: string } | null>(null);
+  const [modelError, setModelError] = useState<ModelError | null>(null);
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const modelBtnRef = useRef<HTMLButtonElement>(null);
@@ -127,9 +192,7 @@ export const ProjectOverlay: React.FC = () => {
   const closingPoseRef = useRef<FlipTransformPose | null>(null);
   const isClosing = Boolean(!activeProjectId && renderedProjectId);
 
-  const renderedProjectExists = renderedProjectId
-    ? projects.some(p => p.id === renderedProjectId)
-    : false;
+  const renderedProjectExists = useAppStore(s => Boolean(renderedProjectId && s.projects.some(p => p.id === renderedProjectId)));
 
   const clearClose = useCallback(() => {
     closingPoseRef.current = null;
@@ -196,9 +259,10 @@ export const ProjectOverlay: React.FC = () => {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const project = projects.find(p => p.id === (activeProjectId ?? renderedProjectId));
+  const projectId = activeProjectId ?? renderedProjectId;
+  const project = useAppStore(s => s.projects.find(p => p.id === projectId));
   const isOpenActive = Boolean(project && activeProjectId);
-  const draft = project ? draftsByProjectId[project.id] ?? EMPTY_DRAFT : EMPTY_DRAFT;
+  const draft = useAppStore(s => projectId ? s.draftsByProjectId[projectId] ?? EMPTY_DRAFT : EMPTY_DRAFT);
 
   useFocusTrap(overlayRef, isOpenActive, {
     layer: 'project',
@@ -219,6 +283,16 @@ export const ProjectOverlay: React.FC = () => {
     },
   });
 
+  const initialScroll = useRef(false);
+  // Open at the latest exchange. New messages still scroll smoothly.
+  useLayoutEffect(() => {
+    const el = workspaceRef.current;
+    if (el && project?.id) {
+      el.scrollTop = el.scrollHeight;
+      initialScroll.current = true;
+    }
+  }, [project?.id]);
+
   const scrollToBottom = useCallback(() => {
     const el = workspaceRef.current;
     if (!el) return;
@@ -234,7 +308,7 @@ export const ProjectOverlay: React.FC = () => {
 
   const resizeTextarea = useCallback(() => {
     const ta = textareaRef.current;
-    if (!ta) return;
+    if (!ta || window.CSS?.supports?.('field-sizing', 'content')) return;
     ta.style.height = 'auto';
     ta.style.height = `${Math.min(136, Math.max(24, ta.scrollHeight))}px`;
   }, []);
@@ -254,6 +328,10 @@ export const ProjectOverlay: React.FC = () => {
 
   useEffect(() => {
     if (!project || isClosing) return;
+    if (initialScroll.current) {
+      initialScroll.current = false;
+      return;
+    }
     const raf = requestAnimationFrame(scrollToBottom);
     return () => cancelAnimationFrame(raf);
   }, [project?.id, project?.messages.length, lastGenState, isClosing, scrollToBottom]);
@@ -261,6 +339,14 @@ export const ProjectOverlay: React.FC = () => {
   useEffect(() => {
     return () => recognitionRef.current?.stop();
   }, []);
+
+  const handleRetry = useCallback((assetId: string) => {
+    if (!projectId) return;
+    const result = retryGeneration(projectId, assetId);
+    setModelError(!result.ok && result.reason === 'model-unavailable'
+      ? { projectId, assetId, modelId: result.modelId }
+      : null);
+  }, [projectId, retryGeneration]);
 
   if (!project) {
     return null;
@@ -298,13 +384,6 @@ export const ProjectOverlay: React.FC = () => {
     clearProjectDraft(project.id);
     setAttachmentNotice(null);
     setVoiceHint('');
-  };
-
-  const handleRetry = (assetId: string) => {
-    const result = retryGeneration(project.id, assetId);
-    setModelError(!result.ok && result.reason === 'model-unavailable'
-      ? { projectId: project.id, assetId, modelId: result.modelId }
-      : null);
   };
 
   const handleFiles = async (fileList: FileList | null) => {
@@ -598,48 +677,15 @@ export const ProjectOverlay: React.FC = () => {
                 ref={workspaceRef}
                 data-testid="overlay-workspace"
               >
-                {project.messages.map(msg => (
-                  <motion.div
-                    key={msg.id}
-                    className={`chat-row ${msg.role === 'user' ? 'chat-row--user' : 'chat-row--assistant'}`}
-                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={macTransition(reducedMotion, MAC_SPRING_MICRO)}
-                  >
-                    <span className="chat-author">{msg.role === 'user' ? 'Вы' : 'Nova One'}</span>
-
-                    {msg.role === 'user' ? (
-                      <div className="chat-bubble-user">
-                        <div>{msg.text}</div>
-                        {msg.attachments && msg.attachments.length > 0 && (
-                          <div className="chat-attachments">
-                            {msg.attachments.map(att => (
-                              <AttachmentChip key={att.id} attachment={att} />
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <>
-                        <div className="chat-bubble-assistant">{msg.text}</div>
-                        {msg.generation && (
-                          <GenerationResultCard
-                            asset={msg.generation}
-                            paused={isTransitioning}
-                            onCancel={() => cancelGeneration(project.id, msg.generation!.id)}
-                            onRetry={() => handleRetry(msg.generation!.id)}
-                            onMediaLoad={scrollToBottom}
-                          />
-                        )}
-                        {modelError?.projectId === project.id && modelError.assetId && modelError.assetId === msg.generation?.id && (
-                          <p role="alert" className="chat-bubble-assistant">
-                            Повтор недоступен. Исходная модель «{modelError.modelId}» отсутствует в каталоге.
-                          </p>
-                        )}
-                      </>
-                    )}
-                  </motion.div>
-                ))}
+                <MessageHistory
+                  projectId={project.id}
+                  messages={project.messages}
+                  reducedMotion={reducedMotion}
+                  isTransitioning={isTransitioning}
+                  modelError={modelError}
+                  handleRetry={handleRetry}
+                  cancelGeneration={cancelGeneration}
+                />
               </div>
 
               <footer className="overlay-footer">

@@ -244,7 +244,12 @@ async function draftProbe(page) {
   const input = testId(page, 'overlay-prompt-input');
   const workspace = testId(page, 'overlay-workspace');
   const height = () => input.evaluate(el => el.clientHeight);
-  const single = await height();
+  const empty = await height();
+  // On narrow screens the placeholder wraps to multiple lines.
+  const single = await input.evaluate(el => {
+    const css = getComputedStyle(el);
+    return Math.round(parseFloat(css.lineHeight) + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom));
+  });
   await workspace.evaluate(el => { el.scrollTop = 500; });
   const draft = Array(14).fill('Проверка черновика').join('\n');
   await waitForPhase(page, 'draft', 500, async () => {
@@ -257,6 +262,8 @@ async function draftProbe(page) {
   assert.equal(saved.state.draftsByProjectId[focusId].text, draft);
   const scrollTop = await workspace.evaluate(el => el.scrollTop);
   assert(Math.abs(scrollTop - 500) < 2);
+  await input.fill('');
+  await page.waitForFunction(h => document.querySelector('.overlay-composer-textarea').clientHeight === h, empty);
   await input.fill('Снова одна строка');
   await page.waitForFunction(h => document.querySelector('.overlay-composer-textarea').clientHeight === h, single);
   await testId(page, 'overlay-file-input').setInputFiles({
@@ -270,7 +277,7 @@ async function draftProbe(page) {
   assert.equal(latest.text, 'Снова одна строка');
   assert.equal(latest.attachments[0].name, 'probe.png');
   assert.equal(final.state.projects.find(p => p.id === focusId).messages.length, 246);
-  return { single, expanded, scrollTop, stored: latest.attachments[0].name };
+  return { empty, single, expanded, scrollTop, stored: latest.attachments[0].name };
 }
 
 async function governor(page) {
@@ -431,7 +438,7 @@ try {
       const context = await browser.newContext({ viewport, reducedMotion: 'no-preference', deviceScaleFactor: 1 });
       const errors = [];
       try {
-        await context.addInitScript(installObservers, { snapshot: fixture, recordStates: mode === 'trace' });
+        await context.addInitScript(installObservers, { snapshot: fixture, recordStates: mode === 'trace' || process.env.NOVA_STATES === '1' });
         if (high) await context.addInitScript(() => {
           // Reset the existing diagnostic override before each frame in both revisions.
           requestAnimationFrame(function pin() {
@@ -457,6 +464,21 @@ try {
           await cdp.send('Profiler.start');
         }
         const saved = mode === 'governor' ? await governor(page) : await workload(page);
+        if (mode !== 'governor' && process.env.NOVA_STATES === '1') {
+          const geometry = await page.evaluate(() => {
+            const workspace = document.querySelector('.overlay-workspace');
+            return {
+              bottomGap: workspace.scrollHeight - workspace.clientHeight - workspace.scrollTop,
+              overflow: workspace.scrollWidth - workspace.clientWidth,
+              pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            };
+          });
+          assert(Math.abs(geometry.bottomGap) < 2);
+          assert.equal(geometry.overflow, 0);
+          assert.equal(geometry.pageOverflow, 0);
+          saved.geometry = geometry;
+          if (repeat === 1 && cpu === 1) await page.screenshot({ path: resolve(output, 'workspace.png') });
+        }
         if (mode === 'react' && process.env.NOVA_DRAFT === '1') saved.probe = await draftProbe(page);
         const data = await page.evaluate(() => window.__novaMeasure.data);
         if (finishTrace) {

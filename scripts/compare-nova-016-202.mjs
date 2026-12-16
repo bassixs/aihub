@@ -3,7 +3,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const directory = resolve(process.argv[2] ?? 'docs/audits/NOVA-016-202-phase-2');
-const read = async name => JSON.parse(await readFile(resolve(directory, name + '.json'), 'utf8'));
+// Reuse the immutable paired baseline for follow-up measurements.
+const baseline = resolve(process.argv[3] ?? directory);
+const read = async name => {
+  const root = name.startsWith('before/') ? baseline : directory;
+  return JSON.parse(await readFile(resolve(root, name + '.json'), 'utf8'));
+};
 
 function stats(samples) {
   const values = samples.filter(Number.isFinite);

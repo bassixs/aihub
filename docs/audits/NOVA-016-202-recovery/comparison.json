@@ -1,0 +1,6949 @@
+{
+  "reference": {
+    "node": "v22.12.0",
+    "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+    "osRelease": "10.0.19045",
+    "chromium": "159.0.8154.6",
+    "headless": true,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "fixtureSha256": "bbaa1da956dfc846d30247fe65bcf21b988481113f339f96c3c5651b1d8d1a55",
+    "phaseMs": {
+      "grid": 1800,
+      "history": 1800,
+      "parallel": 5500,
+      "recovery": 2400
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)"
+  },
+  "summary": {
+    "before": {
+      "sha": "ef6edad774abb803c5d821f05630f1d2768f2beb",
+      "production": {
+        "1": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 1852.6999999284744,
+            "min": 1822.3999999761581,
+            "max": 2252.899999976158,
+            "mad": 30.299999952316284
+          },
+          "grid": {
+            "ms": {
+              "median": 2587.100000023842,
+              "min": 2532.399999976158,
+              "max": 2949.2000000476837,
+              "mad": 54.700000047683716
+            },
+            "fps": {
+              "median": 35.763957878005165,
+              "min": 28.875721893047324,
+              "max": 39.77233765343208,
+              "mad": 0.4781393313533471
+            },
+            "p95FrameMs": {
+              "median": 66.69999999999982,
+              "min": 50.09999999999991,
+              "max": 83.39999999999964,
+              "mad": 0.09999999999990905
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 106,
+              "min": 99,
+              "max": 139,
+              "mad": 5
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "history": {
+            "ms": {
+              "median": 1846.4000000953674,
+              "min": 1820.1000000238419,
+              "max": 2164.899999976158,
+              "mad": 26.300000071525574
+            },
+            "fps": {
+              "median": 15.536269152469732,
+              "min": 14.312451833094796,
+              "max": 18.88993832990722,
+              "mad": 1.2238173193749358
+            },
+            "p95FrameMs": {
+              "median": 83.39999999999964,
+              "min": 66.70000000000073,
+              "max": 133.30000000000018,
+              "mad": 16.69999999999891
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 62,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "parallel": {
+            "ms": {
+              "median": 5507.199999928474,
+              "min": 5502,
+              "max": 5517.5,
+              "mad": 5.199999928474426
+            },
+            "fps": {
+              "median": 45.00219522903556,
+              "min": 39.21139501376958,
+              "max": 45.73310161895181,
+              "mad": 0.7309063899162496
+            },
+            "p95FrameMs": {
+              "median": 50.100000000000364,
+              "min": 50,
+              "max": 83.30000000000109,
+              "mad": 9.094947017729282e-13
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 55,
+              "mad": 0
+            },
+            "writes": {
+              "median": 15,
+              "min": 14,
+              "max": 17,
+              "mad": 1
+            },
+            "puts": {
+              "median": 15,
+              "min": 14,
+              "max": 17,
+              "mad": 1
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 15,
+              "min": 14,
+              "max": 17,
+              "mad": 1
+            },
+            "transactionsCompleted": {
+              "median": 15,
+              "min": 14,
+              "max": 17,
+              "mad": 1
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 3.100000023841858,
+              "min": 2.9000000953674316,
+              "max": 6.899999976158142,
+              "mad": 0.19999992847442627
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2411.600000023842,
+              "min": 2411.100000023842,
+              "max": 2415.399999976158,
+              "mad": 0.5
+            },
+            "fps": {
+              "median": 60.00250010417102,
+              "min": 60,
+              "max": 60.00250010417102,
+              "mad": 0
+            },
+            "p95FrameMs": {
+              "median": 16.700000000000728,
+              "min": 16.700000000000728,
+              "max": 16.799999999999272,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          }
+        },
+        "4": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 3382.2000000476837,
+            "min": 3117.1999999284744,
+            "max": 4109.700000047684,
+            "mad": 265.0000001192093
+          },
+          "grid": {
+            "ms": {
+              "median": 4435.5,
+              "min": 4173.200000047684,
+              "max": 5046.799999952316,
+              "mad": 262.2999999523163
+            },
+            "fps": {
+              "median": 19.611505416511022,
+              "min": 13.221056057277684,
+              "max": 22.810671427154617,
+              "mad": 2.163390547874922
+            },
+            "p95FrameMs": {
+              "median": 116.69999999999982,
+              "min": 116.59999999999945,
+              "max": 266.59999999999945,
+              "mad": 0.1000000000003638
+            },
+            "longTasks": {
+              "median": 11,
+              "min": 11,
+              "max": 14,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 1779,
+              "min": 1626,
+              "max": 2468,
+              "mad": 153
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "history": {
+            "ms": {
+              "median": 1825.6000000238419,
+              "min": 1802.2999999523163,
+              "max": 1830.6000000238419,
+              "mad": 5
+            },
+            "fps": {
+              "median": 31.668426023667987,
+              "min": 28.336481831314586,
+              "max": 37.359900373599,
+              "mad": 2.220462865220899
+            },
+            "p95FrameMs": {
+              "median": 66.69999999999982,
+              "min": 66.69999999999982,
+              "max": 83.39999999999964,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 0,
+              "max": 3,
+              "mad": 1
+            },
+            "longTaskMs": {
+              "median": 68,
+              "min": 0,
+              "max": 174,
+              "mad": 68
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "parallel": {
+            "ms": {
+              "median": 5515.799999952316,
+              "min": 5502.100000023842,
+              "max": 5656.800000071526,
+              "mad": 10.099999904632568
+            },
+            "fps": {
+              "median": 16.677241004259947,
+              "min": 8.084364838402529,
+              "max": 23.455824863174353,
+              "mad": 5.323959061198167
+            },
+            "p95FrameMs": {
+              "median": 183.3000000000011,
+              "min": 149.89999999999964,
+              "max": 349.89999999999964,
+              "mad": 33.30000000000109
+            },
+            "longTasks": {
+              "median": 22,
+              "min": 19,
+              "max": 32,
+              "mad": 1
+            },
+            "longTaskMs": {
+              "median": 2522,
+              "min": 1935,
+              "max": 4179,
+              "mad": 406
+            },
+            "writes": {
+              "median": 9,
+              "min": 9,
+              "max": 12,
+              "mad": 0
+            },
+            "puts": {
+              "median": 9,
+              "min": 9,
+              "max": 12,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 9,
+              "min": 9,
+              "max": 12,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 9,
+              "min": 9,
+              "max": 12,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 260,
+              "min": 203.89999997615814,
+              "max": 524.8999999761581,
+              "mad": 56.10000002384186
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2415.7999999523163,
+              "min": 2404.2999999523163,
+              "max": 2416.1999999284744,
+              "mad": 0.20000004768371582
+            },
+            "fps": {
+              "median": 58.75244801866745,
+              "min": 43.21920107418595,
+              "max": 59.583333333333336,
+              "mad": 0.41668402850118724
+            },
+            "p95FrameMs": {
+              "median": 16.799999999999272,
+              "min": 16.700000000000728,
+              "max": 66.69999999999891,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 2,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 111,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          }
+        },
+        "rejected": 1
+      },
+      "high": {
+        "1": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 1833.8999999761581,
+            "min": 1759.8999999761581,
+            "max": 2022.7999999523163,
+            "mad": 26.09999990463257
+          },
+          "grid": {
+            "ms": {
+              "median": 2576,
+              "min": 2495.5,
+              "max": 2755.7000000476837,
+              "mad": 12.600000023841858
+            },
+            "fps": {
+              "median": 36.48747263439552,
+              "min": 26.250656266406658,
+              "max": 38.39999999999999,
+              "mad": 1.1919708500118134
+            },
+            "p95FrameMs": {
+              "median": 66.69999999999982,
+              "min": 66.59999999999991,
+              "max": 100,
+              "mad": 4.547473508864641e-13
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 1,
+              "max": 2,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 105,
+              "min": 100,
+              "max": 192,
+              "mad": 4
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "history": {
+            "ms": {
+              "median": 2434.5,
+              "min": 2223.399999976158,
+              "max": 2907.3000000715256,
+              "mad": 211.10000002384186
+            },
+            "fps": {
+              "median": 13.179343113793223,
+              "min": 12.608695652173912,
+              "max": 14.118311449950587,
+              "mad": 0.5228953567970205
+            },
+            "p95FrameMs": {
+              "median": 100.09999999999945,
+              "min": 83.40000000000055,
+              "max": 150,
+              "mad": 16.600000000000364
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "parallel": {
+            "ms": {
+              "median": 5538.399999976158,
+              "min": 5523.799999952316,
+              "max": 5564.899999976158,
+              "mad": 13.699999928474426
+            },
+            "fps": {
+              "median": 13.455034728535583,
+              "min": 12.805502707449145,
+              "max": 13.7619729164373,
+              "mad": 0.30140757080016733
+            },
+            "p95FrameMs": {
+              "median": 100,
+              "min": 100,
+              "max": 116.69999999999891,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 15,
+              "min": 14,
+              "max": 16,
+              "mad": 1
+            },
+            "puts": {
+              "median": 15,
+              "min": 14,
+              "max": 16,
+              "mad": 1
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 15,
+              "min": 14,
+              "max": 16,
+              "mad": 1
+            },
+            "transactionsCompleted": {
+              "median": 15,
+              "min": 14,
+              "max": 16,
+              "mad": 1
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 3.100000023841858,
+              "min": 2.100000023841858,
+              "max": 3.9000000953674316,
+              "mad": 0.3999999761581421
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2427.899999976158,
+              "min": 2407.7999999523163,
+              "max": 2473.2999999523163,
+              "mad": 20.100000023841858
+            },
+            "fps": {
+              "median": 13.333925952264547,
+              "min": 12.76650070215754,
+              "max": 13.846928499496482,
+              "mad": 0.41725928559788095
+            },
+            "p95FrameMs": {
+              "median": 100,
+              "min": 83.39999999999964,
+              "max": 133.20000000000073,
+              "mad": 16.600000000000364
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          }
+        },
+        "4": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 3070.2000000476837,
+            "min": 2997.100000023842,
+            "max": 3337.1999999284744,
+            "mad": 35.299999952316284
+          },
+          "grid": {
+            "ms": {
+              "median": 4073.399999976158,
+              "min": 3965.100000023842,
+              "max": 4420.600000023842,
+              "mad": 69.39999997615814
+            },
+            "fps": {
+              "median": 22.119393877758565,
+              "min": 20.415784887339722,
+              "max": 22.500387937723062,
+              "mad": 0.38099405996449676
+            },
+            "p95FrameMs": {
+              "median": 116.69999999999982,
+              "min": 100,
+              "max": 133.30000000000018,
+              "mad": 16.599999999999454
+            },
+            "longTasks": {
+              "median": 10,
+              "min": 9,
+              "max": 11,
+              "mad": 1
+            },
+            "longTaskMs": {
+              "median": 1476,
+              "min": 1452,
+              "max": 1605,
+              "mad": 24
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "history": {
+            "ms": {
+              "median": 1929.3000000715256,
+              "min": 1891.0999999046326,
+              "max": 2076.600000023842,
+              "mad": 34.60000014305115
+            },
+            "fps": {
+              "median": 12.972972972972967,
+              "min": 12.777777777777779,
+              "max": 14.087446519878956,
+              "mad": 0.07998477501601187
+            },
+            "p95FrameMs": {
+              "median": 83.40000000000055,
+              "min": 83.39999999999964,
+              "max": 116.59999999999945,
+              "mad": 9.094947017729282e-13
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 1,
+              "max": 3,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 57,
+              "min": 51,
+              "max": 163,
+              "mad": 6
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "parallel": {
+            "ms": {
+              "median": 5570.100000023842,
+              "min": 5551.199999928474,
+              "max": 5592.900000095367,
+              "mad": 4.100000023841858
+            },
+            "fps": {
+              "median": 10.514103400768619,
+              "min": 9.788992821405264,
+              "max": 11.489641085497523,
+              "mad": 0.36255528968167816
+            },
+            "p95FrameMs": {
+              "median": 166.70000000000073,
+              "min": 149.89999999999964,
+              "max": 216.6999999999989,
+              "mad": 16.80000000000109
+            },
+            "longTasks": {
+              "median": 22,
+              "min": 19,
+              "max": 23,
+              "mad": 1
+            },
+            "longTaskMs": {
+              "median": 2306,
+              "min": 2124,
+              "max": 2421,
+              "mad": 112
+            },
+            "writes": {
+              "median": 9,
+              "min": 8,
+              "max": 10,
+              "mad": 1
+            },
+            "puts": {
+              "median": 9,
+              "min": 8,
+              "max": 10,
+              "mad": 1
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 9,
+              "min": 8,
+              "max": 10,
+              "mad": 1
+            },
+            "transactionsCompleted": {
+              "median": 9,
+              "min": 8,
+              "max": 10,
+              "mad": 1
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 362.1999999284744,
+              "min": 249.20000004768372,
+              "max": 425.89999997615814,
+              "mad": 17.299999952316284
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2472,
+              "min": 2437.100000023842,
+              "max": 2495.7000000476837,
+              "mad": 9.799999952316284
+            },
+            "fps": {
+              "median": 12.083836826534432,
+              "min": 11.328829773842994,
+              "max": 13.944643989013311,
+              "mad": 0.7550070526914379
+            },
+            "p95FrameMs": {
+              "median": 100,
+              "min": 83.39999999999964,
+              "max": 116.69999999999709,
+              "mad": 0.1000000000003638
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          }
+        },
+        "rejected": 0
+      },
+      "react": {
+        "1": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 1805.2000000476837,
+            "min": 1753.1999999284744,
+            "max": 2483.600000023842,
+            "mad": 52.00000011920929
+          },
+          "grid": {
+            "ms": {
+              "median": 2509.3000000715256,
+              "min": 2467.899999976158,
+              "max": 3255.899999976158,
+              "mad": 41.40000009536743
+            },
+            "fps": {
+              "median": 36.328013388301564,
+              "min": 31.72907765770294,
+              "max": 38.22127239848759,
+              "mad": 1.8932590101860285
+            },
+            "p95FrameMs": {
+              "median": 66.60000000000036,
+              "min": 66.59999999999991,
+              "max": 83.30000000000018,
+              "mad": 4.547473508864641e-13
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 1,
+              "max": 2,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 111,
+              "min": 104,
+              "max": 208,
+              "mad": 7
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 14,
+              "min": 14,
+              "max": 16,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 67.59999990463257,
+              "min": 62.699999928474426,
+              "max": 80.59999978542328,
+              "mad": 2.5999996662139893
+            },
+            "history.commits": {
+              "median": 10,
+              "min": 10,
+              "max": 10,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 33.19999969005585,
+              "min": 29.300000071525574,
+              "max": 43.89999997615814,
+              "mad": 1.200000286102295
+            },
+            "grid.commits": {
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 22.49999976158142,
+              "min": 21.5,
+              "max": 24.100000023841858,
+              "mad": 0.7999997138977051
+            }
+          },
+          "history": {
+            "ms": {
+              "median": 1872.0999999046326,
+              "min": 1810.1000000238419,
+              "max": 1992.3999999761581,
+              "mad": 61.99999988079071
+            },
+            "fps": {
+              "median": 17.455814968361338,
+              "min": 13.449203393337466,
+              "max": 28.890493916328683,
+              "mad": 1.5195170999498515
+            },
+            "p95FrameMs": {
+              "median": 66.70000000000073,
+              "min": 66.69999999999982,
+              "max": 133.20000000000073,
+              "mad": 9.094947017729282e-13
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 2,
+              "min": 1,
+              "max": 2,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 7.200000047683716,
+              "min": 6.299999952316284,
+              "max": 8.800000071525574,
+              "mad": 0.6000000238418579
+            },
+            "history.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 5.899999976158142,
+              "min": 4.799999952316284,
+              "max": 7.4999998807907104,
+              "mad": 0.40000009536743164
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "parallel": {
+            "ms": {
+              "median": 5517.299999952316,
+              "min": 5509.700000047684,
+              "max": 5527.399999976158,
+              "mad": 3.299999952316284
+            },
+            "fps": {
+              "median": 42.96280182727866,
+              "min": 37.27476044147862,
+              "max": 44.772285221476025,
+              "mad": 1.7191357274339083
+            },
+            "p95FrameMs": {
+              "median": 66.69999999999982,
+              "min": 50,
+              "max": 66.69999999999982,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 57,
+              "mad": 0
+            },
+            "writes": {
+              "median": 15,
+              "min": 14,
+              "max": 16,
+              "mad": 1
+            },
+            "puts": {
+              "median": 15,
+              "min": 14,
+              "max": 16,
+              "mad": 1
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 15,
+              "min": 14,
+              "max": 16,
+              "mad": 1
+            },
+            "transactionsCompleted": {
+              "median": 15,
+              "min": 14,
+              "max": 16,
+              "mad": 1
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 4.299999952316284,
+              "min": 1.899999976158142,
+              "max": 16.100000023841858,
+              "mad": 2.399999976158142
+            },
+            "ui.commits": {
+              "median": 26,
+              "min": 25,
+              "max": 26,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 187.70000004768372,
+              "min": 173.7999997138977,
+              "max": 220.40000021457672,
+              "mad": 10.299999713897705
+            },
+            "history.commits": {
+              "median": 22,
+              "min": 21,
+              "max": 22,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 97.49999988079071,
+              "min": 83.39999973773956,
+              "max": 114.10000026226044,
+              "mad": 12.199999809265137
+            },
+            "grid.commits": {
+              "median": 15,
+              "min": 15,
+              "max": 15,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 78.79999995231628,
+              "min": 78.59999978542328,
+              "max": 92.299999833107,
+              "mad": 0.20000016689300537
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2411.399999976158,
+              "min": 2406.7999999523163,
+              "max": 2415.3000000715256,
+              "mad": 3.700000047683716
+            },
+            "fps": {
+              "median": 60,
+              "min": 59.585816075669825,
+              "max": 60.00250010417102,
+              "mad": 0.002500104170970019
+            },
+            "p95FrameMs": {
+              "median": 16.700000000000728,
+              "min": 16.700000000000728,
+              "max": 16.799999999999272,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0.19999992847442627,
+              "mad": 0
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          }
+        },
+        "4": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 3133.100000023842,
+            "min": 2954,
+            "max": 3377,
+            "mad": 25.300000071525574
+          },
+          "grid": {
+            "ms": {
+              "median": 4126.699999928474,
+              "min": 4073.3000000715256,
+              "max": 4430.900000095367,
+              "mad": 34.700000047683716
+            },
+            "fps": {
+              "median": 22.656541765218474,
+              "min": 18.779342723004696,
+              "max": 23.3065555886145,
+              "mad": 0.6500138233960264
+            },
+            "p95FrameMs": {
+              "median": 116.60000000000036,
+              "min": 100,
+              "max": 150.10000000000036,
+              "mad": 16.600000000000364
+            },
+            "longTasks": {
+              "median": 10,
+              "min": 8,
+              "max": 12,
+              "mad": 1
+            },
+            "longTaskMs": {
+              "median": 1577,
+              "min": 1375,
+              "max": 1819,
+              "mad": 62
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 17,
+              "min": 16,
+              "max": 17,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 384.7999999523163,
+              "min": 346.2999988794327,
+              "max": 425.10000026226044,
+              "mad": 13.500000596046448
+            },
+            "history.commits": {
+              "median": 11,
+              "min": 10,
+              "max": 11,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 198.400000333786,
+              "min": 166.79999935626984,
+              "max": 214.6000006198883,
+              "mad": 7.400000810623169
+            },
+            "grid.commits": {
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 127.7999997138977,
+              "min": 119.4000004529953,
+              "max": 138.19999933242798,
+              "mad": 7.2000004053115845
+            }
+          },
+          "history": {
+            "ms": {
+              "median": 1822.1999999284744,
+              "min": 1816,
+              "max": 1830.1999999284744,
+              "mad": 3.1999999284744263
+            },
+            "fps": {
+              "median": 38.72797687230676,
+              "min": 36.668703816878704,
+              "max": 39.634481999339414,
+              "mad": 0.9065051270326521
+            },
+            "p95FrameMs": {
+              "median": 66.69999999999982,
+              "min": 66.69999999999982,
+              "max": 66.79999999999927,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 0,
+              "max": 2,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 60,
+              "min": 0,
+              "max": 111,
+              "mad": 9
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 2,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 2,
+              "min": 1.6000001430511475,
+              "max": 2.899999976158142,
+              "mad": 0.19999992847442627
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "parallel": {
+            "ms": {
+              "median": 5502.799999952316,
+              "min": 5501.700000047684,
+              "max": 5518.200000047684,
+              "mad": 0.8000000715255737
+            },
+            "fps": {
+              "median": 21.63715044183425,
+              "min": 20.90985126731881,
+              "max": 22.00080002909197,
+              "mad": 0.24638835061533726
+            },
+            "p95FrameMs": {
+              "median": 166.6999999999989,
+              "min": 150.09999999999854,
+              "max": 166.70000000000073,
+              "mad": 1.8189894035458565e-12
+            },
+            "longTasks": {
+              "median": 19,
+              "min": 19,
+              "max": 20,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 2293,
+              "min": 2208,
+              "max": 2378,
+              "mad": 58
+            },
+            "writes": {
+              "median": 9,
+              "min": 9,
+              "max": 10,
+              "mad": 0
+            },
+            "puts": {
+              "median": 9,
+              "min": 9,
+              "max": 10,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 9,
+              "min": 9,
+              "max": 10,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 9,
+              "min": 9,
+              "max": 10,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 311.2000000476837,
+              "min": 251.5,
+              "max": 374,
+              "mad": 31.899999976158142
+            },
+            "ui.commits": {
+              "median": 23,
+              "min": 23,
+              "max": 24,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 886.5999997854233,
+              "min": 847.4000002145767,
+              "max": 919.199998497963,
+              "mad": 30.3000009059906
+            },
+            "history.commits": {
+              "median": 21,
+              "min": 21,
+              "max": 22,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 444.49999845027924,
+              "min": 423.30000042915344,
+              "max": 470.0999981164932,
+              "mad": 9.399999022483826
+            },
+            "grid.commits": {
+              "median": 15,
+              "min": 15,
+              "max": 15,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 393.40000092983246,
+              "min": 376.7000000476837,
+              "max": 416.7000000476837,
+              "mad": 1.9999984502792358
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2415.600000023842,
+              "min": 2415.5,
+              "max": 2416.600000023842,
+              "mad": 0.10000002384185791
+            },
+            "fps": {
+              "median": 60.00250010417097,
+              "min": 59.585816075669825,
+              "max": 60.005000416701364,
+              "mad": 0.002500104170970019
+            },
+            "p95FrameMs": {
+              "median": 16.700000000000728,
+              "min": 16.700000000000728,
+              "max": 16.799999999999272,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 2,
+              "min": 2,
+              "max": 2,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 1.9999998807907104,
+              "min": 1.7999999523162842,
+              "max": 2.100000023841858,
+              "mad": 0.10000014305114746
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          }
+        },
+        "rejected": 0
+      },
+      "highReact": {
+        "1": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2278.7000000476837,
+            "min": 1741.2999999523163,
+            "max": 2355.100000023842,
+            "mad": 76.39999997615814
+          },
+          "grid": {
+            "ms": {
+              "median": 3004.6999999284744,
+              "min": 2478,
+              "max": 3089.399999976158,
+              "mad": 84.70000004768372
+            },
+            "fps": {
+              "median": 35.471573015083706,
+              "min": 30.184789810792903,
+              "max": 39.04323524576689,
+              "mad": 1.6999739462617782
+            },
+            "p95FrameMs": {
+              "median": 66.69999999999982,
+              "min": 50.09999999999991,
+              "max": 83.40000000000009,
+              "mad": 0.09999999999990905
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 109,
+              "min": 104,
+              "max": 144,
+              "mad": 5
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 16,
+              "min": 15,
+              "max": 16,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 63.69999969005585,
+              "min": 61.89999973773956,
+              "max": 81.90000009536743,
+              "mad": 0.800000786781311
+            },
+            "history.commits": {
+              "median": 10,
+              "min": 10,
+              "max": 10,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 30.99999976158142,
+              "min": 30.100000023841858,
+              "max": 42.30000019073486,
+              "mad": 0.6000012159347534
+            },
+            "grid.commits": {
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 22.09999990463257,
+              "min": 21.399999737739563,
+              "max": 24.49999988079071,
+              "mad": 0.6999998092651367
+            }
+          },
+          "history": {
+            "ms": {
+              "median": 2397.0999999046326,
+              "min": 2244.7000000476837,
+              "max": 2935.7000000476837,
+              "mad": 118.00000011920929
+            },
+            "fps": {
+              "median": 13.601088087046962,
+              "min": 10.141130736077075,
+              "max": 14.88766579445998,
+              "mad": 0.8950562513783087
+            },
+            "p95FrameMs": {
+              "median": 83.5,
+              "min": 83.39999999999964,
+              "max": 116.69999999999982,
+              "mad": 0.1000000000003638
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 2,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 8.49999988079071,
+              "min": 6.700000166893005,
+              "max": 15.300000071525574,
+              "mad": 1.4000003337860107
+            },
+            "history.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 7.4999998807907104,
+              "min": 5.600000023841858,
+              "max": 12.5,
+              "mad": 1.5999999046325684
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "parallel": {
+            "ms": {
+              "median": 5541.799999952316,
+              "min": 5513.299999952316,
+              "max": 5573.299999952316,
+              "mad": 5.5
+            },
+            "fps": {
+              "median": 14.590286516751473,
+              "min": 9.24515988688275,
+              "max": 15.00045733101619,
+              "mad": 0.4101708142647169
+            },
+            "p95FrameMs": {
+              "median": 83.40000000000146,
+              "min": 83.39999999999964,
+              "max": 133.39999999999964,
+              "mad": 1.8189894035458565e-12
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 4,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 229,
+              "mad": 0
+            },
+            "writes": {
+              "median": 14,
+              "min": 14,
+              "max": 15,
+              "mad": 0
+            },
+            "puts": {
+              "median": 14,
+              "min": 14,
+              "max": 15,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 14,
+              "min": 14,
+              "max": 15,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 14,
+              "min": 14,
+              "max": 15,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 9.600000023841858,
+              "min": 3,
+              "max": 22.600000023841858,
+              "mad": 4.899999976158142
+            },
+            "ui.commits": {
+              "median": 26,
+              "min": 25,
+              "max": 26,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 165.10000002384186,
+              "min": 163.799999833107,
+              "max": 275.6000008583069,
+              "mad": 1.3000001907348633
+            },
+            "history.commits": {
+              "median": 22,
+              "min": 22,
+              "max": 22,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 83.20000076293945,
+              "min": 82.60000038146973,
+              "max": 146.59999990463257,
+              "mad": 0.6000003814697266
+            },
+            "grid.commits": {
+              "median": 15,
+              "min": 15,
+              "max": 15,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 71.79999911785126,
+              "min": 70.49999928474426,
+              "max": 111.50000071525574,
+              "mad": 1.2999998331069946
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2460.399999976158,
+              "min": 2437.7999999523163,
+              "max": 2463.2000000476837,
+              "mad": 2.100000023841858
+            },
+            "fps": {
+              "median": 14.245014245014243,
+              "min": 9.429110234870562,
+              "max": 15.000857191839529,
+              "mad": 0.7558429468252861
+            },
+            "p95FrameMs": {
+              "median": 83.40000000000146,
+              "min": 66.70000000000073,
+              "max": 133.39999999999964,
+              "mad": 16.700000000000728
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 2,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 0.3999999761581421,
+              "min": 0.20000004768371582,
+              "max": 0.5999999046325684,
+              "mad": 1.1920928955078125e-7
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          }
+        },
+        "4": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 3249.2000000476837,
+            "min": 3209.1999999284744,
+            "max": 3597.100000023842,
+            "mad": 40.00000011920929
+          },
+          "grid": {
+            "ms": {
+              "median": 4363.5,
+              "min": 4137,
+              "max": 4575.699999928474,
+              "mad": 162.79999995231628
+            },
+            "fps": {
+              "median": 19.92173603699751,
+              "min": 17.5670742836284,
+              "max": 20.551828404044223,
+              "mad": 0.5731032143235453
+            },
+            "p95FrameMs": {
+              "median": 116.69999999999982,
+              "min": 100,
+              "max": 183.29999999999927,
+              "mad": 9.094947017729282e-13
+            },
+            "longTasks": {
+              "median": 9,
+              "min": 9,
+              "max": 12,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 1707,
+              "min": 1626,
+              "max": 1930,
+              "mad": 58
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 17,
+              "min": 16,
+              "max": 17,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 419.4000006914139,
+              "min": 374.5999993085861,
+              "max": 477.9999998807907,
+              "mad": 39.39999997615814
+            },
+            "history.commits": {
+              "median": 11,
+              "min": 10,
+              "max": 11,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 217.80000030994415,
+              "min": 183.99999964237213,
+              "max": 256.299999833107,
+              "mad": 27.50000023841858
+            },
+            "grid.commits": {
+              "median": 5,
+              "min": 5,
+              "max": 5,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 131.39999997615814,
+              "min": 127.90000057220459,
+              "max": 148.2999997138977,
+              "mad": 3.4999994039535522
+            }
+          },
+          "history": {
+            "ms": {
+              "median": 2011.7000000476837,
+              "min": 1931.1000000238419,
+              "max": 2052.8000000715256,
+              "mad": 30.899999976158142
+            },
+            "fps": {
+              "median": 12.414649286157667,
+              "min": 11.695311705481545,
+              "max": 13.514244013189904,
+              "mad": 0.586000746343954
+            },
+            "p95FrameMs": {
+              "median": 100.10000000000036,
+              "min": 83.39999999999964,
+              "max": 116.70000000000073,
+              "mad": 16.600000000000364
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 0,
+              "max": 4,
+              "mad": 1
+            },
+            "longTaskMs": {
+              "median": 53,
+              "min": 0,
+              "max": 232,
+              "mad": 53
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 2,
+              "min": 1,
+              "max": 3,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 3.399999976158142,
+              "min": 2.9000000953674316,
+              "max": 43.69999980926514,
+              "mad": 0.20000004768371582
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 34.49999976158142,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "parallel": {
+            "ms": {
+              "median": 5559.300000071526,
+              "min": 5527,
+              "max": 5635.799999952316,
+              "mad": 25.600000023841858
+            },
+            "fps": {
+              "median": 9.8185388559584,
+              "min": 6.826551693164466,
+              "max": 10.332638448291489,
+              "mad": 0.2108236793939735
+            },
+            "p95FrameMs": {
+              "median": 200,
+              "min": 199.89999999999964,
+              "max": 233.29999999999927,
+              "mad": 0.1000000000003638
+            },
+            "longTasks": {
+              "median": 22,
+              "min": 20,
+              "max": 29,
+              "mad": 2
+            },
+            "longTaskMs": {
+              "median": 2573,
+              "min": 2432,
+              "max": 3464,
+              "mad": 130
+            },
+            "writes": {
+              "median": 9,
+              "min": 9,
+              "max": 10,
+              "mad": 0
+            },
+            "puts": {
+              "median": 9,
+              "min": 9,
+              "max": 10,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 9,
+              "min": 9,
+              "max": 10,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 9,
+              "min": 9,
+              "max": 10,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 364.60000002384186,
+              "min": 253.29999995231628,
+              "max": 467.10000002384186,
+              "mad": 39.699999928474426
+            },
+            "ui.commits": {
+              "median": 22,
+              "min": 22,
+              "max": 24,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 961.1000001430511,
+              "min": 917.1999989748001,
+              "max": 1121.7999997138977,
+              "mad": 39.40000140666962
+            },
+            "history.commits": {
+              "median": 21,
+              "min": 21,
+              "max": 22,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 472.0999995470047,
+              "min": 457.49999964237213,
+              "max": 571.5999999046326,
+              "mad": 6.300000548362732
+            },
+            "grid.commits": {
+              "median": 15,
+              "min": 15,
+              "max": 15,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 429.899999499321,
+              "min": 406.399999499321,
+              "max": 486.8999996185303,
+              "mad": 20.5
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2462.5,
+              "min": 2447.3000000715256,
+              "max": 2494.5999999046326,
+              "mad": 7.5
+            },
+            "fps": {
+              "median": 12.916666666666657,
+              "min": 8.936170212765957,
+              "max": 13.241744599851039,
+              "mad": 0.2397175857454652
+            },
+            "p95FrameMs": {
+              "median": 83.40000000000146,
+              "min": 83.39999999999964,
+              "max": 116.80000000000291,
+              "mad": 1.8189894035458565e-12
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 2,
+              "min": 2,
+              "max": 2,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 3.399999976158142,
+              "min": 2.700000047683716,
+              "max": 4.300000071525574,
+              "mad": 0.5
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          }
+        },
+        "rejected": 1
+      }
+    },
+    "after": {
+      "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+      "production": {
+        "1": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2072.0999999996275,
+            "min": 2038.5,
+            "max": 2168.5,
+            "mad": 33.59999999962747
+          },
+          "grid": {
+            "ms": {
+              "median": 2747.0999999996275,
+              "min": 2699.5999999996275,
+              "max": 2816.4000000003725,
+              "mad": 33.09999999962747
+            },
+            "fps": {
+              "median": 46.66839512574539,
+              "min": 42.756539235412475,
+              "max": 48.7530470654416,
+              "mad": 2.084651939696208
+            },
+            "p95FrameMs": {
+              "median": 49.90000000000009,
+              "min": 33.40000000000009,
+              "max": 50,
+              "mad": 0.09999999999990905
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "history": {
+            "ms": {
+              "median": 1812.2000000011176,
+              "min": 1807.0999999996275,
+              "max": 1816.300000000745,
+              "mad": 4.099999999627471
+            },
+            "fps": {
+              "median": 47.8916657492018,
+              "min": 45.55808656036447,
+              "max": 48.99532067162125,
+              "mad": 1.1009578333150074
+            },
+            "p95FrameMs": {
+              "median": 49.900000000000546,
+              "min": 33.400000000000546,
+              "max": 50,
+              "mad": 0.0999999999994543
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "parallel": {
+            "ms": {
+              "median": 5508.699999999255,
+              "min": 5507.700000001118,
+              "max": 5517.300000000745,
+              "mad": 0.9999999981373549
+            },
+            "fps": {
+              "median": 48.6959693598395,
+              "min": 48.184446424350426,
+              "max": 49.45724312235214,
+              "mad": 0.5115229354890758
+            },
+            "p95FrameMs": {
+              "median": 33.399999999999636,
+              "min": 33.399999999999636,
+              "max": 33.400000000000546,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 15,
+              "min": 13,
+              "max": 15,
+              "mad": 0
+            },
+            "puts": {
+              "median": 15,
+              "min": 13,
+              "max": 15,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 15,
+              "min": 13,
+              "max": 15,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 15,
+              "min": 13,
+              "max": 15,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 5.199999999254942,
+              "min": 1.199999999254942,
+              "max": 28.199999999254942,
+              "mad": 4
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2411.0999999996275,
+              "min": 2405.300000000745,
+              "max": 2429,
+              "mad": 5.799999998882413
+            },
+            "fps": {
+              "median": 60.00250010417097,
+              "min": 55.38771399798593,
+              "max": 60.00250010417102,
+              "mad": 4.973799150320701e-14
+            },
+            "p95FrameMs": {
+              "median": 16.700000000000728,
+              "min": 16.700000000000728,
+              "max": 33.29999999999927,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          }
+        },
+        "4": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2205.9000000003725,
+            "min": 2150.4000000003725,
+            "max": 2632.5999999996275,
+            "mad": 46
+          },
+          "grid": {
+            "ms": {
+              "median": 2924.39999999851,
+              "min": 2862.89999999851,
+              "max": 3357.199999999255,
+              "mad": 21.40000000037253
+            },
+            "fps": {
+              "median": 36.64846220178212,
+              "min": 35.85883689554782,
+              "max": 37.34770097348926,
+              "mad": 0.27548866096019964
+            },
+            "p95FrameMs": {
+              "median": 50.09999999999991,
+              "min": 50,
+              "max": 66.69999999999982,
+              "mad": 0.09999999999990905
+            },
+            "longTasks": {
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 450,
+              "min": 447,
+              "max": 464,
+              "mad": 3
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "history": {
+            "ms": {
+              "median": 1821.5,
+              "min": 1810.8999999985099,
+              "max": 1837.7000000011176,
+              "mad": 10.5
+            },
+            "fps": {
+              "median": 48.78869448183042,
+              "min": 47.22484582476803,
+              "max": 50.468233051085065,
+              "mad": 0.7544080173438559
+            },
+            "p95FrameMs": {
+              "median": 33.400000000000546,
+              "min": 33.399999999999636,
+              "max": 33.400000000000546,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 51,
+              "min": 0,
+              "max": 51,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "parallel": {
+            "ms": {
+              "median": 5518.4000000003725,
+              "min": 5508.9000000003725,
+              "max": 5520.5999999996275,
+              "mad": 2.199999999254942
+            },
+            "fps": {
+              "median": 44.1834248518128,
+              "min": 43.63795047092622,
+              "max": 44.54707443907052,
+              "mad": 0.36364958725771857
+            },
+            "p95FrameMs": {
+              "median": 33.400000000001455,
+              "min": 33.399999999999636,
+              "max": 50,
+              "mad": 1.8189894035458565e-12
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 58,
+              "min": 54,
+              "max": 62,
+              "mad": 3
+            },
+            "writes": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "puts": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 57.79999999888241,
+              "min": 55.40000000037253,
+              "max": 89.59999999962747,
+              "mad": 2.399999998509884
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2420.0999999996275,
+              "min": 2409.0999999996275,
+              "max": 2429.800000000745,
+              "mad": 3.300000000745058
+            },
+            "fps": {
+              "median": 59.166666666666664,
+              "min": 58.335763990166264,
+              "max": 60.00500041670141,
+              "mad": 0.8309026765004006
+            },
+            "p95FrameMs": {
+              "median": 16.700000000000728,
+              "min": 16.700000000000728,
+              "max": 16.80000000000109,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          }
+        },
+        "rejected": 0
+      },
+      "high": {
+        "1": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2111.5,
+            "min": 2039.800000000745,
+            "max": 2115.5999999996275,
+            "mad": 4.099999999627471
+          },
+          "grid": {
+            "ms": {
+              "median": 2772,
+              "min": 2717.2000000011176,
+              "max": 2791.0999999996275,
+              "mad": 11.699999999254942
+            },
+            "fps": {
+              "median": 43.33333333333333,
+              "min": 41.093897738017304,
+              "max": 44.001600058183925,
+              "mad": 0.6682667248505965
+            },
+            "p95FrameMs": {
+              "median": 49.90000000000009,
+              "min": 33.40000000000009,
+              "max": 50,
+              "mad": 0.09999999999990905
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "history": {
+            "ms": {
+              "median": 1808.5999999996275,
+              "min": 1802.5,
+              "max": 1814.199999999255,
+              "mad": 1.700000001117587
+            },
+            "fps": {
+              "median": 39.44882764751639,
+              "min": 38.533524166024435,
+              "max": 42.780154453025155,
+              "mad": 0.5599387586275029
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 49.900000000000546,
+              "max": 50,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "parallel": {
+            "ms": {
+              "median": 5521.300000000745,
+              "min": 5507.199999999255,
+              "max": 5528.700000001118,
+              "mad": 6.599999999627471
+            },
+            "fps": {
+              "median": 35.016687640203536,
+              "min": 33.89891958523675,
+              "max": 35.45583475762755,
+              "mad": 0.4391471174240138
+            },
+            "p95FrameMs": {
+              "median": 49.900000000000546,
+              "min": 33.400000000001455,
+              "max": 50,
+              "mad": 0.0999999999994543
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 16,
+              "min": 16,
+              "max": 18,
+              "mad": 0
+            },
+            "puts": {
+              "median": 16,
+              "min": 16,
+              "max": 18,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 16,
+              "min": 16,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 16,
+              "min": 16,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 3.600000001490116,
+              "min": 2.700000001117587,
+              "max": 5.199999999254942,
+              "mad": 0.5000000018626451
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2417.699999999255,
+              "min": 2403,
+              "max": 2428.0999999996275,
+              "mad": 5.600000001490116
+            },
+            "fps": {
+              "median": 36.8286021683357,
+              "min": 36.251510479603326,
+              "max": 38.18395434709633,
+              "mad": 0.5145774565541714
+            },
+            "p95FrameMs": {
+              "median": 33.400000000001455,
+              "min": 33.399999999999636,
+              "max": 33.400000000001455,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          }
+        },
+        "4": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2197.4000000003725,
+            "min": 2185,
+            "max": 2603.7000000011176,
+            "mad": 12.400000000372529
+          },
+          "grid": {
+            "ms": {
+              "median": 2953.9000000003725,
+              "min": 2920.699999999255,
+              "max": 3339.9000000003725,
+              "mad": 33.20000000111759
+            },
+            "fps": {
+              "median": 36.281179138322,
+              "min": 36.00169419737399,
+              "max": 36.49250850907049,
+              "mad": 0.09411987814632283
+            },
+            "p95FrameMs": {
+              "median": 50.09999999999991,
+              "min": 50,
+              "max": 66.69999999999982,
+              "mad": 0.09999999999990905
+            },
+            "longTasks": {
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 450,
+              "min": 435,
+              "max": 475,
+              "mad": 11
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "history": {
+            "ms": {
+              "median": 1819.300000000745,
+              "min": 1811.7999999988824,
+              "max": 1826.5,
+              "mad": 7.199999999254942
+            },
+            "fps": {
+              "median": 41.66898161008944,
+              "min": 38.49201856673838,
+              "max": 43.43105320304016,
+              "mad": 1.2943951692213886
+            },
+            "p95FrameMs": {
+              "median": 49.900000000000546,
+              "min": 33.400000000000546,
+              "max": 50.100000000000364,
+              "mad": 0.0999999999994543
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 2,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 101,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          },
+          "parallel": {
+            "ms": {
+              "median": 5514.5,
+              "min": 5509.5999999996275,
+              "max": 5523.300000000745,
+              "mad": 4.900000000372529
+            },
+            "fps": {
+              "median": 33.63819844718803,
+              "min": 33.37467172454041,
+              "max": 34.10479473290657,
+              "mad": 0.18243641947793066
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 50,
+              "max": 50,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 62,
+              "min": 58,
+              "max": 63,
+              "mad": 1
+            },
+            "writes": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "puts": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 67,
+              "min": 58.5,
+              "max": 76.59999999962747,
+              "mad": 3.400000000372529
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2428.0999999996275,
+              "min": 2418.4000000003725,
+              "max": 2452.300000000745,
+              "mad": 9.699999999254942
+            },
+            "fps": {
+              "median": 38.33493062210926,
+              "min": 37.80873710598774,
+              "max": 39.44111106449042,
+              "mad": 0.41826395544259753
+            },
+            "p95FrameMs": {
+              "median": 33.400000000001455,
+              "min": 33.400000000001455,
+              "max": 33.400000000001455,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null
+          }
+        },
+        "rejected": 0
+      },
+      "react": {
+        "1": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2111.699999999255,
+            "min": 1592.5999999996275,
+            "max": 2130.4000000003725,
+            "mad": 18.700000001117587
+          },
+          "grid": {
+            "ms": {
+              "median": 2754.199999999255,
+              "min": 2261.9000000003725,
+              "max": 2793.0999999996275,
+              "mad": 38.90000000037253
+            },
+            "fps": {
+              "median": 46.12009134464694,
+              "min": 43.637950470926214,
+              "max": 47.92741374894816,
+              "mad": 1.8073224043012246
+            },
+            "p95FrameMs": {
+              "median": 49.90000000000009,
+              "min": 49.90000000000009,
+              "max": 50,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 14,
+              "min": 12,
+              "max": 14,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 23.900000005960464,
+              "min": 23.19999999552965,
+              "max": 24.699999999254942,
+              "mad": 0.09999998472630978
+            },
+            "history.commits": {
+              "median": 7,
+              "min": 7,
+              "max": 7,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 11.999999998137355,
+              "min": 10.999999998137355,
+              "max": 12.700000002980232,
+              "mad": 0.6000000014901161
+            },
+            "grid.commits": {
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0.5,
+              "min": 0.19999999925494194,
+              "max": 0.599999999627471,
+              "mad": 0.09999999776482582
+            }
+          },
+          "history": {
+            "ms": {
+              "median": 1810.0999999996275,
+              "min": 1803.7999999988824,
+              "max": 1820.2999999988824,
+              "mad": 1.900000000372529
+            },
+            "fps": {
+              "median": 47.22484582476803,
+              "min": 43.48783441594188,
+              "max": 48.992623582516806,
+              "mad": 1.111172842935737
+            },
+            "p95FrameMs": {
+              "median": 33.400000000000546,
+              "min": 33.399999999999636,
+              "max": 50,
+              "mad": 9.094947017729282e-13
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 3,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 2.699999997392297,
+              "min": 2.300000000745058,
+              "max": 2.800000000745058,
+              "mad": 0.10000000335276127
+            },
+            "history.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 1.6000000014901161,
+              "min": 1.3999999985098839,
+              "max": 1.9000000022351742,
+              "mad": 0.10000000335276127
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "parallel": {
+            "ms": {
+              "median": 5515.5,
+              "min": 5509,
+              "max": 5529.5999999996275,
+              "mad": 5.700000001117587
+            },
+            "fps": {
+              "median": 48.695081249658045,
+              "min": 45.27355042818961,
+              "max": 50.001818247936285,
+              "mad": 1.3067369982782395
+            },
+            "p95FrameMs": {
+              "median": 33.400000000000546,
+              "min": 33.399999999999636,
+              "max": 33.400000000001455,
+              "mad": 9.094947017729282e-13
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 15,
+              "min": 12,
+              "max": 16,
+              "mad": 1
+            },
+            "puts": {
+              "median": 15,
+              "min": 12,
+              "max": 16,
+              "mad": 1
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 15,
+              "min": 12,
+              "max": 16,
+              "mad": 1
+            },
+            "transactionsCompleted": {
+              "median": 15,
+              "min": 12,
+              "max": 16,
+              "mad": 1
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 2.799999998882413,
+              "min": 1.300000000745058,
+              "max": 4.5,
+              "mad": 0.9999999981373549
+            },
+            "ui.commits": {
+              "median": 25,
+              "min": 24,
+              "max": 26,
+              "mad": 1
+            },
+            "ui.renderMs": {
+              "median": 29.200000002980232,
+              "min": 25.299999998882413,
+              "max": 29.499999998137355,
+              "mad": 0.2999999951571226
+            },
+            "history.commits": {
+              "median": 18,
+              "min": 17,
+              "max": 18,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 4.199999995529652,
+              "min": 3.8999999947845936,
+              "max": 4.799999998882413,
+              "mad": 0.29999999701976776
+            },
+            "grid.commits": {
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 13.100000007078052,
+              "min": 11.200000004842877,
+              "max": 13.699999997392297,
+              "mad": 0.2000000048428774
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2407.5999999996275,
+              "min": 2402,
+              "max": 2414.9000000003725,
+              "mad": 4.800000000745058
+            },
+            "fps": {
+              "median": 58.75244801866741,
+              "min": 50.4187674486437,
+              "max": 60,
+              "mad": 1.2475519813325917
+            },
+            "p95FrameMs": {
+              "median": 16.799999999999272,
+              "min": 16.700000000000728,
+              "max": 33.399999999999636,
+              "mad": 0.09999999999854481
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0.09999999962747097,
+              "mad": 0
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "draft": {
+            "ms": {
+              "median": 519.4000000003725,
+              "min": 503.90000000037253,
+              "max": 526.8000000007451,
+              "mad": 7.400000000372529
+            },
+            "fps": {
+              "median": 52.25469324559717,
+              "min": 46.009201840367936,
+              "max": 54,
+              "mad": 1.745306754402833
+            },
+            "p95FrameMs": {
+              "median": 33.30000000000109,
+              "min": 33.29999999999927,
+              "max": 33.400000000001455,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "puts": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 1,
+              "min": 0.7000000011175871,
+              "max": 3.900000000372529,
+              "mad": 0.2999999988824129
+            },
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 0.599999999627471,
+              "min": 0.5,
+              "max": 0.8999999985098839,
+              "mad": 0.09999999962747097
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          }
+        },
+        "4": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2363.5,
+            "min": 2247.0999999996275,
+            "max": 2694.5999999996275,
+            "mad": 94
+          },
+          "grid": {
+            "ms": {
+              "median": 3090.699999999255,
+              "min": 2952.2999999988824,
+              "max": 3444.699999999255,
+              "mad": 138.40000000037253
+            },
+            "fps": {
+              "median": 36.05946856619277,
+              "min": 32.55457679050173,
+              "max": 36.873156342182895,
+              "mad": 0.8136877759901253
+            },
+            "p95FrameMs": {
+              "median": 50.09999999999991,
+              "min": 50,
+              "max": 66.69999999999982,
+              "mad": 0.09999999999990905
+            },
+            "longTasks": {
+              "median": 5,
+              "min": 4,
+              "max": 7,
+              "mad": 1
+            },
+            "longTaskMs": {
+              "median": 526,
+              "min": 462,
+              "max": 710,
+              "mad": 64
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 13,
+              "min": 13,
+              "max": 14,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 125.99999999254942,
+              "min": 114.6999999973923,
+              "max": 133.39999999664724,
+              "mad": 2.500000011175871
+            },
+            "history.commits": {
+              "median": 7,
+              "min": 7,
+              "max": 7,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 64.3999999947846,
+              "min": 61.49999999254942,
+              "max": 72.79999999701977,
+              "mad": 2.900000002235174
+            },
+            "grid.commits": {
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 3.100000001490116,
+              "min": 2.300000000745058,
+              "max": 4.199999999254942,
+              "mad": 0.2999999988824129
+            }
+          },
+          "history": {
+            "ms": {
+              "median": 1810,
+              "min": 1809.0999999996275,
+              "max": 1813.1000000014901,
+              "mad": 0.900000000372529
+            },
+            "fps": {
+              "median": 49.907474906073006,
+              "min": 45.98732544445069,
+              "max": 54.44141992111548,
+              "mad": 3.2382155027728103
+            },
+            "p95FrameMs": {
+              "median": 33.399999999999636,
+              "min": 33.30000000000018,
+              "max": 33.400000000000546,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 2,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 104,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 11.09999999590218,
+              "min": 10,
+              "max": 11.999999998137355,
+              "mad": 0.9000000022351742
+            },
+            "history.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 7.799999998882413,
+              "min": 6.699999999254942,
+              "max": 8.199999999254942,
+              "mad": 0.40000000037252903
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "parallel": {
+            "ms": {
+              "median": 5519,
+              "min": 5512.700000001118,
+              "max": 5530,
+              "mad": 5.599999999627471
+            },
+            "fps": {
+              "median": 44.72889923269936,
+              "min": 44.00160005818394,
+              "max": 46.00167278810138,
+              "mad": 0.7272991745154229
+            },
+            "p95FrameMs": {
+              "median": 33.400000000000546,
+              "min": 33.399999999999636,
+              "max": 50,
+              "mad": 9.094947017729282e-13
+            },
+            "longTasks": {
+              "median": 4,
+              "min": 1,
+              "max": 6,
+              "mad": 2
+            },
+            "longTaskMs": {
+              "median": 240,
+              "min": 63,
+              "max": 376,
+              "mad": 136
+            },
+            "writes": {
+              "median": 18,
+              "min": 16,
+              "max": 18,
+              "mad": 0
+            },
+            "puts": {
+              "median": 18,
+              "min": 16,
+              "max": 18,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 18,
+              "min": 16,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 18,
+              "min": 16,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 78.5,
+              "min": 69.69999999925494,
+              "max": 121.70000000111759,
+              "mad": 8.800000000745058
+            },
+            "ui.commits": {
+              "median": 26,
+              "min": 25,
+              "max": 26,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 153.89999999850988,
+              "min": 128.7999999988824,
+              "max": 157.19999999552965,
+              "mad": 3.2999999970197678
+            },
+            "history.commits": {
+              "median": 18,
+              "min": 18,
+              "max": 18,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 19.199999999254942,
+              "min": 17.200000006705523,
+              "max": 25.099999994039536,
+              "mad": 1.9999999925494194
+            },
+            "grid.commits": {
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 66.1000000052154,
+              "min": 60.099999994039536,
+              "max": 82,
+              "mad": 6.000000011175871
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2415.5999999996275,
+              "min": 2409.2999999988824,
+              "max": 2419.7999999988824,
+              "mad": 4.099999999627471
+            },
+            "fps": {
+              "median": 59.17159763313611,
+              "min": 52.5,
+              "max": 60.00250010417102,
+              "mad": 0.8309024710349107
+            },
+            "p95FrameMs": {
+              "median": 16.799999999999272,
+              "min": 16.700000000000728,
+              "max": 33.399999999999636,
+              "mad": 0.09999999999854481
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 1.699999999254942,
+              "mad": 0
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "draft": {
+            "ms": {
+              "median": 513.6000000014901,
+              "min": 507.7000000011176,
+              "max": 525,
+              "mad": 5.900000000372529
+            },
+            "fps": {
+              "median": 52,
+              "min": 48.009601920384114,
+              "max": 52.25469324559698,
+              "mad": 0.25469324559698236
+            },
+            "p95FrameMs": {
+              "median": 33.399999999999636,
+              "min": 33.30000000000109,
+              "max": 33.400000000001455,
+              "mad": 1.8189894035458565e-12
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "puts": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 2.799999998882413,
+              "min": 2.099999999627471,
+              "max": 24.299999998882413,
+              "mad": 0.6999999992549419
+            },
+            "ui.commits": {
+              "median": 3,
+              "min": 2,
+              "max": 3,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 4.799999997019768,
+              "min": 2.700000001117587,
+              "max": 5.599999999627471,
+              "mad": 0.8000000026077032
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          }
+        },
+        "rejected": 0
+      },
+      "highReact": {
+        "1": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2108.39999999851,
+            "min": 1604.800000000745,
+            "max": 2126.699999999255,
+            "mad": 18.300000000745058
+          },
+          "grid": {
+            "ms": {
+              "median": 2783.9000000003725,
+              "min": 2284.0999999996275,
+              "max": 2833.4000000003725,
+              "mad": 49.5
+            },
+            "fps": {
+              "median": 41.787206685953066,
+              "min": 40.72875377286447,
+              "max": 44.44839541292559,
+              "mad": 1.058452913088594
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 49.90000000000009,
+              "max": 50,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 68,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 13,
+              "min": 12,
+              "max": 14,
+              "mad": 1
+            },
+            "ui.renderMs": {
+              "median": 26.90000000037253,
+              "min": 22.899999991059303,
+              "max": 31.40000000409782,
+              "mad": 3.1000000070780516
+            },
+            "history.commits": {
+              "median": 7,
+              "min": 7,
+              "max": 7,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 15.599999997764826,
+              "min": 10.899999994784594,
+              "max": 18.699999999254942,
+              "mad": 2.699999999254942
+            },
+            "grid.commits": {
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0.599999999627471,
+              "min": 0.3999999985098839,
+              "max": 0.7000000011175871,
+              "mad": 0
+            }
+          },
+          "history": {
+            "ms": {
+              "median": 1818.5999999996275,
+              "min": 1809.5,
+              "max": 1821.300000000745,
+              "mad": 2.700000001117587
+            },
+            "fps": {
+              "median": 37.77777777777778,
+              "min": 34.13157170382605,
+              "max": 40.735439832654414,
+              "mad": 1.113271724972364
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 49.899999999999636,
+              "max": 50,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 3,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 2.500000001862645,
+              "min": 2.200000001117587,
+              "max": 3.199999997392297,
+              "mad": 0.30000000074505806
+            },
+            "history.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 1.700000001117587,
+              "min": 1.1999999973922968,
+              "max": 1.799999998882413,
+              "mad": 0.09999999776482582
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "parallel": {
+            "ms": {
+              "median": 5510.4000000003725,
+              "min": 5502.199999999255,
+              "max": 5525.5999999996275,
+              "mad": 8.200000001117587
+            },
+            "fps": {
+              "median": 33.81941161496781,
+              "min": 32.546638059565794,
+              "max": 34.83430905874414,
+              "mad": 0.5454743808865672
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 49.899999999999636,
+              "max": 50,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 16,
+              "min": 15,
+              "max": 18,
+              "mad": 1
+            },
+            "puts": {
+              "median": 16,
+              "min": 15,
+              "max": 18,
+              "mad": 1
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 16,
+              "min": 15,
+              "max": 18,
+              "mad": 1
+            },
+            "transactionsCompleted": {
+              "median": 16,
+              "min": 15,
+              "max": 18,
+              "mad": 1
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 4.5,
+              "min": 2,
+              "max": 13.199999999254942,
+              "mad": 2.5
+            },
+            "ui.commits": {
+              "median": 25,
+              "min": 24,
+              "max": 25,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 29.700000010430813,
+              "min": 28.200000006705523,
+              "max": 30.700000004842877,
+              "mad": 0.5999999828636646
+            },
+            "history.commits": {
+              "median": 17,
+              "min": 17,
+              "max": 18,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 4.199999997392297,
+              "min": 3.900000002235174,
+              "max": 5,
+              "mad": 0.09999999962747097
+            },
+            "grid.commits": {
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 13.100000003352761,
+              "min": 11.90000000409782,
+              "max": 15.199999999254942,
+              "mad": 0.9999999962747097
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2408.0999999996275,
+              "min": 2403.4000000003725,
+              "max": 2420.60000000149,
+              "mad": 4.300000000745058
+            },
+            "fps": {
+              "median": 36.507070622298684,
+              "min": 34.40751930177911,
+              "max": 40.98880202831185,
+              "mad": 1.5056122281989275
+            },
+            "p95FrameMs": {
+              "median": 33.400000000001455,
+              "min": 33.399999999999636,
+              "max": 33.5,
+              "mad": 1.8189894035458565e-12
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0.09999999962747097,
+              "mad": 0
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "draft": {
+            "ms": {
+              "median": 522.0999999996275,
+              "min": 506.90000000037253,
+              "max": 527.5999999996275,
+              "mad": 4.100000001490116
+            },
+            "fps": {
+              "median": 36,
+              "min": 28.961522548614006,
+              "max": 40.64253919102002,
+              "mad": 2
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 33.400000000001455,
+              "max": 50.100000000000364,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "puts": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 1,
+              "min": 0.900000000372529,
+              "max": 4.5,
+              "mad": 0.09999999962747097
+            },
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 2,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 0.7000000011175871,
+              "min": 0.599999999627471,
+              "max": 1.199999999254942,
+              "mad": 0.09999999962747097
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          }
+        },
+        "4": {
+          "peak": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "switchMs": {
+            "median": 2201.800000000745,
+            "min": 2140,
+            "max": 2749.800000000745,
+            "mad": 61.80000000074506
+          },
+          "grid": {
+            "ms": {
+              "median": 2980.60000000149,
+              "min": 2902.0999999996275,
+              "max": 3452.0999999996275,
+              "mad": 78.50000000186265
+            },
+            "fps": {
+              "median": 35.724195338512764,
+              "min": 35.29577862487647,
+              "max": 36.42008478118097,
+              "mad": 0.37696073980784206
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 50,
+              "max": 66.59999999999945,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 4,
+              "min": 4,
+              "max": 4,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 452,
+              "min": 437,
+              "max": 469,
+              "mad": 9
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 13,
+              "min": 13,
+              "max": 14,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 112.79999998956919,
+              "min": 108.50000000931323,
+              "max": 118.59999999962747,
+              "mad": 3.100000014528632
+            },
+            "history.commits": {
+              "median": 7,
+              "min": 7,
+              "max": 7,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 60.49999999254942,
+              "min": 56.90000000782311,
+              "max": 62.5,
+              "mad": 2.0000000074505806
+            },
+            "grid.commits": {
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 2.700000001117587,
+              "min": 2.099999999627471,
+              "max": 3.199999999254942,
+              "mad": 0.09999999590218067
+            }
+          },
+          "history": {
+            "ms": {
+              "median": 1817.1000000014901,
+              "min": 1811.9000000003725,
+              "max": 1820.5999999996275,
+              "mad": 3.099999999627471
+            },
+            "fps": {
+              "median": 40.00222234568588,
+              "min": 38.69014242458225,
+              "max": 44.58879224925685,
+              "mad": 1.3120799211036314
+            },
+            "p95FrameMs": {
+              "median": 33.400000000000546,
+              "min": 33.399999999999636,
+              "max": 50,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 11.199999999254942,
+              "min": 10.100000003352761,
+              "max": 12.100000001490116,
+              "mad": 0.7999999932944775
+            },
+            "history.commits": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 7.799999998882413,
+              "min": 6.800000002607703,
+              "max": 8.500000001862645,
+              "mad": 0.6999999955296516
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "parallel": {
+            "ms": {
+              "median": 5525.199999999255,
+              "min": 5509.700000001118,
+              "max": 5532.300000000745,
+              "mad": 7.100000001490116
+            },
+            "fps": {
+              "median": 32.91028764682352,
+              "min": 30.364740536019497,
+              "max": 34.36551084604615,
+              "mad": 1.350566155406156
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 50,
+              "max": 50.100000000000364,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 3,
+              "min": 2,
+              "max": 3,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 171,
+              "min": 115,
+              "max": 199,
+              "mad": 6
+            },
+            "writes": {
+              "median": 18,
+              "min": 15,
+              "max": 18,
+              "mad": 0
+            },
+            "puts": {
+              "median": 18,
+              "min": 15,
+              "max": 18,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 18,
+              "min": 15,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 18,
+              "min": 15,
+              "max": 18,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 73.19999999925494,
+              "min": 58.59999999962747,
+              "max": 99.80000000074506,
+              "mad": 13.199999999254942
+            },
+            "ui.commits": {
+              "median": 26,
+              "min": 24,
+              "max": 26,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 136.5000000037253,
+              "min": 126.40000000223517,
+              "max": 177.10000000335276,
+              "mad": 5.100000003352761
+            },
+            "history.commits": {
+              "median": 18,
+              "min": 17,
+              "max": 18,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 19.199999999254942,
+              "min": 17.599999997764826,
+              "max": 23.999999998137355,
+              "mad": 1.099999999627471
+            },
+            "grid.commits": {
+              "median": 3,
+              "min": 3,
+              "max": 3,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 64.50000000558794,
+              "min": 58.6999999973923,
+              "max": 79.300000006333,
+              "mad": 5.200000001117587
+            }
+          },
+          "recovery": {
+            "ms": {
+              "median": 2415.699999999255,
+              "min": 2409,
+              "max": 2423.5,
+              "mad": 6.400000002235174
+            },
+            "fps": {
+              "median": 38.601938488650205,
+              "min": 36.66819450810451,
+              "max": 40.701577710641175,
+              "mad": 0.6836918950421307
+            },
+            "p95FrameMs": {
+              "median": 33.399999999999636,
+              "min": 33.399999999999636,
+              "max": 33.400000000001455,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "puts": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": null,
+            "ui.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 1,
+              "mad": 0
+            },
+            "ui.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 1.800000000745058,
+              "mad": 0
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          },
+          "draft": {
+            "ms": {
+              "median": 525,
+              "min": 518.8000000007451,
+              "max": 531.5,
+              "mad": 6.099999999627471
+            },
+            "fps": {
+              "median": 38,
+              "min": 36.007201440288085,
+              "max": 40.65040650406501,
+              "mad": 1.9927985597119147
+            },
+            "p95FrameMs": {
+              "median": 50,
+              "min": 49.899999999999636,
+              "max": 50.100000000000364,
+              "mad": 0
+            },
+            "longTasks": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "longTaskMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "writes": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "puts": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "adds": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "requestsSucceeded": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "transactionsCompleted": {
+              "median": 1,
+              "min": 1,
+              "max": 1,
+              "mad": 0
+            },
+            "transactionsAborted": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "p95SaveMs": {
+              "median": 2.400000000372529,
+              "min": 2.200000001117587,
+              "max": 2.700000001117587,
+              "mad": 0.19999999925494194
+            },
+            "ui.commits": {
+              "median": 2,
+              "min": 1,
+              "max": 3,
+              "mad": 1
+            },
+            "ui.renderMs": {
+              "median": 5.099999999627471,
+              "min": 2.800000000745058,
+              "max": 5.699999999254942,
+              "mad": 0.599999999627471
+            },
+            "history.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "history.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.commits": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            },
+            "grid.renderMs": {
+              "median": 0,
+              "min": 0,
+              "max": 0,
+              "mad": 0
+            }
+          }
+        },
+        "rejected": 0
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "production x1 grid fps >=",
+      "value": 46.66839512574539,
+      "limit": 33.975759984104904,
+      "pass": true
+    },
+    {
+      "name": "production x1 grid p95",
+      "value": 49.90000000000009,
+      "limit": 70.03499999999981,
+      "pass": true
+    },
+    {
+      "name": "production x1 history fps >=",
+      "value": 47.8916657492018,
+      "limit": 14.759455694846245,
+      "pass": true
+    },
+    {
+      "name": "production x1 history p95",
+      "value": 49.900000000000546,
+      "limit": 87.56999999999962,
+      "pass": true
+    },
+    {
+      "name": "production x1 parallel fps >=",
+      "value": 48.6959693598395,
+      "limit": 42.752085467583775,
+      "pass": true
+    },
+    {
+      "name": "production x1 parallel p95",
+      "value": 33.399999999999636,
+      "limit": 52.60500000000039,
+      "pass": true
+    },
+    {
+      "name": "production x1 recovery fps >=",
+      "value": 60.00250010417097,
+      "limit": 57.00237509896247,
+      "pass": true
+    },
+    {
+      "name": "production x1 recovery p95",
+      "value": 16.700000000000728,
+      "limit": 17.535000000000764,
+      "pass": true
+    },
+    {
+      "name": "production x1 writes",
+      "value": 15,
+      "limit": 16,
+      "pass": true
+    },
+    {
+      "name": "high x1 grid fps >=",
+      "value": 43.33333333333333,
+      "limit": 34.66309900267574,
+      "pass": true
+    },
+    {
+      "name": "high x1 grid p95",
+      "value": 49.90000000000009,
+      "limit": 70.03499999999981,
+      "pass": true
+    },
+    {
+      "name": "high x1 history fps >=",
+      "value": 39.44882764751639,
+      "limit": 12.52037595810356,
+      "pass": true
+    },
+    {
+      "name": "high x1 history p95",
+      "value": 50,
+      "limit": 105.10499999999944,
+      "pass": true
+    },
+    {
+      "name": "high x1 parallel fps >=",
+      "value": 35.016687640203536,
+      "limit": 12.782282992108804,
+      "pass": true
+    },
+    {
+      "name": "high x1 parallel p95",
+      "value": 49.900000000000546,
+      "limit": 105,
+      "pass": true
+    },
+    {
+      "name": "high x1 recovery fps >=",
+      "value": 36.8286021683357,
+      "limit": 12.667229654651319,
+      "pass": true
+    },
+    {
+      "name": "high x1 recovery p95",
+      "value": 33.400000000001455,
+      "limit": 105,
+      "pass": true
+    },
+    {
+      "name": "high x1 writes",
+      "value": 16,
+      "limit": 16,
+      "pass": true
+    },
+    {
+      "name": "react x1 grid commits",
+      "value": 3,
+      "limit": 4,
+      "pass": true
+    },
+    {
+      "name": "react x1 history ms",
+      "value": 4.199999995529652,
+      "limit": 68.24999991655349,
+      "pass": true
+    },
+    {
+      "name": "react x1 draft commits",
+      "value": 0,
+      "limit": 0,
+      "pass": true
+    },
+    {
+      "name": "highReact x1 grid commits",
+      "value": 3,
+      "limit": 4,
+      "pass": true
+    },
+    {
+      "name": "highReact x1 history ms",
+      "value": 4.199999997392297,
+      "limit": 58.240000534057614,
+      "pass": true
+    },
+    {
+      "name": "highReact x1 draft commits",
+      "value": 0,
+      "limit": 0,
+      "pass": true
+    },
+    {
+      "name": "production x4 grid fps >=",
+      "value": 36.64846220178212,
+      "limit": 18.630930145685472,
+      "pass": true
+    },
+    {
+      "name": "production x4 grid p95",
+      "value": 50.09999999999991,
+      "limit": 122.53499999999981,
+      "pass": true
+    },
+    {
+      "name": "production x4 history fps >=",
+      "value": 48.78869448183042,
+      "limit": 30.085004722484587,
+      "pass": true
+    },
+    {
+      "name": "production x4 history p95",
+      "value": 33.400000000000546,
+      "limit": 70.03499999999981,
+      "pass": true
+    },
+    {
+      "name": "production x4 parallel fps >=",
+      "value": 44.1834248518128,
+      "limit": 15.84337895404695,
+      "pass": true
+    },
+    {
+      "name": "production x4 parallel p95",
+      "value": 33.400000000001455,
+      "limit": 192.46500000000114,
+      "pass": true
+    },
+    {
+      "name": "production x4 recovery fps >=",
+      "value": 59.166666666666664,
+      "limit": 55.81482561773407,
+      "pass": true
+    },
+    {
+      "name": "production x4 recovery p95",
+      "value": 16.700000000000728,
+      "limit": 17.639999999999237,
+      "pass": true
+    },
+    {
+      "name": "production x4 writes",
+      "value": 18,
+      "limit": 14,
+      "pass": false
+    },
+    {
+      "name": "high x4 grid fps >=",
+      "value": 36.281179138322,
+      "limit": 21.013424183870637,
+      "pass": true
+    },
+    {
+      "name": "high x4 grid p95",
+      "value": 50.09999999999991,
+      "limit": 122.53499999999981,
+      "pass": true
+    },
+    {
+      "name": "high x4 history fps >=",
+      "value": 41.66898161008944,
+      "limit": 12.324324324324317,
+      "pass": true
+    },
+    {
+      "name": "high x4 history p95",
+      "value": 49.900000000000546,
+      "limit": 87.57000000000058,
+      "pass": true
+    },
+    {
+      "name": "high x4 parallel fps >=",
+      "value": 33.63819844718803,
+      "limit": 9.988398230730187,
+      "pass": true
+    },
+    {
+      "name": "high x4 parallel p95",
+      "value": 50,
+      "limit": 175.03500000000076,
+      "pass": true
+    },
+    {
+      "name": "high x4 recovery fps >=",
+      "value": 38.33493062210926,
+      "limit": 11.47964498520771,
+      "pass": true
+    },
+    {
+      "name": "high x4 recovery p95",
+      "value": 33.400000000001455,
+      "limit": 105,
+      "pass": true
+    },
+    {
+      "name": "high x4 writes",
+      "value": 18,
+      "limit": 14,
+      "pass": false
+    },
+    {
+      "name": "react x4 grid commits",
+      "value": 3,
+      "limit": 4,
+      "pass": true
+    },
+    {
+      "name": "react x4 history ms",
+      "value": 19.199999999254942,
+      "limit": 311.14999891519545,
+      "pass": true
+    },
+    {
+      "name": "react x4 draft commits",
+      "value": 0,
+      "limit": 0,
+      "pass": true
+    },
+    {
+      "name": "highReact x4 grid commits",
+      "value": 3,
+      "limit": 4,
+      "pass": true
+    },
+    {
+      "name": "highReact x4 history ms",
+      "value": 19.199999999254942,
+      "limit": 330.4699996829033,
+      "pass": true
+    },
+    {
+      "name": "highReact x4 draft commits",
+      "value": 0,
+      "limit": 0,
+      "pass": true
+    },
+    {
+      "name": "grid absolute",
+      "value": 50.09999999999991,
+      "limit": 80,
+      "pass": true
+    },
+    {
+      "name": "grid below baseline min",
+      "value": 50.09999999999991,
+      "limit": 83.3,
+      "pass": true
+    },
+    {
+      "name": "history absolute",
+      "value": 33.400000000000546,
+      "limit": 50,
+      "pass": true
+    },
+    {
+      "name": "history below baseline min",
+      "value": 33.400000000000546,
+      "limit": 50.1,
+      "pass": true
+    },
+    {
+      "name": "parallel absolute",
+      "value": 33.400000000001455,
+      "limit": 90,
+      "pass": true
+    },
+    {
+      "name": "parallel below baseline min",
+      "value": 33.400000000001455,
+      "limit": 116.6,
+      "pass": true
+    },
+    {
+      "name": "parallel -22%",
+      "value": 33.400000000001455,
+      "limit": 91.02600000000001,
+      "pass": true
+    },
+    {
+      "name": "long tasks",
+      "value": 1,
+      "limit": 14,
+      "pass": true
+    },
+    {
+      "name": "long tasks ms",
+      "value": 58,
+      "limit": 1250,
+      "pass": true
+    },
+    {
+      "name": "high -20%",
+      "value": 50,
+      "limit": 133.36000000000058,
+      "pass": true
+    },
+    {
+      "name": "high below min",
+      "value": 50,
+      "limit": 149.89999999999964,
+      "pass": true
+    },
+    {
+      "name": "cycle 1",
+      "value": {
+        "series": "governor",
+        "initial": "high",
+        "load": [
+          "balanced",
+          "lite"
+        ],
+        "rest": [
+          "balanced",
+          "high"
+        ],
+        "liteMs": 710.5999999996275,
+        "balancedMs": 1933.800000000745,
+        "highMs": 3433.5999999996275
+      },
+      "limit": "high → balanced → lite ≤1500 → balanced ≤3000 → high ≤5000",
+      "pass": true
+    },
+    {
+      "name": "cycle 2",
+      "value": {
+        "series": "governor",
+        "initial": "high",
+        "load": [
+          "balanced",
+          "lite"
+        ],
+        "rest": [
+          "balanced",
+          "high"
+        ],
+        "liteMs": 708.5999999996275,
+        "balancedMs": 1917.7999999988824,
+        "highMs": 3434.39999999851
+      },
+      "limit": "high → balanced → lite ≤1500 → balanced ≤3000 → high ≤5000",
+      "pass": true
+    },
+    {
+      "name": "cycle 3",
+      "value": {
+        "series": "governor",
+        "initial": "high",
+        "load": [
+          "balanced",
+          "lite"
+        ],
+        "rest": [
+          "balanced",
+          "high"
+        ],
+        "liteMs": 698.8000000007451,
+        "balancedMs": 1923.0999999996275,
+        "highMs": 3438.699999999255
+      },
+      "limit": "high → balanced → lite ≤1500 → balanced ≤3000 → high ≤5000",
+      "pass": true
+    },
+    {
+      "name": "cycle 4",
+      "value": {
+        "series": "continuous",
+        "initial": "high",
+        "load": [
+          "balanced",
+          "lite"
+        ],
+        "rest": [
+          "balanced",
+          "high"
+        ],
+        "liteMs": 657.5,
+        "balancedMs": 1917.7000000011176,
+        "highMs": 3418.10000000149
+      },
+      "limit": "high → balanced → lite ≤1500 → balanced ≤3000 → high ≤5000",
+      "pass": true
+    },
+    {
+      "name": "cycle 5",
+      "value": {
+        "series": "continuous",
+        "initial": "high",
+        "load": [
+          "balanced",
+          "lite"
+        ],
+        "rest": [
+          "balanced",
+          "high"
+        ],
+        "liteMs": 693.7999999988824,
+        "balancedMs": 1918.699999999255,
+        "highMs": 3419.4000000003725
+      },
+      "limit": "high → balanced → lite ≤1500 → balanced ≤3000 → high ≤5000",
+      "pass": true
+    },
+    {
+      "name": "cycle 6",
+      "value": {
+        "series": "continuous",
+        "initial": "high",
+        "load": [
+          "balanced",
+          "lite"
+        ],
+        "rest": [
+          "balanced",
+          "high"
+        ],
+        "liteMs": 833.1999999992549,
+        "balancedMs": 1925,
+        "highMs": 3425.5
+      },
+      "limit": "high → balanced → lite ≤1500 → balanced ≤3000 → high ≤5000",
+      "pass": true
+    }
+  ],
+  "adaptation": [
+    {
+      "series": "governor",
+      "initial": "high",
+      "load": [
+        "balanced",
+        "lite"
+      ],
+      "rest": [
+        "balanced",
+        "high"
+      ],
+      "liteMs": 710.5999999996275,
+      "balancedMs": 1933.800000000745,
+      "highMs": 3433.5999999996275
+    },
+    {
+      "series": "governor",
+      "initial": "high",
+      "load": [
+        "balanced",
+        "lite"
+      ],
+      "rest": [
+        "balanced",
+        "high"
+      ],
+      "liteMs": 708.5999999996275,
+      "balancedMs": 1917.7999999988824,
+      "highMs": 3434.39999999851
+    },
+    {
+      "series": "governor",
+      "initial": "high",
+      "load": [
+        "balanced",
+        "lite"
+      ],
+      "rest": [
+        "balanced",
+        "high"
+      ],
+      "liteMs": 698.8000000007451,
+      "balancedMs": 1923.0999999996275,
+      "highMs": 3438.699999999255
+    },
+    {
+      "series": "continuous",
+      "initial": "high",
+      "load": [
+        "balanced",
+        "lite"
+      ],
+      "rest": [
+        "balanced",
+        "high"
+      ],
+      "liteMs": 657.5,
+      "balancedMs": 1917.7000000011176,
+      "highMs": 3418.10000000149
+    },
+    {
+      "series": "continuous",
+      "initial": "high",
+      "load": [
+        "balanced",
+        "lite"
+      ],
+      "rest": [
+        "balanced",
+        "high"
+      ],
+      "liteMs": 693.7999999988824,
+      "balancedMs": 1918.699999999255,
+      "highMs": 3419.4000000003725
+    },
+    {
+      "series": "continuous",
+      "initial": "high",
+      "load": [
+        "balanced",
+        "lite"
+      ],
+      "rest": [
+        "balanced",
+        "high"
+      ],
+      "liteMs": 833.1999999992549,
+      "balancedMs": 1925,
+      "highMs": 3425.5
+    }
+  ]
+}

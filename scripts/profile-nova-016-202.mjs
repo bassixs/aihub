@@ -110,6 +110,8 @@ function installObservers({ snapshot, recordStates }) {
       const event = { phase, method, at: performance.now(), revision: args[0]?.revision ?? null };
       // Only the three new exchanges, never scan the existing history.
       if (phase === 'parallel' && recordStates) {
+        // Diagnostic pass only. UTF-8 JSON length estimates payload, not physical disk usage.
+        event.snapshotBytes = new TextEncoder().encode(JSON.stringify(args[0])).length;
         const state = args[0].state;
         const project = state.projects[0];
         event.messages = project.messages.length;

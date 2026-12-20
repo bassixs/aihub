@@ -3,12 +3,20 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 // Analyze the separate instrumented pass, never run in a frame-time benchmark.
-const directory = resolve(process.argv[2] ?? 'docs/audits/NOVA-016-202-recovery/after');
+const directory = resolve(process.argv[2] ?? 'docs/audits/NOVA-016-202-QA/after');
 const results = [];
-for (const device of ['desktop', 'mobile']) {
+for (const device of ['desktop', 'mobile', 'desktop-high', 'mobile-high']) {
   const report = JSON.parse(await readFile(resolve(directory, device, 'react.json'), 'utf8'));
-  for (const run of report.runs.filter(run => !run.warmup)) {
+  assert.equal(report.high, device.endsWith('-high'));
+  assert.equal(report.fixtureSha256, 'bbaa1da956dfc846d30247fe65bcf21b988481113f339f96c3c5651b1d8d1a55');
+  assert.equal(report.viewport.width, device.startsWith('mobile') ? 390 : 1440);
+  const runs = report.runs.filter(run => !run.warmup);
+  assert.deepEqual([...new Set(runs.map(run => run.cpu))].sort(), [1, 4]);
+  for (const run of runs) {
     const writes = run.data.writes.filter(w => w.phase === 'parallel');
+    assert(writes.length > 0 && writes.length <= 18);
+    assert.equal(run.saved.successes, 3);
+    assert(run.data.parallelPeak >= 3);
     const seen = new Set();
     const timeline = [];
     let prior = [];
@@ -16,7 +24,9 @@ for (const device of ['desktop', 'mobile']) {
       assert(w.method === 'put' && w.requestSuccess >= w.at && w.complete >= w.requestSuccess && !w.abort);
       assert.equal(w.messages, 240 + w.changes.length);
       const signature = JSON.stringify([w.draft, w.changes]);
+      assert(!seen.has(signature), 'Repeated projection requires full payload review');
       seen.add(signature);
+      assert(Number.isSafeInteger(w.snapshotBytes) && w.snapshotBytes > 0);
       const changes = [];
       if (w.draft) changes.push(w.draft);
       for (const [i, state] of w.changes.entries()) {
@@ -29,7 +39,7 @@ for (const device of ['desktop', 'mobile']) {
         if (prior[i]?.[1] === 'success') assert.equal(status, 'success');
         if (stage !== prior[i]?.[2]) changes.push([prompt, status, stage]);
       }
-      timeline.push({ revision: w.revision, changes, elapsedMs: w.at - run.data.phases.parallel.start,
+      timeline.push({ snapshotBytes: w.snapshotBytes, revision: w.revision, changes, elapsedMs: w.at - run.data.phases.parallel.start,
         requestMs: w.requestSuccess - w.at, completeMs: w.complete - w.at });
       prior = w.changes;
     }
@@ -39,7 +49,7 @@ for (const device of ['desktop', 'mobile']) {
     assert.equal(run.saved.revision, writes.at(-1).revision);
     assert.equal(run.saved.messages, 246);
     results.push({ sha: report.sha, device, cpu: run.cpu, repeat: run.repeat, puts: writes.length,
-      distinctPayloads: seen.size, timeline });
+      distinctPayloads: seen.size, totalBytes: writes.reduce((sum, w) => sum + w.snapshotBytes, 0), timeline });
   }
 }
 assert.equal(new Set(results.map(r => r.sha)).size, 1);

@@ -1,0 +1,1864 @@
+[
+  {
+    "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+    "device": "desktop",
+    "cpu": 1,
+    "repeat": 1,
+    "puts": 16,
+    "distinctPayloads": 16,
+    "totalBytes": 1480055,
+    "timeline": [
+      {
+        "snapshotBytes": 90819,
+        "revision": 1,
+        "changes": [
+          "NOVA-202 параллельный запрос 1"
+        ],
+        "elapsedMs": 28.400000035762787,
+        "requestMs": 12.300000011920929,
+        "completeMs": 13.699999988079071
+      },
+      {
+        "snapshotBytes": 91977,
+        "revision": 2,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 146,
+        "requestMs": 4,
+        "completeMs": 4.5
+      },
+      {
+        "snapshotBytes": 92065,
+        "revision": 3,
+        "changes": [
+          "NOVA-202 параллельный запрос 3"
+        ],
+        "elapsedMs": 160.10000002384186,
+        "requestMs": 7.699999988079071,
+        "completeMs": 8.300000011920929
+      },
+      {
+        "snapshotBytes": 92600,
+        "revision": 4,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 202.5,
+        "requestMs": 3,
+        "completeMs": 3.5
+      },
+      {
+        "snapshotBytes": 92614,
+        "revision": 5,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 528,
+        "requestMs": 2.100000023841858,
+        "completeMs": 2.400000035762787
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 6,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 559.9000000357628,
+        "requestMs": 2.099999964237213,
+        "completeMs": 2.599999964237213
+      },
+      {
+        "snapshotBytes": 92642,
+        "revision": 7,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 655.9000000357628,
+        "requestMs": 2.199999988079071,
+        "completeMs": 2.599999964237213
+      },
+      {
+        "snapshotBytes": 92638,
+        "revision": 8,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 993.2000000476837,
+        "requestMs": 2.399999976158142,
+        "completeMs": 2.899999976158142
+      },
+      {
+        "snapshotBytes": 92634,
+        "revision": 9,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1031,
+        "requestMs": 2.100000023841858,
+        "completeMs": 2.700000047683716
+      },
+      {
+        "snapshotBytes": 92632,
+        "revision": 10,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1126.800000011921,
+        "requestMs": 2,
+        "completeMs": 2.5
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 11,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1454.800000011921,
+        "requestMs": 2.400000035762787,
+        "completeMs": 2.699999988079071
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 12,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1493.2000000476837,
+        "requestMs": 5.299999952316284,
+        "completeMs": 5.699999988079071
+      },
+      {
+        "snapshotBytes": 92620,
+        "revision": 13,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1601.4000000357628,
+        "requestMs": 2,
+        "completeMs": 2.300000011920929
+      },
+      {
+        "snapshotBytes": 92795,
+        "revision": 14,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 1992.300000011921,
+        "requestMs": 9.699999988079071,
+        "completeMs": 10.600000023841858
+      },
+      {
+        "snapshotBytes": 92979,
+        "revision": 15,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2004.800000011921,
+        "requestMs": 1.800000011920929,
+        "completeMs": 2.100000023841858
+      },
+      {
+        "snapshotBytes": 93160,
+        "revision": 16,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2077.100000023842,
+        "requestMs": 3.199999988079071,
+        "completeMs": 3.600000023841858
+      }
+    ]
+  },
+  {
+    "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+    "device": "desktop",
+    "cpu": 4,
+    "repeat": 1,
+    "puts": 16,
+    "distinctPayloads": 16,
+    "totalBytes": 1477643,
+    "timeline": [
+      {
+        "snapshotBytes": 90819,
+        "revision": 1,
+        "changes": [
+          "NOVA-202 параллельный запрос 1"
+        ],
+        "elapsedMs": 182.80000001192093,
+        "requestMs": 14.399999976158142,
+        "completeMs": 18
+      },
+      {
+        "snapshotBytes": 91354,
+        "revision": 2,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 411.39999997615814,
+        "requestMs": 20.80000001192093,
+        "completeMs": 23
+      },
+      {
+        "snapshotBytes": 91442,
+        "revision": 3,
+        "changes": [
+          "NOVA-202 параллельный запрос 2"
+        ],
+        "elapsedMs": 554.3000000119209,
+        "requestMs": 11.599999964237213,
+        "completeMs": 13.399999976158142
+      },
+      {
+        "snapshotBytes": 91991,
+        "revision": 4,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 851.3999999761581,
+        "requestMs": 51.60000002384186,
+        "completeMs": 57.80000001192093
+      },
+      {
+        "snapshotBytes": 92079,
+        "revision": 5,
+        "changes": [
+          "NOVA-202 параллельный запрос 3"
+        ],
+        "elapsedMs": 921.3000000119209,
+        "requestMs": 105,
+        "completeMs": 110.29999995231628
+      },
+      {
+        "snapshotBytes": 92614,
+        "revision": 6,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 1046.199999988079,
+        "requestMs": 21.899999976158142,
+        "completeMs": 23.399999976158142
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 7,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 1075,
+        "requestMs": 11.5,
+        "completeMs": 12.599999964237213
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 8,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1233.5999999642372,
+        "requestMs": 7.700000047683716,
+        "completeMs": 8.900000035762787
+      },
+      {
+        "snapshotBytes": 92638,
+        "revision": 9,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 1439.5999999642372,
+        "requestMs": 9.600000023841858,
+        "completeMs": 10.800000011920929
+      },
+      {
+        "snapshotBytes": 92636,
+        "revision": 10,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1559.5999999642372,
+        "requestMs": 42.60000002384186,
+        "completeMs": 44
+      },
+      {
+        "snapshotBytes": 92632,
+        "revision": 11,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1739.5,
+        "requestMs": 12.199999988079071,
+        "completeMs": 13.5
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 12,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1922.5999999642372,
+        "requestMs": 7.600000023841858,
+        "completeMs": 8.900000035762787
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 13,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 2049.5,
+        "requestMs": 7.599999964237213,
+        "completeMs": 8.599999964237213
+      },
+      {
+        "snapshotBytes": 92795,
+        "revision": 14,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "success",
+            "Готово (тестовый адаптер)"
+          ],
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 2409.399999976158,
+        "requestMs": 8.100000023841858,
+        "completeMs": 9.400000035762787
+      },
+      {
+        "snapshotBytes": 92979,
+        "revision": 15,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2768,
+        "requestMs": 10.099999964237213,
+        "completeMs": 11.300000011920929
+      },
+      {
+        "snapshotBytes": 93160,
+        "revision": 16,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 3091,
+        "requestMs": 8.899999976158142,
+        "completeMs": 13.399999976158142
+      }
+    ]
+  },
+  {
+    "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+    "device": "mobile",
+    "cpu": 1,
+    "repeat": 1,
+    "puts": 18,
+    "distinctPayloads": 18,
+    "totalBytes": 1662855,
+    "timeline": [
+      {
+        "snapshotBytes": 90819,
+        "revision": 1,
+        "changes": [
+          "NOVA-202 параллельный запрос 1"
+        ],
+        "elapsedMs": 24.200000047683716,
+        "requestMs": 9.899999976158142,
+        "completeMs": 10.699999988079071
+      },
+      {
+        "snapshotBytes": 91354,
+        "revision": 2,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 64.20000004768372,
+        "requestMs": 6.099999964237213,
+        "completeMs": 10.699999988079071
+      },
+      {
+        "snapshotBytes": 91442,
+        "revision": 3,
+        "changes": [
+          "NOVA-202 параллельный запрос 2"
+        ],
+        "elapsedMs": 91,
+        "requestMs": 11.100000023841858,
+        "completeMs": 11.5
+      },
+      {
+        "snapshotBytes": 91977,
+        "revision": 4,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 127.5,
+        "requestMs": 5.100000023841858,
+        "completeMs": 5.700000047683716
+      },
+      {
+        "snapshotBytes": 92065,
+        "revision": 5,
+        "changes": [
+          "NOVA-202 параллельный запрос 3"
+        ],
+        "elapsedMs": 144.9000000357628,
+        "requestMs": 4.199999988079071,
+        "completeMs": 4.5
+      },
+      {
+        "snapshotBytes": 92600,
+        "revision": 6,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 173.10000002384186,
+        "requestMs": 2.800000011920929,
+        "completeMs": 3.100000023841858
+      },
+      {
+        "snapshotBytes": 92614,
+        "revision": 7,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 509,
+        "requestMs": 2.300000011920929,
+        "completeMs": 2.700000047683716
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 8,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 573.8000000119209,
+        "requestMs": 2.100000023841858,
+        "completeMs": 2.600000023841858
+      },
+      {
+        "snapshotBytes": 92642,
+        "revision": 9,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 620.9000000357628,
+        "requestMs": 2.099999964237213,
+        "completeMs": 2.599999964237213
+      },
+      {
+        "snapshotBytes": 92640,
+        "revision": 10,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 971.8000000119209,
+        "requestMs": 2.300000011920929,
+        "completeMs": 2.600000023841858
+      },
+      {
+        "snapshotBytes": 92636,
+        "revision": 11,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1037,
+        "requestMs": 4.200000047683716,
+        "completeMs": 4.600000023841858
+      },
+      {
+        "snapshotBytes": 92632,
+        "revision": 12,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1081.6000000238419,
+        "requestMs": 1.5,
+        "completeMs": 1.899999976158142
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 13,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1431.7000000476837,
+        "requestMs": 1.5999999642372131,
+        "completeMs": 2
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 14,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1499.800000011921,
+        "requestMs": 2.100000023841858,
+        "completeMs": 2.600000023841858
+      },
+      {
+        "snapshotBytes": 92620,
+        "revision": 15,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1553,
+        "requestMs": 1.5,
+        "completeMs": 1.800000011920929
+      },
+      {
+        "snapshotBytes": 92795,
+        "revision": 16,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 1954.7000000476837,
+        "requestMs": 22.599999964237213,
+        "completeMs": 24.19999998807907
+      },
+      {
+        "snapshotBytes": 92979,
+        "revision": 17,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2048.800000011921,
+        "requestMs": 14.699999988079071,
+        "completeMs": 27.19999998807907
+      },
+      {
+        "snapshotBytes": 93160,
+        "revision": 18,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2102.400000035763,
+        "requestMs": 7.800000011920929,
+        "completeMs": 12.599999964237213
+      }
+    ]
+  },
+  {
+    "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+    "device": "mobile",
+    "cpu": 4,
+    "repeat": 1,
+    "puts": 16,
+    "distinctPayloads": 16,
+    "totalBytes": 1477812,
+    "timeline": [
+      {
+        "snapshotBytes": 90819,
+        "revision": 1,
+        "changes": [
+          "NOVA-202 параллельный запрос 1"
+        ],
+        "elapsedMs": 223.89999997615814,
+        "requestMs": 128.60000002384186,
+        "completeMs": 134.80000001192093
+      },
+      {
+        "snapshotBytes": 91354,
+        "revision": 2,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 429.30000001192093,
+        "requestMs": 77.19999998807907,
+        "completeMs": 108.59999996423721
+      },
+      {
+        "snapshotBytes": 91442,
+        "revision": 3,
+        "changes": [
+          "NOVA-202 параллельный запрос 2"
+        ],
+        "elapsedMs": 595.5,
+        "requestMs": 109.30000001192093,
+        "completeMs": 131.69999998807907
+      },
+      {
+        "snapshotBytes": 91991,
+        "revision": 4,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 802.3000000119209,
+        "requestMs": 70,
+        "completeMs": 112.19999998807907
+      },
+      {
+        "snapshotBytes": 92079,
+        "revision": 5,
+        "changes": [
+          "NOVA-202 параллельный запрос 3"
+        ],
+        "elapsedMs": 963.3000000119209,
+        "requestMs": 12.099999964237213,
+        "completeMs": 13.399999976158142
+      },
+      {
+        "snapshotBytes": 92614,
+        "revision": 6,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 1100.199999988079,
+        "requestMs": 65.5,
+        "completeMs": 68.90000003576279
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 7,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 1239.1000000238419,
+        "requestMs": 9.599999964237213,
+        "completeMs": 10.599999964237213
+      },
+      {
+        "snapshotBytes": 92638,
+        "revision": 8,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 1518.300000011921,
+        "requestMs": 9,
+        "completeMs": 10.099999964237213
+      },
+      {
+        "snapshotBytes": 92634,
+        "revision": 9,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1614.6000000238419,
+        "requestMs": 9.899999976158142,
+        "completeMs": 11.099999964237213
+      },
+      {
+        "snapshotBytes": 92632,
+        "revision": 10,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1697.8999999761581,
+        "requestMs": 12.100000023841858,
+        "completeMs": 13.400000035762787
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 11,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1966.8999999761581,
+        "requestMs": 15,
+        "completeMs": 16
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 12,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 2086.399999976158,
+        "requestMs": 10.5,
+        "completeMs": 12.900000035762787
+      },
+      {
+        "snapshotBytes": 92799,
+        "revision": 13,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2368,
+        "requestMs": 8.199999988079071,
+        "completeMs": 10
+      },
+      {
+        "snapshotBytes": 92795,
+        "revision": 14,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 2739.600000023842,
+        "requestMs": 53.09999996423721,
+        "completeMs": 56
+      },
+      {
+        "snapshotBytes": 92979,
+        "revision": 15,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2826.300000011921,
+        "requestMs": 26.19999998807907,
+        "completeMs": 27.899999976158142
+      },
+      {
+        "snapshotBytes": 93160,
+        "revision": 16,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 3138.600000023842,
+        "requestMs": 41.799999952316284,
+        "completeMs": 43.39999997615814
+      }
+    ]
+  },
+  {
+    "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+    "device": "desktop-high",
+    "cpu": 1,
+    "repeat": 1,
+    "puts": 16,
+    "distinctPayloads": 16,
+    "totalBytes": 1478809,
+    "timeline": [
+      {
+        "snapshotBytes": 90819,
+        "revision": 1,
+        "changes": [
+          "NOVA-202 параллельный запрос 1"
+        ],
+        "elapsedMs": 23.400000035762787,
+        "requestMs": 5.199999988079071,
+        "completeMs": 6
+      },
+      {
+        "snapshotBytes": 91354,
+        "revision": 2,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 58.10000002384186,
+        "requestMs": 9,
+        "completeMs": 9.600000023841858
+      },
+      {
+        "snapshotBytes": 91442,
+        "revision": 3,
+        "changes": [
+          "NOVA-202 параллельный запрос 2"
+        ],
+        "elapsedMs": 80.30000001192093,
+        "requestMs": 6.100000023841858,
+        "completeMs": 9.600000023841858
+      },
+      {
+        "snapshotBytes": 92600,
+        "revision": 4,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 167.80000001192093,
+        "requestMs": 2.699999988079071,
+        "completeMs": 3.100000023841858
+      },
+      {
+        "snapshotBytes": 92614,
+        "revision": 5,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 506.9000000357628,
+        "requestMs": 2.5,
+        "completeMs": 2.899999976158142
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 6,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 567.2000000476837,
+        "requestMs": 2.399999976158142,
+        "completeMs": 2.799999952316284
+      },
+      {
+        "snapshotBytes": 92642,
+        "revision": 7,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 615.1000000238419,
+        "requestMs": 2.100000023841858,
+        "completeMs": 2.600000023841858
+      },
+      {
+        "snapshotBytes": 92638,
+        "revision": 8,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 984.2000000476837,
+        "requestMs": 4,
+        "completeMs": 4.699999988079071
+      },
+      {
+        "snapshotBytes": 92634,
+        "revision": 9,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1039.6000000238419,
+        "requestMs": 2.100000023841858,
+        "completeMs": 2.5
+      },
+      {
+        "snapshotBytes": 92632,
+        "revision": 10,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1085.5,
+        "requestMs": 2,
+        "completeMs": 2.400000035762787
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 11,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1445.1000000238419,
+        "requestMs": 3.899999976158142,
+        "completeMs": 4.300000011920929
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 12,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1507.6000000238419,
+        "requestMs": 1.699999988079071,
+        "completeMs": 2.100000023841858
+      },
+      {
+        "snapshotBytes": 92620,
+        "revision": 13,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1554.300000011921,
+        "requestMs": 2,
+        "completeMs": 2.400000035762787
+      },
+      {
+        "snapshotBytes": 92795,
+        "revision": 14,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 1963.5,
+        "requestMs": 31.700000047683716,
+        "completeMs": 32.60000002384186
+      },
+      {
+        "snapshotBytes": 92979,
+        "revision": 15,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2003.1000000238419,
+        "requestMs": 2.699999988079071,
+        "completeMs": 3.199999988079071
+      },
+      {
+        "snapshotBytes": 93160,
+        "revision": 16,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2057.800000011921,
+        "requestMs": 3.400000035762787,
+        "completeMs": 4.199999988079071
+      }
+    ]
+  },
+  {
+    "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+    "device": "desktop-high",
+    "cpu": 4,
+    "repeat": 1,
+    "puts": 16,
+    "distinctPayloads": 16,
+    "totalBytes": 1477643,
+    "timeline": [
+      {
+        "snapshotBytes": 90819,
+        "revision": 1,
+        "changes": [
+          "NOVA-202 параллельный запрос 1"
+        ],
+        "elapsedMs": 151.60000002384186,
+        "requestMs": 175.19999998807907,
+        "completeMs": 179.39999997615814
+      },
+      {
+        "snapshotBytes": 91354,
+        "revision": 2,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 394.10000002384186,
+        "requestMs": 77.89999997615814,
+        "completeMs": 115.39999997615814
+      },
+      {
+        "snapshotBytes": 91442,
+        "revision": 3,
+        "changes": [
+          "NOVA-202 параллельный запрос 2"
+        ],
+        "elapsedMs": 568.1999999880791,
+        "requestMs": 121,
+        "completeMs": 149.80000001192093
+      },
+      {
+        "snapshotBytes": 91991,
+        "revision": 4,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 787.1999999880791,
+        "requestMs": 18.5,
+        "completeMs": 55.30000001192093
+      },
+      {
+        "snapshotBytes": 92079,
+        "revision": 5,
+        "changes": [
+          "NOVA-202 параллельный запрос 3"
+        ],
+        "elapsedMs": 873.8999999761581,
+        "requestMs": 36.10000002384186,
+        "completeMs": 133.9000000357628
+      },
+      {
+        "snapshotBytes": 92614,
+        "revision": 6,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 1020,
+        "requestMs": 10.199999988079071,
+        "completeMs": 11.699999988079071
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 7,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 1118.199999988079,
+        "requestMs": 7.900000035762787,
+        "completeMs": 9.100000023841858
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 8,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1270.199999988079,
+        "requestMs": 10.300000011920929,
+        "completeMs": 11.800000011920929
+      },
+      {
+        "snapshotBytes": 92638,
+        "revision": 9,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 1437.699999988079,
+        "requestMs": 12.600000023841858,
+        "completeMs": 14.5
+      },
+      {
+        "snapshotBytes": 92636,
+        "revision": 10,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1637.5,
+        "requestMs": 8.300000011920929,
+        "completeMs": 9.5
+      },
+      {
+        "snapshotBytes": 92632,
+        "revision": 11,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1713.6000000238419,
+        "requestMs": 10.199999988079071,
+        "completeMs": 11.899999976158142
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 12,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1937.1000000238419,
+        "requestMs": 8.299999952316284,
+        "completeMs": 9.399999976158142
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 13,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 2090.300000011921,
+        "requestMs": 11.099999964237213,
+        "completeMs": 13.099999964237213
+      },
+      {
+        "snapshotBytes": 92795,
+        "revision": 14,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "success",
+            "Готово (тестовый адаптер)"
+          ],
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 2520.5,
+        "requestMs": 244.60000002384186,
+        "completeMs": 274.10000002384186
+      },
+      {
+        "snapshotBytes": 92979,
+        "revision": 15,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2806.800000011921,
+        "requestMs": 7.800000011920929,
+        "completeMs": 9.099999964237213
+      },
+      {
+        "snapshotBytes": 93160,
+        "revision": 16,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 3167.5,
+        "requestMs": 57.89999997615814,
+        "completeMs": 60.10000002384186
+      }
+    ]
+  },
+  {
+    "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+    "device": "mobile-high",
+    "cpu": 1,
+    "repeat": 1,
+    "puts": 18,
+    "distinctPayloads": 18,
+    "totalBytes": 1662855,
+    "timeline": [
+      {
+        "snapshotBytes": 90819,
+        "revision": 1,
+        "changes": [
+          "NOVA-202 параллельный запрос 1"
+        ],
+        "elapsedMs": 34.39999997615814,
+        "requestMs": 2.300000011920929,
+        "completeMs": 3
+      },
+      {
+        "snapshotBytes": 91354,
+        "revision": 2,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 88.39999997615814,
+        "requestMs": 2.900000035762787,
+        "completeMs": 3.200000047683716
+      },
+      {
+        "snapshotBytes": 91442,
+        "revision": 3,
+        "changes": [
+          "NOVA-202 параллельный запрос 2"
+        ],
+        "elapsedMs": 101.19999998807907,
+        "requestMs": 4.5,
+        "completeMs": 5
+      },
+      {
+        "snapshotBytes": 91977,
+        "revision": 4,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 133.80000001192093,
+        "requestMs": 3.699999988079071,
+        "completeMs": 8.899999976158142
+      },
+      {
+        "snapshotBytes": 92065,
+        "revision": 5,
+        "changes": [
+          "NOVA-202 параллельный запрос 3"
+        ],
+        "elapsedMs": 160.5,
+        "requestMs": 4.699999988079071,
+        "completeMs": 5.100000023841858
+      },
+      {
+        "snapshotBytes": 92600,
+        "revision": 6,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 191.69999998807907,
+        "requestMs": 4.199999988079071,
+        "completeMs": 4.600000023841858
+      },
+      {
+        "snapshotBytes": 92614,
+        "revision": 7,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 519.1000000238419,
+        "requestMs": 2,
+        "completeMs": 2.5
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 8,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 586.8999999761581,
+        "requestMs": 7.800000011920929,
+        "completeMs": 8.200000047683716
+      },
+      {
+        "snapshotBytes": 92642,
+        "revision": 9,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 649,
+        "requestMs": 2,
+        "completeMs": 2.300000011920929
+      },
+      {
+        "snapshotBytes": 92640,
+        "revision": 10,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 982.3000000119209,
+        "requestMs": 7.599999964237213,
+        "completeMs": 8.099999964237213
+      },
+      {
+        "snapshotBytes": 92636,
+        "revision": 11,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1065,
+        "requestMs": 2.300000011920929,
+        "completeMs": 2.800000011920929
+      },
+      {
+        "snapshotBytes": 92632,
+        "revision": 12,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1124.199999988079,
+        "requestMs": 1.5,
+        "completeMs": 2
+      },
+      {
+        "snapshotBytes": 92628,
+        "revision": 13,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1445.6000000238419,
+        "requestMs": 2.199999988079071,
+        "completeMs": 2.5
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 14,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1530.1000000238419,
+        "requestMs": 1.899999976158142,
+        "completeMs": 2.199999988079071
+      },
+      {
+        "snapshotBytes": 92620,
+        "revision": 15,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 1594.1000000238419,
+        "requestMs": 1.5,
+        "completeMs": 1.699999988079071
+      },
+      {
+        "snapshotBytes": 92795,
+        "revision": 16,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 1959,
+        "requestMs": 4,
+        "completeMs": 4.399999976158142
+      },
+      {
+        "snapshotBytes": 92979,
+        "revision": 17,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2030.699999988079,
+        "requestMs": 2.100000023841858,
+        "completeMs": 2.400000035762787
+      },
+      {
+        "snapshotBytes": 93160,
+        "revision": 18,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 2084.199999988079,
+        "requestMs": 12.900000035762787,
+        "completeMs": 14
+      }
+    ]
+  },
+  {
+    "sha": "4cac7f92d6a7a7dd85fdf34e889e5a5116972d77",
+    "device": "mobile-high",
+    "cpu": 4,
+    "repeat": 1,
+    "puts": 12,
+    "distinctPayloads": 12,
+    "totalBytes": 1107141,
+    "timeline": [
+      {
+        "snapshotBytes": 90819,
+        "revision": 1,
+        "changes": [
+          "NOVA-202 параллельный запрос 1"
+        ],
+        "elapsedMs": 291.80000001192093,
+        "requestMs": 157.69999998807907,
+        "completeMs": 169.80000001192093
+      },
+      {
+        "snapshotBytes": 91354,
+        "revision": 2,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 678.5,
+        "requestMs": 64.40000003576279,
+        "completeMs": 70.20000004768372
+      },
+      {
+        "snapshotBytes": 91442,
+        "revision": 3,
+        "changes": [
+          "NOVA-202 параллельный запрос 2"
+        ],
+        "elapsedMs": 765.1000000238419,
+        "requestMs": 126.60000002384186,
+        "completeMs": 156.80000001192093
+      },
+      {
+        "snapshotBytes": 91991,
+        "revision": 4,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 1094.300000011921,
+        "requestMs": 69.80000001192093,
+        "completeMs": 77.40000003576279
+      },
+      {
+        "snapshotBytes": 92079,
+        "revision": 5,
+        "changes": [
+          "NOVA-202 параллельный запрос 3"
+        ],
+        "elapsedMs": 1212.300000011921,
+        "requestMs": 115.30000001192093,
+        "completeMs": 139.4000000357628
+      },
+      {
+        "snapshotBytes": 92624,
+        "revision": 6,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: анализ замысла…"
+          ]
+        ],
+        "elapsedMs": 1483.7000000476837,
+        "requestMs": 30.5,
+        "completeMs": 31.899999976158142
+      },
+      {
+        "snapshotBytes": 92638,
+        "revision": 7,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: построение композиции…"
+          ]
+        ],
+        "elapsedMs": 1874.1000000238419,
+        "requestMs": 43.10000002384186,
+        "completeMs": 86.39999997615814
+      },
+      {
+        "snapshotBytes": 92630,
+        "revision": 8,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 1988.6000000238419,
+        "requestMs": 8.100000023841858,
+        "completeMs": 9.399999976158142
+      },
+      {
+        "snapshotBytes": 92626,
+        "revision": 9,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: световая проработка…"
+          ]
+        ],
+        "elapsedMs": 2261.800000011921,
+        "requestMs": 33.80000001192093,
+        "completeMs": 53.19999998807907
+      },
+      {
+        "snapshotBytes": 92799,
+        "revision": 10,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 1",
+            "success",
+            "Готово (тестовый адаптер)"
+          ],
+          [
+            "NOVA-202 параллельный запрос 2",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 2756.800000011921,
+        "requestMs": 275.10000002384186,
+        "completeMs": 304.4000000357628
+      },
+      {
+        "snapshotBytes": 92979,
+        "revision": 11,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 2",
+            "success",
+            "Готово (тестовый адаптер)"
+          ],
+          [
+            "NOVA-202 параллельный запрос 3",
+            "processing",
+            "Тестовый адаптер: подготовка превью…"
+          ]
+        ],
+        "elapsedMs": 3072.7000000476837,
+        "requestMs": 54,
+        "completeMs": 302.69999998807907
+      },
+      {
+        "snapshotBytes": 93160,
+        "revision": 12,
+        "changes": [
+          [
+            "NOVA-202 параллельный запрос 3",
+            "success",
+            "Готово (тестовый адаптер)"
+          ]
+        ],
+        "elapsedMs": 3473.900000035763,
+        "requestMs": 44.39999997615814,
+        "completeMs": 46.19999998807907
+      }
+    ]
+  }
+]

@@ -77,6 +77,8 @@ for (const revision of ['before', 'after']) {
 }
 
 const { before, after } = summary;
+// NOVA-DEC-012 applies only to the approved three-request fixture.
+const approvedFixture = reference.fixtureSha256 === 'bbaa1da956dfc846d30247fe65bcf21b988481113f339f96c3c5651b1d8d1a55';
 for (const speed of [1, 4]) {
   for (const series of ['production', 'high']) {
     for (const phase of Object.keys(reference.phaseMs)) {
@@ -87,11 +89,17 @@ for (const speed of [1, 4]) {
       check(name + ' fps >=', next.fps.median, floor, next.fps.median >= floor);
       check(name + ' p95', next.p95FrameMs.median, 1.05 * base.p95FrameMs.median);
     }
-    check(series + ' x' + speed + ' writes', after[series][speed].parallel.writes.median, speed === 1 ? 16 : 14);
+    const writes = after[series][speed].parallel.writes;
+    if (approvedFixture) {
+      check(series + ' x' + speed + ' max writes', writes.max, 18);
+    } else {
+      check(series + ' x' + speed + ' writes', writes.median, speed === 1 ? 16 : 14);
+    }
   }
   for (const series of ['react', 'highReact']) {
     const next = after[series][speed];
     const label = series + ' x' + speed;
+    if (approvedFixture) check(label + ' max writes', next.parallel.writes.max, 18);
     check(label + ' grid commits', next.parallel['grid.commits'].median, 4);
     check(label + ' history ms', next.parallel['history.renderMs'].median,
       0.7 * before[series][speed].parallel['history.renderMs'].median);

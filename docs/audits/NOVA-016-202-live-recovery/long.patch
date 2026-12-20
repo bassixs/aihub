@@ -1,0 +1,36 @@
+diff --git a/scripts/profile-nova-016-202.mjs b/test-results/long.mjs
+index b68afee..a667e42 100644
+--- a/scripts/profile-nova-016-202.mjs
++++ b/test-results/long.mjs
+@@ -192,2 +192,2 @@ async function workload(page) {
+-    await open(page, neighbourId);
+-    await close(page);
++    await open(page, neighbourId); await page.evaluate(()=>window.__novaMeasure.data.neighbor=performance.now());
++    await close(page); await page.evaluate(()=>window.__novaMeasure.data.closed=performance.now());
+@@ -419 +419 @@ if (reuseProfile) {
+-const server = await preview({
++const server = await preview({build: {outDir:process.env.DIAG_DIST || 'dist'},
+@@ -427 +427 @@ const report = {
+-  sha, mode, high, node: process.version, osRelease: release(), cpu: cpus()[0]?.model, logicalCpus: cpus().length,
++  sha:process.env.DIAG_SHA || sha, mode, high, node: process.version, osRelease: release(), cpu: cpus()[0]?.model, logicalCpus: cpus().length,
+@@ -435 +435 @@ try {
+-  for (const cpu of mode === 'trace' ? [4] : mode === 'governor' ? [1] : [1, 4]) {
++  for (const cpu of [1]) {
+@@ -484 +484,13 @@ try {
+-        if (finishTrace) {
++await page.mouse.move(10,10); const monitor = page.evaluate(async () => {
++  const elements=[...document.querySelectorAll('.project-overlay-frame .luminous-orb,.project-overlay-frame .luminous-caustic')].filter(el=>{ const r=el.getBoundingClientRect();return r.top<innerHeight && r.bottom>0 });
++  const targets=elements.map(el=>({ el, name:el.className, overlay:!!el.closest(".luminous-frame--overlay") && el.closest(".luminous-frame").classList.contains("luminous-frame--overlay"), last:el.style.transform, updates:[] }));
++  const start=performance.now(), tiers=new Set(), hover=[]; document.addEventListener('pointermove',()=>hover.push({t:performance.now()-start,inside:document.querySelector('.project-overlay-frame').matches(':hover')}));
++  await new Promise(resolve=>requestAnimationFrame(function tick() {
++    const t=performance.now()-start;
++    tiers.add(document.querySelector('.app-shell').dataset.perfTier);
++    for(const entry of targets) if(entry.last!==entry.el.style.transform){entry.last=entry.el.style.transform;entry.updates.push(t);}
++    if(t<20000)requestAnimationFrame(tick);else resolve();
++  }));
++  return {hover,tiers:[...tiers],layers:targets.map(({name,overlay,updates})=>({name,overlay,updates}))};
++});
++        await page.waitForTimeout(6000); await page.mouse.move(700,500); await page.waitForTimeout(7000); await page.mouse.move(10,10); data.live=await monitor; if (finishTrace) {
+@@ -513,0 +526,2 @@ try {
++
++

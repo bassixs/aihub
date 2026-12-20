@@ -8,6 +8,7 @@ const RECOVERY_SIZE = 90;
 const tierListeners = new Set<PerformanceTierListener>();
 let currentTier: PerformanceTier = 'high';
 let goodStreak = 0;
+let strainedFrames = 0;
 // Separate the decorative update rate from the set of visible layers.
 // On a missed frame budget restore all layers before probing full cadence.
 let stride = 1;
@@ -61,6 +62,7 @@ export function setPerformanceTier(tier: PerformanceTier): void {
   headroom = 0;
   pacedSamples = 0;
   currentTier = tier;
+  strainedFrames = 0;
   goodStreak = 0;
   if (prev !== tier) {
     notifyTierChange(tier);
@@ -139,7 +141,11 @@ export function recordFrameSample(dtMs: number): PerformanceTier {
   }
 
   if (currentTier === 'high') {
-    if (avg > 32 || over34 >= 8) {
+    // Immediately shed layers on sustained heavy load. For borderline
+    // pressure let pacing settle before changing the set of layers again.
+    strainedFrames = avg > 32 || over34 >= 8 ? strainedFrames + 1 : 0;
+    if (avg > 40 || over50 >= 7 || strainedFrames >= WINDOW_SIZE) {
+      strainedFrames = 0;
       currentTier = 'balanced';
       recoverySamples.length = 0;
       goodStreak = 0;

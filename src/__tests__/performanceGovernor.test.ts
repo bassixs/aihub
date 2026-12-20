@@ -137,9 +137,14 @@ it('restores live layers under recurring compositor pressure and updates hover i
     frames(120, 16.67);
     expect(getPerformanceTier()).toBe('balanced');
     // At three slots or fewer, the renderer misses every third vsync.
-    for (let i = 0; i < 120; i++) {
-      frames(1, glowFrameStride() <= 3 && i % 3 === 0 ? 33.3 : 16.67);
+    let missed = 0;
+    for (let i = 0; i < 1200; i++) {
+      const late = glowFrameStride() <= 3 && i % 3 === 0;
+      if (late) missed++;
+      frames(1, late ? 33.3 : 16.67);
+      if (i >= 119) expect(getPerformanceTier()).toBe('high');
     }
+    expect(missed).toBeGreaterThan(0);
     expect(getPerformanceTier()).toBe('high');
     const draw = vi.spyOn(orb.style, 'transform', 'set');
     controller.setState('hover');
@@ -149,6 +154,33 @@ it('restores live layers under recurring compositor pressure and updates hover i
   } finally {
     controller.destroy();
   }
+});
+
+it('preserves elapsed motion at 50 Hz and distributes three groups across six slots', () => {
+  const { frames } = clock();
+  vi.spyOn(Math, 'random').mockReturnValue(0.5);
+  const lights = [glow(), glow(), glow()];
+  try {
+    frames(1, 20);
+    for (let i = 0; i < 40; i++) recordFrameSample(60);
+    for (let i = 0; i < 130; i++) recordFrameSample(16.67);
+    expect(glowFrameStride()).toBe(6);
+    const draws = lights.map(({orb}) => vi.spyOn(orb.style, 'transform', 'set'));
+    for (let i = 0; i < 6; i++) {
+      frames(1, 20);
+      expect(draws.reduce((sum, spy) => sum + spy.mock.calls.length, 0)).toBe(Math.floor(i / 2) + 1);
+    }
+    // At frame 7 the first light has advanced six ticks since its last draw.
+    frames(1, 20);
+    const delayed = lights[0].orb.style.transform;
+    setPerformanceTier('high');
+    const reference = glow();
+    try {
+      frames(1, 16.67);
+      frames(7, 20);
+      expect(delayed).toBe(reference.orb.style.transform);
+    } finally { reference.controller.destroy(); }
+  } finally { lights.forEach(light => light.controller.destroy()); }
 });
 
 it('distinguishes an isolated hitch from sustained overload in live recovery samples', () => {

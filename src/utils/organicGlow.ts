@@ -184,6 +184,10 @@ function sharedTick(ts: number) {
     // the same compositor frame even when the governor paces the glow.
     const stride = Math.max(glowFrameStride(), tier === 'balanced' ? 2 : 1);
     const slot = frameIndex++ % stride;
+    let activeCount = 0;
+    if (stride > 1) {
+      for (const inst of activeInstances) if (inst.isActive()) activeCount++;
+    }
     let visibleIndex = 0;
     for (const inst of activeInstances) {
       if (!inst.isActive()) {
@@ -191,8 +195,15 @@ function sharedTick(ts: number) {
         continue;
       }
       inst.elapsed += dtSec;
-      if (visibleIndex++ % stride !== slot) continue;
-      inst.step(Math.min(0.1, inst.elapsed), false);
+      // Spread the visible groups across the entire cycle. Three groups
+      // in six slots should paint on 0, 2, 4 rather than 0, 1, 2.
+      const index = visibleIndex++;
+      const assigned = stride > 1 && activeCount < stride
+        ? Math.floor(index * stride / activeCount) : index % stride;
+      if (assigned !== slot) continue;
+      // Each tick is already capped at 50 ms. A second cap here would
+      // discard 20 ms of motion on every sixth frame of a 50 Hz display.
+      inst.step(inst.elapsed, false);
       inst.elapsed = 0;
     }
   }

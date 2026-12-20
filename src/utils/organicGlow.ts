@@ -176,7 +176,7 @@ function sharedTick(ts: number) {
   const tier = recordFrameSample(rawDtMs);
   const dtSec = clamp(rawDtMs / 1000, 0.001, 0.05);
 
-  // The tier listener paints the static frame once on entry to lite.
+  // The tier listener freezes the current pose on entry to lite.
   // Keep the single clock running so the governor can observe recovery.
   if (tier !== 'lite') {
     // Update the layers of one frame together, but stagger independent
@@ -215,10 +215,7 @@ function ensureSharedLoop() {
     onPerformanceTierChange(tier => {
       if (tier === 'lite') {
         frameIndex = 0;
-        for (const inst of activeInstances) {
-          inst.elapsed = 0;
-          if (inst.isActive()) inst.step(0.016, true);
-        }
+        for (const inst of activeInstances) inst.elapsed = 0;
       }
       ensureSharedLoop();
     });
@@ -325,6 +322,10 @@ export function createOrganicGlowController(
       currentState = next;
       if (isReducedActive() || paused || getPerformanceTier() === 'lite') {
         renderStep(0.016, true);
+      } else if (isVisible) {
+        // A hover or input change must not wait for the next drift slot.
+        renderStep(instance.elapsed || 0.016);
+        instance.elapsed = 0;
       }
     },
     setReducedMotion(next: boolean) {

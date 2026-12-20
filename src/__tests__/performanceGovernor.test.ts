@@ -120,6 +120,45 @@ it('restores full light cadence after sustained headroom or a manual override', 
   expect(glowFrameStride()).toBe(1);
 });
 
+it('paces missed vsync beyond three slots and probes faster cadence after sustained headroom', () => {
+  for (let i = 0; i < 180; i++) recordFrameSample(i % 3 === 0 ? 33.3 : 16.67);
+  expect(glowFrameStride()).toBe(6);
+  expect(getPerformanceTier()).toBe('high');
+  for (let i = 0; i < 1000; i++) recordFrameSample(16.67);
+  expect(glowFrameStride()).toBe(1);
+});
+
+it('restores live layers under recurring compositor pressure and updates hover immediately', () => {
+  const { frames } = clock();
+  const { controller, orb } = glow();
+  try {
+    frames(35, 65);
+    expect(getPerformanceTier()).toBe('lite');
+    frames(120, 16.67);
+    expect(getPerformanceTier()).toBe('balanced');
+    // At three slots or fewer, the renderer misses every third vsync.
+    for (let i = 0; i < 120; i++) {
+      frames(1, glowFrameStride() <= 3 && i % 3 === 0 ? 33.3 : 16.67);
+    }
+    expect(getPerformanceTier()).toBe('high');
+    const draw = vi.spyOn(orb.style, 'transform', 'set');
+    controller.setState('hover');
+    expect(draw).toHaveBeenCalledTimes(1);
+    frames(60, 16.67);
+    expect(draw.mock.calls.length).toBeGreaterThanOrEqual(11);
+  } finally {
+    controller.destroy();
+  }
+});
+
+it('distinguishes an isolated hitch from sustained overload in live recovery samples', () => {
+  setPerformanceTier('balanced');
+  for (let i = 0; i < 180; i++) recordFrameSample(24);
+  expect(getPerformanceTier()).toBe('balanced');
+  for (let i = 0; i < 90; i++) recordFrameSample(i === 42 ? 110 : 16.67);
+  expect(getPerformanceTier()).toBe('high');
+});
+
 it('spreads paced glow across visible frames while retaining every layer and full-rate high', () => {
   const { frames, pending } = clock();
   const lights = [glow(), glow(), glow(), glow()];
